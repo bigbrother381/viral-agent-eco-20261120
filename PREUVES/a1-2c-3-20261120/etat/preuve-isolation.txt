@@ -1,0 +1,23 @@
+﻿eco_config : {"real_render_enabled":false,"diagnostic_h264_enabled":false} SHA identique : True
+anchors.py inchange : True
+pipe_controller.py inchange : True
+pilot.py inchange : True
+configure_pin.py inchange : True
+recovery.py inchange : True
+real_auth.py inchange : True
+adaptive.py inchange : True
+Pilotage.cs inchange : True
+Pilotage.exe inchange : True
+Pilotage-A1.exe inchange : True
+test_a1_2c2.py inchange : True
+test_a1_2b.py inchange : True
+CLAUDE.md : 25438eb022dc470c  AGENTS.md : 25438eb022dc470c
+C:\dev\viral-agent : 40 fichiers, derniere ecriture 2026-11-18T16:39:59
+C:\dev\VIRAL-AGENT-Sauvegarde-20261119-144336 : 4 fichiers, derniere ecriture 2026-11-19T15:06:17
+C:\dev\Viral-Agent-finalisation-cd689d62 : 207 fichiers, derniere ecriture 2026-11-19T15:06:17
+C:\dev\darkmatter : 90 fichiers, derniere ecriture 2026-11-20T14:20:34
+eco_config.json real_render_enabled = False
+eco_config.json diagnostic_h264_enabled = False
+eco_mode.load_flags() = {'real_render_enabled': False, 'diagnostic_h264_enabled': False}
+require_render_authorization() -> PermissionError : Real render locked
+PIN personnel configuré (config/owner_pin.json) : False

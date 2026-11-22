@@ -1,0 +1,33 @@
+﻿DETECTEE   2/2  « rollback » réintroduit dans RECOVERABLE
+DETECTEE   1/1  Contrôle J ∈ holders retiré
+DETECTEE   2/2  Immuabilité des enregistrements confirmés retirée
+DETECTEE   1/1  Immuabilité appliquée aux attentes annulées
+DETECTEE   1/1  Délai de rebuild retiré
+DETECTEE   2/2  Vérification de la génération du papier retirée
+DETECTEE   1/1  ui=None accepté
+DETECTEE   1/1  Demande rebuild non consommée avant scrypt (rejeu possible)
+DETECTEE   1/1  Porte rebuild ouverte hors « journal reset » / « rollback »
+DETECTEE   2/2  « anchors » retiré de CHECKS
+DETECTEE   1/1  « anchors » retiré de verify
+DETECTEE   1/1  « anchors » retiré de issue
+DETECTEE   1/1  « anchors » retiré de rearm
+DETECTEE   1/1  « anchors » retiré de inspect_h264
+DETECTEE   1/1  « anchors » retiré de reset-lock
+DETECTEE   1/1  « anchors » retiré de cadence_admit
+DETECTEE   1/1  « anchors » retiré du démarrage
+DETECTEE   2/2  « anchors » retiré de _check_set_allowed
+DETECTEE   1/1  Ordre inversé : journal avant l'attente B et C
+DETECTEE   6/2  Réconciliation au démarrage retirée
+DETECTEE   2/2  Génération de l'acquittement non comparée
+DETECTEE   1/1  Retour en arrière non détecté
+DETECTEE   1/1  Essai de reprise non réservé avant scrypt
+DETECTEE   1/1  Délais progressifs supprimés
+DETECTEE   1/1  Délai de 900 s de la reprise retiré
+DETECTEE   1/1  Expiration de la demande de reprise retirée
+DETECTEE   2/2  Liaison de la demande de reprise retirée
+DETECTEE   1/1  Action intermédiaire sans annulation
+DETECTEE   1/1  Indicateurs non remis à false
+DETECTEE   1/1  PIN de 6 chiffres accepté à la création
+DETECTEE   1/1  Faute de frappe comptée
+DETECTEE   1/1  Recopie des groupes 3 et 6 non vérifiée
+BILAN : 32/32 mutations détectées

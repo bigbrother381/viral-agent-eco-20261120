@@ -1,0 +1,12 @@
+﻿TÉMOIN OK   tests ciblés non mutés : 7/7
+DÉTECTÉE   1/1  C1 révocation non isolée
+DÉTECTÉE   1/1  C1 défaut non enregistré
+DÉTECTÉE   1/1  C1 drapeau mémoire absent
+DÉTECTÉE   2/1  C2 démarrage du studio non isolé
+DÉTECTÉE   2/2  C2 drapeau mémoire ignoré
+DÉTECTÉE   2/1  C2 installation non isolée
+DÉTECTÉE   1/1  C3 sauvegarde absente
+DÉTECTÉE   2/1  C3 installation malgré l'échec de la copie
+DÉTECTÉE   1/1  C3 copie non vérifiée
+DÉTECTÉE   1/1  C3 nouvelle copie à chaque démarrage
+BILAN : 10/10 mutations détectées

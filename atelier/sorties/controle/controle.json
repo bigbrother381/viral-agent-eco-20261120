@@ -1,0 +1,105 @@
+{
+  "fichier": "C:\\dev\\viral-agent-eco-20261120\\atelier\\sorties\\chat-lion-miroir.mp4",
+  "duree_annoncee_s": 14.0016,
+  "pistes": [
+    {
+      "index": 0,
+      "major": "audio",
+      "sous_type": "AAC",
+      "frequence": 44100,
+      "canaux": 1,
+      "bits": 16
+    },
+    {
+      "index": 1,
+      "major": "vidéo",
+      "sous_type": "H.264",
+      "taille": [
+        1080,
+        1920
+      ],
+      "debit_images": [
+        30,
+        1
+      ]
+    }
+  ],
+  "video": {
+    "images": 420,
+    "ecart_horodatage_max_ms": 6.666666716337203e-05,
+    "duree_image_min": 333333,
+    "duree_image_max": 333333,
+    "changements_type": [
+      {
+        "image": 0,
+        "taille": [
+          1088,
+          1920
+        ],
+        "stride": 4352,
+        "zone_utile": [
+          0,
+          0,
+          1080,
+          1920
+        ]
+      }
+    ],
+    "ecart_moyen_max": 2.69,
+    "ecart_case_max": 47,
+    "images_hors_tolerance": [],
+    "controle_negatif_detectees": 420,
+    "images_cles": [
+      "image-00.80s-n024.png",
+      "image-03.20s-n096.png",
+      "image-04.80s-n144.png",
+      "image-07.40s-n222.png",
+      "image-08.10s-n243.png",
+      "image-09.30s-n279.png",
+      "image-10.00s-n300.png",
+      "image-12.30s-n369.png"
+    ],
+    "drapeaux_anormaux": []
+  },
+  "audio": {
+    "frequence": 44100,
+    "canaux": 1,
+    "debut_s": 0.0,
+    "echantillons": 617472,
+    "duree_s": 14.0016,
+    "ecart_avec_video_ms": 1.6,
+    "crete": 0.848,
+    "echantillons_satures": 0,
+    "bruitages": {
+      "miaou": {
+        "geste_s": 5.2,
+        "pic_mesure_s": 5.205,
+        "ecart_ms": 5.0
+      },
+      "couic": {
+        "geste_s": 7.2,
+        "pic_mesure_s": 7.205,
+        "ecart_ms": 5.0
+      },
+      "boing": {
+        "geste_s": 7.6,
+        "pic_mesure_s": 7.615,
+        "ecart_ms": 15.0
+      }
+    }
+  },
+  "verdict": {
+    "pistes": true,
+    "duree_14s": true,
+    "images_420": true,
+    "cadence_30": true,
+    "horodatages": true,
+    "aucune_image_corrompue": true,
+    "controle_negatif": true,
+    "synchro_audio_video": true,
+    "bruitages": true,
+    "sans_saturation": true,
+    "images_cles": true
+  },
+  "tout_conforme": true
+}

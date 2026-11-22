@@ -1,0 +1,29 @@
+﻿diff --git a/PREUVES/a2e-5b-20261121/avant/encode-block-puzzle.py b/encode-block-puzzle.py
+index 66e285d..05cd7ad 100644
+--- a/PREUVES/a2e-5b-20261121/avant/encode-block-puzzle.py
++++ b/encode-block-puzzle.py
+@@ -102,9 +102,23 @@ def validation_entry(folder):
+                 proof=quiz.validate_mp4(target,opened,poses,checkpoint)
+                 checkpoint()
+                 marker(folder,"decoded.json",json.dumps(dict(attempt=folder.name,manifest=quiz.MANIFEST_SHA,proof=proof)))
+-    except (OSError,ValueError,KeyError):
++    except (OSError,ValueError,KeyError) as error:
++        validation_error(folder,error)
+         raise SystemExit(71)
+ 
++def validation_error(folder,error):
++    """A2e-5b : cause exacte d'un refus de validation (type, message, heure, index d'image si connu), sans secret,
++    dans validation-error.json (même principe que resource-stop.json). La sortie reste 71 = OUTPUT_NOT_VALIDATED."""
++    frame=getattr(error,"frame",None)
++    if frame is None:
++        found=re.search(r"frame (\d+)",str(error))
++        frame=int(found.group(1)) if found else None
++    try:
++        marker(folder,"validation-error.json",json.dumps({"type":f"{type(error).__module__}.{type(error).__name__}",
++               "message":str(error),"heure":time.strftime("%Y-%m-%dT%H:%M:%S"),"image":frame},ensure_ascii=False))
++    except OSError:
++        pass
++
+ def main():
+     if len(sys.argv)!=3 or sys.argv[2] not in ("h264-check","h264-stubborn-child","--witness","--stubborn-witness","h264-render-once","h264-validate-output"):
+         raise SystemExit("Real render locked")

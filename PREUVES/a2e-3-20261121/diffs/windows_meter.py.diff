@@ -1,0 +1,55 @@
+﻿diff --git "a/PREUVES\\a2e-3-20261121/avant/windows_meter.py" b/windows_meter.py
+index 36b1354..a57baa8 100644
+--- "a/PREUVES\\a2e-3-20261121/avant/windows_meter.py"
++++ b/windows_meter.py
+@@ -115,6 +115,23 @@ def disk_busy(counter):
+         raise RuntimeError("disk C counter missing")
+     return max(vals)
+ 
++CPU_WINDOW = 5   # A2e-3 : fenêtre stable (≈ 4 s à 0,8 s par mesure) pour le contrôle CPU avant lancement
++
++def aggregate(batch, cpu_history):
++    """Agrège un lot de mesures. RAM et espace libre : minimum ; autre encodeur et activité disque : maximum ; CPU :
++    MINIMUM des CPU_WINDOW dernières mesures (une charge >= limite doit être SOUTENUE sur toute la fenêtre, un pic isolé
++    ne suffit pas). Les mesures sont ajoutées à l'historique ; une mesure absente (None) rend le lot invalide."""
++    if any(s is None for s in batch):
++        cpu_history.clear()
++        return None
++    for s in batch:
++        cpu_history.append(s.cpu)
++    del cpu_history[:-CPU_WINDOW]
++    newest=batch[-1]
++    return Reading(newest.monotonic,min(s.ram for s in batch),min(cpu_history),
++                   max(s.busy for s in batch),min(s.free for s in batch),
++                   max(s.other_encoders for s in batch))
++
+ class WindowsMeter:
+     def __init__(self):
+         self.latest = None
+@@ -123,6 +140,7 @@ class WindowsMeter:
+         self.revision = 0
+         self.consumed = 0
+         self.backlog = []
++        self.cpu_history = []
+         self.interval = 0.8
+         self.end = threading.Event()
+         self.rate_changed = threading.Event()
+@@ -147,13 +165,11 @@ class WindowsMeter:
+             batch=self.backlog
+             self.backlog=[]
+             if not batch:
+-                return self.latest
+-            if any(s is None for s in batch):
+-                return None
+-            newest=batch[-1]
+-            return Reading(newest.monotonic,min(s.ram for s in batch),max(s.cpu for s in batch),
+-                           max(s.busy for s in batch),min(s.free for s in batch),
+-                           max(s.other_encoders for s in batch))
++                s=self.latest
++                if s is None or not self.cpu_history:
++                    return s
++                return Reading(s.monotonic,s.ram,min(self.cpu_history),s.busy,s.free,s.other_encoders)
++            return aggregate(batch,self.cpu_history)
+ 
+     def wait_rest(self,stop,seconds):
+         with self.condition:

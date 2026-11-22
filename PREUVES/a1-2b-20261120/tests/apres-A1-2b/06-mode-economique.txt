@@ -1,0 +1,26 @@
+﻿suite=06-mode-economique exit=0 lances=20 echoues=0 ignores=0 duree=19.4s RAM_libre_avant=477Mio RAM_libre_apres=497Mio debut=2026-11-20T21:54:51
+test_c01_repeated_start_clicks_one_admission (__main__.Cadence.test_c01_repeated_start_clicks_one_admission) ... ok
+test_c02_simulated_restart_no_auto_start_state_kept (__main__.Cadence.test_c02_simulated_restart_no_auto_start_state_kept) ... ok
+test_c03_clock_moving_back_blocks_and_locks (__main__.Cadence.test_c03_clock_moving_back_blocks_and_locks) ... ok
+test_c04_inconsistent_timestamp_blocks_until_verified (__main__.Cadence.test_c04_inconsistent_timestamp_blocks_until_verified) ... ok
+test_c05_interval_not_elapsed_refused (__main__.Cadence.test_c05_interval_not_elapsed_refused) ... ok
+test_c06_interval_elapsed_allowed_only_if_other_conditions (__main__.Cadence.test_c06_interval_elapsed_allowed_only_if_other_conditions) ... ok
+test_c07_admitted_then_failed_counts (__main__.Cadence.test_c07_admitted_then_failed_counts) ... ok
+test_c08_refused_before_admission_does_not_count (__main__.Cadence.test_c08_refused_before_admission_does_not_count) ... ok
+test_c09_no_parallel_production (__main__.Cadence.test_c09_no_parallel_production) ... ok
+test_c10_lock_persists_after_interruption (__main__.Cadence.test_c10_lock_persists_after_interruption) ... ok
+test_c11_policy_cannot_lower_interval (__main__.Cadence.test_c11_policy_cannot_lower_interval) ... ok
+test_f01_simulation_never_complete_and_fake_complete_refused (__main__.FakeComplete.test_f01_simulation_never_complete_and_fake_complete_refused) ... ok
+test_f02_fake_file_is_not_a_valid_mp4 (__main__.FakeComplete.test_f02_fake_file_is_not_a_valid_mp4) ... ok
+test_r01_ram_floor_boundary (__main__.RamAndRearm.test_r01_ram_floor_boundary) ... ok
+test_r02_rearm_needs_125_gib_stable_60s_and_120s_after_pause (__main__.RamAndRearm.test_r02_rearm_needs_125_gib_stable_60s_and_120s_after_pause) ... ok
+test_r03_stable_early_still_waits_120s (__main__.RamAndRearm.test_r03_stable_early_still_waits_120s) ... ok
+test_s01_fifo_one_at_a_time_no_auto_start_no_file (__main__.Sequential.test_s01_fifo_one_at_a_time_no_auto_start_no_file) ... ok
+test_s02_failure_marks_item_no_chained_launch (__main__.Sequential.test_s02_failure_marks_item_no_chained_launch) ... ok
+test_s03_stop_and_pause_requeue_head_without_restart (__main__.Sequential.test_s03_stop_and_pause_requeue_head_without_restart) ... ok
+test_s04_config_profile_and_output (__main__.Sequential.test_s04_config_profile_and_output) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 18.478s
+
+OK

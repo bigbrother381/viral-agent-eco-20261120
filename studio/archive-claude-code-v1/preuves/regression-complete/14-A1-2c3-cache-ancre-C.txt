@@ -1,0 +1,24 @@
+﻿suite=14-A1-2c3-cache-ancre-C exit=0 lances=17 echoues=0 ignores=0 duree=4.4s RAM_libre_avant=472Mio RAM_libre_apres=485Mio debut=2026-11-21T13:11:32
+test_c01_42000_records_unchanged_read_is_not_a_full_read (__main__.Cache.test_c01_42000_records_unchanged_read_is_not_a_full_read) ... ok
+test_c02_only_new_records_read (__main__.Cache.test_c02_only_new_records_read) ... ok
+test_c03_rotation_full_read_vanished_entries_absent (__main__.Cache.test_c03_rotation_full_read_vanished_entries_absent) ... ok
+test_c04_clear_full_read_empty_result (__main__.Cache.test_c04_clear_full_read_empty_result) ... ok
+test_c04b_newest_recedes_full_read (__main__.Cache.test_c04b_newest_recedes_full_read) ... ok
+test_c04c_oldest_recedes_full_read_even_if_last_record_identical (__main__.Cache.test_c04c_oldest_recedes_full_read_even_if_last_record_identical) ... ok
+test_c05_last_record_replaced_detected (__main__.Cache.test_c05_last_record_replaced_detected) ... ok
+test_c06_billel_condition_1_old_record_replacement_NOT_detected (__main__.Cache.test_c06_billel_condition_1_old_record_replacement_NOT_detected)
+LIMITE PROUVÉE : remplacement d'un enregistrement ANCIEN (pas le dernier), numéros inchangés : le cache ne ... ok
+test_c07_billel_condition_2_transient_error_one_retry_fresh_result (__main__.Cache.test_c07_billel_condition_2_transient_error_one_retry_fresh_result) ... ok
+test_c08_billel_condition_2_two_errors_none_cache_emptied_never_old_result (__main__.Cache.test_c08_billel_condition_2_two_errors_none_cache_emptied_never_old_result) ... ok
+test_c09_threads_consistent (__main__.Cache.test_c09_threads_consistent) ... ok
+test_c10_equivalence_random_sequences (__main__.Cache.test_c10_equivalence_random_sequences) ... ok
+test_c11_legacy_api_without_info_functions_never_cached (__main__.Cache.test_c11_legacy_api_without_info_functions_never_cached) ... ok
+test_c12_module_guard_and_append_unchanged (__main__.Cache.test_c12_module_guard_and_append_unchanged) ... ok
+test_x01_clear_blocks_everything (__main__.EndToEnd.test_x01_clear_blocks_everything) ... ok
+test_x02_rotation_blocks_everything (__main__.EndToEnd.test_x02_rotation_blocks_everything) ... ok
+test_x03_two_read_errors_block_everything_no_old_cache (__main__.EndToEnd.test_x03_two_read_errors_block_everything_no_old_cache) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 3.755s
+
+OK

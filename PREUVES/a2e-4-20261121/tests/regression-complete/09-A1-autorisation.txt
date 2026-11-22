@@ -1,0 +1,31 @@
+﻿suite=09-A1-autorisation exit=0 lances=24 echoues=0 ignores=0 duree=20.7s RAM_libre_avant=407Mio RAM_libre_apres=384Mio debut=2026-11-21T10:27:07
+test_a01_absent_malformed_fake_and_other_attempt_refused (__main__.Admission.test_a01_absent_malformed_fake_and_other_attempt_refused) ... ok
+test_a02_valid_admission_then_reuse_refused (__main__.Admission.test_a02_valid_admission_then_reuse_refused) ... ok
+test_a03_expired_and_windows_clock_cannot_extend (__main__.Admission.test_a03_expired_and_windows_clock_cannot_extend) ... ok
+test_a04_restart_invalidates_and_instance_checked (__main__.Admission.test_a04_restart_invalidates_and_instance_checked) ... ok
+test_a05_stop_between_authorization_and_launch (__main__.Admission.test_a05_stop_between_authorization_and_launch) ... ok
+test_a06_controller_close_cancels (__main__.Admission.test_a06_controller_close_cancels) ... ok
+test_a07_two_simultaneous_requests_one_admitted (__main__.Admission.test_a07_two_simultaneous_requests_one_admitted) ... ok
+test_a08_low_ram_refused_without_consuming_grant_or_cadence (__main__.Admission.test_a08_low_ram_refused_without_consuming_grant_or_cadence) ... ok
+test_a09_settings_changed_after_authorization (__main__.Admission.test_a09_settings_changed_after_authorization) ... ok
+test_a10_lock_cancels_and_blocks_consumption (__main__.Admission.test_a10_lock_cancels_and_blocks_consumption) ... ok
+test_a11_batch_job_mismatch_refused (__main__.Admission.test_a11_batch_job_mismatch_refused) ... ok
+test_a12_each_check_refuses_by_name (__main__.Admission.test_a12_each_check_refuses_by_name) ... ok
+test_a13_engine_refuses_grant_under_stop (__main__.Admission.test_a13_engine_refuses_grant_under_stop) ... ok
+test_d01_enabled_needs_ram_and_pin_grant (__main__.Diagnostic.test_d01_enabled_needs_ram_and_pin_grant) ... ok
+test_t01_no_pin_configured_refused (__main__.PinAndController.test_t01_no_pin_configured_refused) ... ok
+test_t02_wrong_pin_refused_and_counted (__main__.PinAndController.test_t02_wrong_pin_refused_and_counted) ... ok
+test_t03_three_wrong_pins_lock_survives_restart_reset_only_by_tool (__main__.PinAndController.test_t03_three_wrong_pins_lock_survives_restart_reset_only_by_tool) ... ok
+test_t04_injected_stdin_commands_without_pin_script_launched_controller (__main__.PinAndController.test_t04_injected_stdin_commands_without_pin_script_launched_controller)
+Contrôleur lancé directement par un script, commandes injectées sur l'entrée : aucune autorisation. ... ok
+test_t05_panel_wrong_pin_and_good_pin_but_real_render_refused (__main__.PinAndController.test_t05_panel_wrong_pin_and_good_pin_but_real_render_refused) ... ok
+test_t06_diagnostic_disabled (__main__.PinAndController.test_t06_diagnostic_disabled) ... ok
+test_t07_no_trace_of_pin_or_token (__main__.PinAndController.test_t07_no_trace_of_pin_or_token) ... ok
+test_t08_pin_store_scrypt_parameters_and_formats (__main__.PinAndController.test_t08_pin_store_scrypt_parameters_and_formats) ... ok
+test_t09_launch_tickets (__main__.PinAndController.test_t09_launch_tickets) ... ok
+test_t10_batch_closed_and_limited_to_one (__main__.PinAndController.test_t10_batch_closed_and_limited_to_one) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 19.879s
+
+OK

@@ -1,0 +1,27 @@
+﻿diff --git a/test_pilot.py "b/C:\\dev\\viral-agent-eco-20261120\\test_pilot.py"
+index 790765b..f30387e 100644
+--- a/test_pilot.py
++++ "b/C:\\dev\\viral-agent-eco-20261120\\test_pilot.py"
+@@ -29,16 +29,20 @@ class PilotTests(unittest.TestCase):
+     def setUp(self):
+         self.root=HERE/"essais"/uuid.uuid4().hex;self.root.mkdir(parents=True)
+         self.clock=Clock();self.m=Meter(self.clock);self.key=secrets.token_bytes(32)
++        # A1.1 M2 : le réarmement exige le PIN ; PIN de TEST aléatoire, dans le dossier temporaire du test.
++        self.pin="".join(secrets.choice("0123456789") for _ in range(8))
+         self.boot(True)
+     def boot(self,create):
+-        self.e=Engine(self.root,self.key,initialize=create,clock=self.clock.wall,monotonic=self.clock.tick)
++        self.e=Engine(self.root,self.key,initialize=create,clock=self.clock.wall,monotonic=self.clock.tick,
++                      pin_store=self.root/"pin-de-test.json")
++        if create:self.e.configure_owner_pin(self.pin)
+         self.p=Panel(self.e,self.m,True)
+     def tearDown(self):
+         try:self.p.stop("test-close")
+         finally:self.e.close()
+         self.assertFalse(list(self.root.rglob("*.mp4")))
+     def command(self,cmd):
+-        self.p.apply(cmd)
++        self.p.apply(cmd,self.pin if cmd=="arm" else "")
+         return self.p.snapshot()
+     def confirm(self,kind):
+         state=self.command(kind);self.assertEqual(state["pending"],kind)

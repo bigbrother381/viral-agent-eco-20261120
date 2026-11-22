@@ -1,0 +1,167 @@
+{
+ "root": "C:\\dev\\viral-agent",
+ "count": 40,
+ "aggregate": "b17aea5e26055ba23ae956659bd040b5aaa8d05242610e8e446e8010f322ac71",
+ "files": {
+  ".venv\\.gitignore": {
+   "sha256": "330ea7fdc1b08e3c3f112f4c21c13a061bd8c2f05ba9a71636d3dfe1574129c1",
+   "size": 71
+  },
+  ".venv\\pyvenv.cfg": {
+   "sha256": "2dabd46f1857df0c87a0c082a643610525d1668b46a913825b7f54a3b2c553dc",
+   "size": 323
+  },
+  ".venv\\Scripts\\Activate.ps1": {
+   "sha256": "f29b581f856b9aab285ec7e9802b697d049f29042f4bb72f368a58c524a3c1bc",
+   "size": 29025
+  },
+  ".venv\\Scripts\\activate": {
+   "sha256": "39a18b54fde559d2543a4b3d18de026b18baa5ecc79a5144e4f3a6a61f8966a5",
+   "size": 2184
+  },
+  ".venv\\Scripts\\activate.bat": {
+   "sha256": "d22cdbd839e1f537c5b029d048d2689082c9312ab53730811dbb742a44ac021e",
+   "size": 1102
+  },
+  ".venv\\Scripts\\activate.fish": {
+   "sha256": "d7c58ea88798fd4d9c48d6734c893553ac4e4322584d9a980a4f70c6346ca76c",
+   "size": 2261
+  },
+  ".venv\\Scripts\\deactivate.bat": {
+   "sha256": "71a538b72eca0de387c391be0ea41f04c287c0800f63893b2a9adb0a8bbe9188",
+   "size": 391
+  },
+  ".venv\\Scripts\\python.exe": {
+   "sha256": "15602729911d32e3ec40ba144bca6b720a12176436c867fface126a4d5dccb20",
+   "size": 255200
+  },
+  ".venv\\Scripts\\pythonw.exe": {
+   "sha256": "7f7792928e8164c0dbe44b7234196cfccf037adc56396bce9c088e3488e0f82a",
+   "size": 251616
+  },
+  "demo-offline\\demo.json": {
+   "sha256": "c6e431f55899a21de740ecda8ba179773d4672db897528a8ff36e955bdefd632",
+   "size": 1481
+  },
+  "demo-offline\\run_demo.py": {
+   "sha256": "8527849af1c0b9121098751e2367a6a69e80f6cb43f8fff7bc9718b7ada8c461",
+   "size": 1450
+  },
+  "output\\can-you-spot-the-missing-block-v01.mp4": {
+   "sha256": "84eb7737a2b78e616540359a3c574cf28e2197f8c95da1fc94a7ac6818aa7b8e",
+   "size": 825889
+  },
+  "output\\can-you-spot-the-missing-block-v02.mp4": {
+   "sha256": "abb5f8d2c547d04541385b48a50bb6177b8f806553db3b2e017f504d33aa6719",
+   "size": 741267
+  },
+  "output\\can-you-spot-the-missing-block-v02.provenance.json": {
+   "sha256": "b76a56f0f77343e6cb887413e496f15e7d0ad076e74c2c58d7698fb2da6a0ee0",
+   "size": 2908
+  },
+  "studio\\encode-block-puzzle.py": {
+   "sha256": "c971040b6d9ea708bb0c40647556b39eb67facb7ec9c7997fe8a9b43f9869f11",
+   "size": 4636
+  },
+  "studio\\render-block-puzzle.ps1": {
+   "sha256": "91ec8446efaf9b393a6a757c5b0551d6d49a63db9bdf6828a40e09fcada6a6ff",
+   "size": 5518
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-000.png": {
+   "sha256": "31e35c0944e173cadd0c5372888284a04b68e3df3b0ebb71d229893dfcbfb290",
+   "size": 29394
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-090.png": {
+   "sha256": "eb650dcb3dba7d338b43facd02f9f0d649166d9d4600177dd2b13697f6cac977",
+   "size": 32407
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-128.png": {
+   "sha256": "fad40690776ebc2e21628533b33bf26c7c962bf0dee93dfb4a1a100a1276fab0",
+   "size": 33116
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-165.png": {
+   "sha256": "f7b063d07107b882a63ad518afe7f43f51ec1c87cb324cf3b1a06521a767bec0",
+   "size": 32998
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-203.png": {
+   "sha256": "fa66ac2c896646ad85e85a3e17e7a04cf3a3837a62f4df187e60674397d24999",
+   "size": 32910
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-240.png": {
+   "sha256": "3d502ba59d81fe0708a2655545f2e421d13e1a012ed91f8eadc28c2b2d3b0a36",
+   "size": 30848
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-330.png": {
+   "sha256": "d3f43e0991d35095f7272d8df154c0c606dc1358fbd136699a682f9abf4f7ea7",
+   "size": 23583
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-420.png": {
+   "sha256": "18f13531a0df362b293792bef913ac367332e06fbb13a3e7c3143c003bb7e5b4",
+   "size": 31981
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-421.png": {
+   "sha256": "171c090427e19fa8c98441f6390554eb368c17dbbba97da8833a43af8d283e59",
+   "size": 31995
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-422.png": {
+   "sha256": "727676a3fb8a2e5be398b2576cf8162731fc028880a11fb05fd7c743bd531356",
+   "size": 32008
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-423.png": {
+   "sha256": "a932b02bfd408a52a638c136f68cc5ce209c9f34f34f19c5a74df2c284ab947f",
+   "size": 31973
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-424.png": {
+   "sha256": "86a6ebbfbdb75ed7a81ed5310ac62594348979c7d9523839cc216637c501b70c",
+   "size": 31933
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-425.png": {
+   "sha256": "e901832aacf104827c312a4d04e031f1ecf990c5b5909c4766366c026a1a7059",
+   "size": 31996
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-426.png": {
+   "sha256": "f529ec4e98209afe298f38324ab6b3829cdc6bb7015649068c206b3497f9c62f",
+   "size": 32006
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-427.png": {
+   "sha256": "a88c40ff063766543bacbb84e3a369a17b3508d42b4d87422591b93c7eb03f00",
+   "size": 32001
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-428.png": {
+   "sha256": "2159ee7cd5060e538ff0ad3ff24231d9445cc49562f2360bbc4345a8a1e8c96c",
+   "size": 32005
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-429.png": {
+   "sha256": "dd7c4acac5f42a8dc193f787f5cac0532d2e297c299fd3a0ca2635af93a97371",
+   "size": 32044
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-430.png": {
+   "sha256": "5ff97f2057c5d524e81db19c3ce5961a178aff1ef16d54ef12cac9e19ff1184e",
+   "size": 32214
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-431.png": {
+   "sha256": "b2f6bbd8d7c503810c1c0a4edf8e6d4381521865fef36fe02799cc088b27f521",
+   "size": 32039
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-432.png": {
+   "sha256": "b174c1e8373209628786b4ef235ff9540630cb90e988e9183056189d79d53547",
+   "size": 31972
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-433.png": {
+   "sha256": "91dfe166fc51ec04d7ff6d4197a822decd9f605d8451fd9d4f3b94975b24c9ef",
+   "size": 31812
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-434.png": {
+   "sha256": "e3ca5ff99add9de2c2d5f37ecb02a4e11447de2b9ea554e55e93f6df3f6e2023",
+   "size": 31463
+  },
+  "studio\\frames-278c867d43524813b20a57016595d9e2\\frame-435.png": {
+   "sha256": "2ec18e08468daca612be195467a9d6220e94b2a59f5ef8d1477de9d3c6e48e49",
+   "size": 31269
+  },
+  "studio\\frames-9d3318ac47754b7c8df95549a9376375\\frame-000.png": {
+   "sha256": "31e35c0944e173cadd0c5372888284a04b68e3df3b0ebb71d229893dfcbfb290",
+   "size": 29394
+  }
+ }
+}

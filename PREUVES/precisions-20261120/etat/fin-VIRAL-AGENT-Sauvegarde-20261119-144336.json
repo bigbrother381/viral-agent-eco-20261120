@@ -1,0 +1,23 @@
+{
+ "root": "C:\\dev\\VIRAL-AGENT-Sauvegarde-20261119-144336",
+ "count": 4,
+ "aggregate": "1e66c420c50b241e713a67c11955792d1d85df6b99dedaedd6a4fab807761215",
+ "files": {
+  "INVENTAIRE-SHA256.json": {
+   "sha256": "1975838c1819c021222ef214e96db045f89dc208b50eb53c9bda960e6ef07e67",
+   "size": 373710
+  },
+  "RAPPORT-FINALISATION.md": {
+   "sha256": "b9ea1d51aaf45495f899c4eec5d5e5a97d8bd997661e416d977177a8c81e6b01",
+   "size": 5431
+  },
+  "RAPPORT-REPRISE.md": {
+   "sha256": "70f195f6c40b1217dbe7dee1026c3e90e66f954a4950c49b473fa3325dc119b3",
+   "size": 8264
+  },
+  "VIRAL-AGENT-INTEGRAL.zip": {
+   "sha256": "4a8cac97a1bfc48ee558f48da0a24a694f3837ea1afd6d2c6174772c52ddb963",
+   "size": 4920167
+  }
+ }
+}

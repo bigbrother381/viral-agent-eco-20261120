@@ -1,0 +1,25 @@
+﻿diff --git "a/PREUVES\\a1-2b-20261120/avant/owner_pin.py" b/owner_pin.py
+index 8c25f59..109e7b4 100644
+--- "a/PREUVES\\a1-2b-20261120/avant/owner_pin.py"
++++ b/owner_pin.py
+@@ -15,7 +15,8 @@ HERE = Path(__file__).resolve().parent
+ DEFAULT_STORE = HERE / "config" / "owner_pin.json"   # créé seulement par configure_pin.py, lancé par Billel
+ SCRYPT = dict(n=2**14, r=8, p=1, dklen=32)
+ MAXMEM = 32 * 2**20
+-PIN_RE = re.compile(r"[0-9]{6,12}")
++PIN_RE = re.compile(r"[0-9]{6,12}")          # format accepté à la VÉRIFICATION (inchangé)
++CREATE_RE = re.compile(r"[0-9]{10,12}")      # A1.2b : 10 chiffres minimum à la CRÉATION (set, replace, reprise)
+ 
+ def valid_format(pin):
+     return isinstance(pin, str) and PIN_RE.fullmatch(pin) is not None
+@@ -24,8 +25,8 @@ def _derive(pin, salt):
+     return hashlib.scrypt(pin.encode("ascii"), salt=salt, maxmem=MAXMEM, **SCRYPT)
+ 
+ def make_record(pin):
+-    if not valid_format(pin):
+-        raise ValueError("PIN : 6 à 12 chiffres")
++    if not (isinstance(pin, str) and CREATE_RE.fullmatch(pin)):
++        raise ValueError("PIN : 10 à 12 chiffres")
+     salt = secrets.token_bytes(16)
+     return dict(version=1, kdf="scrypt", salt=salt.hex(), hash=_derive(pin, salt).hex(), **SCRYPT)
+ 

@@ -1,0 +1,13 @@
+﻿diff --git a/PREUVES/a2e-4-20261121/avant/tests/test_va009.py b/test_va009.py
+index 10d0f54..62ff488 100644
+--- a/PREUVES/a2e-4-20261121/avant/tests/test_va009.py
++++ b/test_va009.py
+@@ -186,7 +186,7 @@ class EnginePaths(unittest.TestCase):
+         with self.assertRaises(Blocked):self.e.run_one(cid,self.sample,"short")   # aucun démarrage automatique
+         resume(self.e)
+         self.clock.t+=SIX_HOURS-60
+-        with self.assertRaises(Blocked):self.e.new_cycle()   # règle des 6 h entre cycles
++        self.e.new_cycle()                                   # A2e-4 (Billel) : plus de règle des 6 h entre cycles
+         self.assertEqual(self.cadence(),stamp)
+         self.clock.t+=60;cid=self.e.new_cycle()
+         self.e.run_one(cid,self.sample,"short")              # > 2 h : admis

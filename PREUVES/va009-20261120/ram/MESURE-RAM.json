@@ -1,0 +1,117 @@
+{
+ "metrique": "GlobalMemoryStatusEx.ullAvailPhys (identique a windows_meter.py)",
+ "lectures": [
+  {
+   "t": "2026-11-20T13:37:23+01:00",
+   "disponible_mio": 484,
+   "charge_pct": 87,
+   "total_mio": 4007,
+   "engagement_disponible_mio": 10988,
+   "engagement_total_mio": 16295
+  },
+  {
+   "t": "2026-11-20T13:37:28+01:00",
+   "disponible_mio": 473,
+   "charge_pct": 88,
+   "total_mio": 4007,
+   "engagement_disponible_mio": 10991,
+   "engagement_total_mio": 16295
+  },
+  {
+   "t": "2026-11-20T13:37:33+01:00",
+   "disponible_mio": 473,
+   "charge_pct": 88,
+   "total_mio": 4007,
+   "engagement_disponible_mio": 10992,
+   "engagement_total_mio": 16295
+  },
+  {
+   "t": "2026-11-20T13:37:38+01:00",
+   "disponible_mio": 473,
+   "charge_pct": 88,
+   "total_mio": 4007,
+   "engagement_disponible_mio": 10994,
+   "engagement_total_mio": 16295
+  },
+  {
+   "t": "2026-11-20T13:37:43+01:00",
+   "disponible_mio": 475,
+   "charge_pct": 88,
+   "total_mio": 4007,
+   "engagement_disponible_mio": 10994,
+   "engagement_total_mio": 16295
+  },
+  {
+   "t": "2026-11-20T13:37:48+01:00",
+   "disponible_mio": 545,
+   "charge_pct": 86,
+   "total_mio": 4007,
+   "engagement_disponible_mio": 11001,
+   "engagement_total_mio": 16295
+  },
+  {
+   "t": "2026-11-20T13:37:53+01:00",
+   "disponible_mio": 555,
+   "charge_pct": 86,
+   "total_mio": 4007,
+   "engagement_disponible_mio": 11002,
+   "engagement_total_mio": 16295
+  },
+  {
+   "t": "2026-11-20T13:37:58+01:00",
+   "disponible_mio": 552,
+   "charge_pct": 86,
+   "total_mio": 4007,
+   "engagement_disponible_mio": 11011,
+   "engagement_total_mio": 16295
+  },
+  {
+   "t": "2026-11-20T13:38:03+01:00",
+   "disponible_mio": 552,
+   "charge_pct": 86,
+   "total_mio": 4007,
+   "engagement_disponible_mio": 11017,
+   "engagement_total_mio": 16295
+  },
+  {
+   "t": "2026-11-20T13:38:08+01:00",
+   "disponible_mio": 551,
+   "charge_pct": 86,
+   "total_mio": 4007,
+   "engagement_disponible_mio": 11024,
+   "engagement_total_mio": 16295
+  },
+  {
+   "t": "2026-11-20T13:38:13+01:00",
+   "disponible_mio": 551,
+   "charge_pct": 86,
+   "total_mio": 4007,
+   "engagement_disponible_mio": 11024,
+   "engagement_total_mio": 16295
+  },
+  {
+   "t": "2026-11-20T13:38:18+01:00",
+   "disponible_mio": 553,
+   "charge_pct": 86,
+   "total_mio": 4007,
+   "engagement_disponible_mio": 11027,
+   "engagement_total_mio": 16295
+  },
+  {
+   "t": "2026-11-20T13:38:23+01:00",
+   "disponible_mio": 552,
+   "charge_pct": 86,
+   "total_mio": 4007,
+   "engagement_disponible_mio": 11019,
+   "engagement_total_mio": 16295
+  }
+ ],
+ "min_mio": 473,
+ "max_mio": 555,
+ "moyenne_mio": 522,
+ "seuil_admission_mio": 1024,
+ "seuil_reprise_mio": 1280,
+ "admission_possible": false,
+ "reprise_possible": false,
+ "ecart_au_seuil_mio": 551
+}

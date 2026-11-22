@@ -1,0 +1,28 @@
+{
+  "cycle_max": 20,
+  "day_max": 80,
+  "queue_limit": 100,
+  "max_storage_bytes": 10000000000,
+  "stages": [
+    1,
+    5,
+    20
+  ],
+  "hours_between_cycles": 0,
+  "cycles_per_day": 12,
+  "ram_floor_bytes": 805306368,
+  "ram_critical_bytes": 314572800,
+  "cpu_limit": 95,
+  "free_disk_floor_bytes": 1073741824,
+  "forecast_bytes_per_video": 67108864,
+  "temporary_peak_bytes": 134217728,
+  "sample_max_age_seconds": 2,
+  "monitor_period_seconds": 0.15,
+  "resume_ram_bytes": 805306368,
+  "resume_cpu_percent": 90,
+  "resume_disk_margin_bytes": 268435456,
+  "stable_seconds": 15,
+  "retry_seconds": 120,
+  "rest_sample_seconds": 5,
+  "min_start_interval_seconds": 300
+}

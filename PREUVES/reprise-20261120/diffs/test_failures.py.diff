@@ -1,0 +1,32 @@
+﻿diff --git a/test_failures.AVANT.py "b/C:\\dev\\viral-agent-eco-20261120\\test_failures.py"
+index 832e068..cb8f66d 100644
+--- a/test_failures.AVANT.py
++++ "b/C:\\dev\\viral-agent-eco-20261120\\test_failures.py"
+@@ -33,7 +33,8 @@ class ProductionFailures(unittest.TestCase):
+             db.execute("UPDATE tier SET n=20")
+             past=self.clock.wall()-2*DAY
+             c=db.execute("INSERT INTO cycle(epoch,start,cap,closed) VALUES(0,?,1,1)",(past,)).lastrowid
+-            db.execute("INSERT INTO video(cycle,at,done,elapsed,bytes,waiting,task_state) VALUES(?,?,?,20,1,0,'COMPLETE')",(c,past,past))
++            # Synthetic history: a simulation is never COMPLETE (finalisation guard, VA-002).
++            db.execute("INSERT INTO video(cycle,at,done,elapsed,bytes,waiting,task_state) VALUES(?,?,?,20,1,0,'SIMULATED_COMPLETE')",(c,past,past))
+     def sample(self):return read(self.clock,self.ram)
+     def rows(self,sql,params=()):
+         with self.e.gate.connection() as db:
+@@ -106,7 +107,7 @@ class ProductionFailures(unittest.TestCase):
+             cid,done=self.e.run_cycle(read_sensor,wait_next=wait_ready)
+         self.assertEqual((done,len(launches),sum(waits),self.count()),(2,3,120,1))
+         self.assertEqual([r["task_state"] for r in self.rows("SELECT task_state FROM video WHERE cycle=? ORDER BY id",(cid,))],
+-                         ["FAILED_TECHNICAL","COMPLETE","COMPLETE"])
++                         ["FAILED_TECHNICAL","SIMULATED_COMPLETE","SIMULATED_COMPLETE"])
+         self.assertEqual(self.one("SELECT COUNT(DISTINCT task) FROM render_attempt"),3)
+ 
+     def test_03_ram_pause_in_flight_is_not_a_failure(self):
+@@ -221,7 +222,7 @@ class ProductionFailures(unittest.TestCase):
+             for _ in range(20):
+                 with self.e.gate.tx() as db:
+                     t=self.e.reserve(db,cid,self.sample())
+-                    db.execute("UPDATE video SET done=?,elapsed=20,bytes=1,waiting=0,task_state='COMPLETE' WHERE id=?",(self.clock.wall(),t))
++                    db.execute("UPDATE video SET done=?,elapsed=20,bytes=1,waiting=0,task_state='SIMULATED_COMPLETE' WHERE id=?",(self.clock.wall(),t))
+             with self.assertRaises(rest.BudgetEnd):self.e.run_one(cid,self.sample)
+             self.clock.t+=SIX_HOURS-60
+         cid=self.e.new_cycle()

@@ -1,0 +1,59 @@
+﻿diff --git "a/PREUVES\\a1-2c-2-20261120/avant/anchors.py" b/anchors.py
+index 0bedd80..43485ce 100644
+--- "a/PREUVES\\a1-2c-2-20261120/avant/anchors.py"
++++ b/anchors.py
+@@ -28,7 +28,9 @@ from stop_lab import Blocked
+ import recovery_code
+ 
+ HERE = Path(__file__).resolve().parent
+-REAL_B_AUTHORIZED = False     # décision de Billel requise avant toute ancre B réelle
++REAL_B_AUTHORIZED = True      # A1.2c-2 : décision D1 de Billel (raccordement préparé ; aucune écriture réelle en A1.2c-2)
++REAL_ESSAI = "console-locale"
++_REAL_ARMED = [False]         # armement explicite : posé UNIQUEMENT par configure_pin.main() et pipe_controller.main()
+ REAL_B_DIR = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / "AppData" / "Local")) / "ViralAgent"
+ CONFIG_DIR = HERE / "config"
+ 
+@@ -74,8 +76,8 @@ class FileAnchorB:
+             return path == d or d in path.parents
+         if inside(CONFIG_DIR):
+             raise Blocked("anchor B: config directory refused")
+-        if inside(REAL_B_DIR) and not REAL_B_AUTHORIZED:
+-            raise Blocked("anchor B: real location refused until Billel authorizes it")
++        if inside(REAL_B_DIR) and not (REAL_B_AUTHORIZED and real_anchors_armed()):
++            raise Blocked("anchor B: real location refused until Billel authorizes it and the tool arms it")
+         self.path = path
+     def read(self):
+         """None si absente ; « corrupt » si illisible ; sinon le contenu."""
+@@ -145,9 +147,31 @@ class Anchors:
+         self.b, self.c = b, c
+ 
+ def default_anchors():
+-    """Ancres RÉELLES : refusées en A1.2b (ancre B réelle et écrivain du Journal soumis à la décision de Billel)."""
++    """Ancres RÉELLES sans armement : toujours refusées (A1.2b). Voir real_anchors()."""
+     raise Blocked("real anchors not authorized: anchor B and the Event Log writer require Billel's decision")
+ 
++def arm_real_anchors():
++    """A1.2c-2 : armement explicite des ancres réelles. Appelé UNIQUEMENT par configure_pin.main() et
++    pipe_controller.main() (mode réel), juste avant la création des ancres. Règle de méthode : un autre code du même
++    processus pourrait l'appeler (limite)."""
++    _REAL_ARMED[0] = True
++
++def real_anchors_armed():
++    return _REAL_ARMED[0] is True
++
++def real_anchors(essai):
++    """Ancres RÉELLES : B = %LOCALAPPDATA%\\ViralAgent\\console-locale\\anchor-b.json ; C = journal Application.
++    Refus si l'essai n'est pas « console-locale », si REAL_B_AUTHORIZED est faux, ou sans armement explicite.
++    Aucune écriture ici : la création d'un objet n'écrit rien."""
++    if essai != REAL_ESSAI:
++        raise Blocked("real anchors: only the console-locale controller may use them")
++    if not REAL_B_AUTHORIZED:
++        raise Blocked("real anchors not authorized (REAL_B_AUTHORIZED)")
++    if not real_anchors_armed():
++        raise Blocked("real anchors not armed: only configure_pin.main() and pipe_controller.main() arm them")
++    import eventlog_anchor
++    return Anchors(FileAnchorB(REAL_B_DIR / REAL_ESSAI / "anchor-b.json"), eventlog_anchor.WindowsEventLog())
++
+ # --- États -------------------------------------------------------------------------------------------------------
+ def valid_state(st):
+     return (isinstance(st, dict) and isinstance(st.get("install"), str) and len(st["install"]) == 32

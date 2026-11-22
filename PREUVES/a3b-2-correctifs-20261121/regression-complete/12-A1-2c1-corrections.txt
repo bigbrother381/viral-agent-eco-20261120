@@ -1,0 +1,26 @@
+﻿suite=12-A1-2c1-corrections exit=0 lances=19 echoues=0 ignores=0 duree=41s RAM_libre_avant=373Mio RAM_libre_apres=404Mio debut=2026-11-21T15:52:58
+test_01_fake_B_C_at_N_plus_1_journal_intact (__main__.Fakes.test_01_fake_B_C_at_N_plus_1_journal_intact) ... ok
+test_01b_limit_rebuild_remains_forgeable_but_visible (__main__.Fakes.test_01b_limit_rebuild_remains_forgeable_but_visible)
+LIMITE documentée : avec B + C falsifiés plus haut que le journal, la porte rebuild accepte le code de ... ok
+test_02_fake_B_C_at_N_sequence_plus_1_different_record (__main__.Fakes.test_02_fake_B_C_at_N_sequence_plus_1_different_record) ... ok
+test_03_same_after_C_flood (__main__.Fakes.test_03_same_after_C_flood) ... ok
+test_04_record_changed_in_B_same_generation (__main__.Fakes.test_04_record_changed_in_B_same_generation) ... ok
+test_04b_record_changed_in_a_confirmed_C_entry_only (__main__.Fakes.test_04b_record_changed_in_a_confirmed_C_entry_only) ... ok
+test_09_ui_none_refused_before_any_write (__main__.NoUI.test_09_ui_none_refused_before_any_write) ... ok
+test_09b_replace_unchanged_without_ui (__main__.NoUI.test_09b_replace_unchanged_without_ui) ... ok
+test_05_cancelled_pending_then_another_N_plus_1_record_accepted (__main__.PowerCut.test_05_cancelled_pending_then_another_N_plus_1_record_accepted) ... ok
+test_06_paper_N_and_N_plus_1_after_cut (__main__.PowerCut.test_06_paper_N_and_N_plus_1_after_cut) ... ok
+test_06b_every_step_before_e_old_code_with_N_after_e_new_code_with_N_plus_1 (__main__.PowerCut.test_06b_every_step_before_e_old_code_with_N_after_e_new_code_with_N_plus_1) ... ok
+test_07a_delay_and_restart_between_start_and_finish (__main__.Rebuild.test_07a_delay_and_restart_between_start_and_finish) ... ok
+test_07b_replay_foreign_expired (__main__.Rebuild.test_07b_replay_foreign_expired) ... ok
+test_07c_wrong_paper_generation_not_counted_not_consumed (__main__.Rebuild.test_07c_wrong_paper_generation_not_counted_not_consumed) ... ok
+test_07d_cut_at_each_step (__main__.Rebuild.test_07d_cut_at_each_step) ... ok
+test_07e_concurrency_threads_and_two_processes (__main__.Rebuild.test_07e_concurrency_threads_and_two_processes) ... ok
+test_08_rebuild_from_rollback_incident_persistent (__main__.Rebuild.test_08_rebuild_from_rollback_incident_persistent) ... ok
+test_08b_C_unavailable_and_B_missing_still_recoverable (__main__.Rebuild.test_08b_C_unavailable_and_B_missing_still_recoverable) ... ok
+test_10_reference_requires_journal_and_two_sources (__main__.Reference.test_10_reference_requires_journal_and_two_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 40.308s
+
+OK

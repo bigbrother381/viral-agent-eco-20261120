@@ -1,0 +1,13 @@
+﻿diff --git "a/PREUVES\\a1-2b-20261120/avant/test_a1_auth.py" b/test_a1_auth.py
+index cf3f091..ea3eeb5 100644
+--- "a/PREUVES\\a1-2b-20261120/avant/test_a1_auth.py"
++++ b/test_a1_auth.py
+@@ -30,7 +30,7 @@ import rest_state as rest
+ import worker_tree
+ 
+ GIB = fx.GIB
+-TEST_PIN = "".join(secrets.choice("0123456789") for _ in range(8))   # PIN de test aléatoire, propre à ce processus
++TEST_PIN = "".join(secrets.choice("0123456789") for _ in range(10))   # PIN de test aléatoire, propre à ce processus
+ WRONG = "000000" if TEST_PIN != "000000" else "111111"
+ 
+ def no_real_process(*a, **k):

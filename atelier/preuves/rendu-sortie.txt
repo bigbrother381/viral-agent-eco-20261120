@@ -1,0 +1,35 @@
+﻿Rendu 1080x1920, 420 images, vers C:\dev\viral-agent-eco-20261120\atelier\sorties\chat-lion-miroir.mp4
+  image   0/420  t= 0.00 s  RAM libre 376 Mio  (  3.6 s)
+  image  30/420  t= 1.00 s  RAM libre 331 Mio  (  5.1 s)
+  image  60/420  t= 2.00 s  RAM libre 336 Mio  (  6.7 s)
+  image  90/420  t= 3.00 s  RAM libre 337 Mio  (  8.3 s)
+  image 120/420  t= 4.00 s  RAM libre 336 Mio  (  9.9 s)
+  image 150/420  t= 5.00 s  RAM libre 340 Mio  ( 11.5 s)
+  image 180/420  t= 6.00 s  RAM libre 339 Mio  ( 13.0 s)
+  image 210/420  t= 7.00 s  RAM libre 340 Mio  ( 14.4 s)
+  image 240/420  t= 8.00 s  RAM libre 340 Mio  ( 16.0 s)
+  image 270/420  t= 9.00 s  RAM libre 341 Mio  ( 17.6 s)
+  image 300/420  t=10.00 s  RAM libre 341 Mio  ( 19.0 s)
+  image 330/420  t=11.00 s  RAM libre 340 Mio  ( 20.3 s)
+  image 360/420  t=12.00 s  RAM libre 339 Mio  ( 21.6 s)
+  image 390/420  t=13.00 s  RAM libre 334 Mio  ( 23.0 s)
+{
+  "fichier": "C:\\dev\\viral-agent-eco-20261120\\atelier\\sorties\\chat-lion-miroir.mp4",
+  "largeur": 1080,
+  "hauteur": 1920,
+  "images": 420,
+  "fps": 30,
+  "duree_s": 14.0,
+  "audio": {
+    "frequence": 44100,
+    "canaux": 1,
+    "aac_octets_par_s": 16000,
+    "gain_normalisation": 0.6121,
+    "pic_avant_normalisation": 1.3886,
+    "synthese_s": 3.4
+  },
+  "temps_rendu_s": 24.9,
+  "ram_max_processus_mio": 194.1,
+  "ram_libre_min_systeme_mio": 331,
+  "police": "Comic Sans MS"
+}

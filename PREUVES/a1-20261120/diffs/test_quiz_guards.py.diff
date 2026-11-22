@@ -1,0 +1,14 @@
+﻿diff --git a/test_quiz_guards.py "b/C:\\dev\\viral-agent-eco-20261120\\test_quiz_guards.py"
+index aa57c8a..265d1d0 100644
+--- a/test_quiz_guards.py
++++ "b/C:\\dev\\viral-agent-eco-20261120\\test_quiz_guards.py"
+@@ -296,7 +296,8 @@ class Admission(unittest.TestCase):
+         folder=self.root/uuid.uuid4().hex;folder.mkdir()
+         (folder/"control-only").touch()
+         shutil.copyfile(tiny_file("witness-input.mp4"),folder/"fixture.mp4")
+-        tree=FixtureTree(folder,"h264-check-decode-fixture")
++        from worker_tree import test_ticket   # A1 (VA-014) : mode fictif (décodeur témoin), ticket de test autorisé
++        tree=FixtureTree(folder,"h264-check-decode-fixture",ticket=test_ticket(folder,"h264-check-decode-fixture"))
+         try:
+             deadline=time.monotonic()+10
+             while not (folder/"decoded-first-frame").exists() and time.monotonic()<deadline and tree.count():

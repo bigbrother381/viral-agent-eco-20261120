@@ -1,0 +1,22 @@
+﻿TÉMOIN OK   tests ciblés non mutés : 18/18
+DÉTECTÉE   1/1  expiration du jeton ignorée
+DÉTECTÉE   1/1  usage unique ignoré
+DÉTECTÉE   1/1  sujet (kit) ignoré
+DÉTECTÉE   1/1  purpose ignoré
+DÉTECTÉE   1/1  max_videos non lié
+DÉTECTÉE   1/1  kit non approuvé accepté
+DÉTECTÉE   1/1  verdict « ok » non exigé
+DÉTECTÉE   1/1  place restante ignorée
+DÉTECTÉE   1/1  consommation répétée acceptée
+DÉTECTÉE   1/1  STOP ne révoque plus
+DÉTECTÉE   1/1  révocation non ancrée
+DÉTECTÉE   1/1  expiration du lot ignorée
+DÉTECTÉE   1/1  empreinte du répertoire non vérifiée
+DÉTECTÉE   1/1  ajout interrompu non retiré
+DÉTECTÉE   1/1  date fournie par le fichier
+DÉTECTÉE   1/1  « produit » accepté
+DÉTECTÉE   1/1  contrôle des déclencheurs au démarrage supprimé
+DÉTECTÉE   1/1  concordance avec le journal supprimée
+DÉTECTÉE   1/1  empreinte de formats.py non vérifiée
+DÉTECTÉE   1/1  confirmation explicite ignorée
+BILAN : 20 / 20

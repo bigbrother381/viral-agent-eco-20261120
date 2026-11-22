@@ -1,0 +1,9 @@
+﻿suite=01-pilotage exit=0 lances=18 echoues=0 ignores=0 RAM_libre_avant=615Mio RAM_libre_apres=625Mio debut=2026-11-20T19:04:34
+suite=02-finalisation exit=0 lances=11 echoues=0 ignores=0 RAM_libre_avant=626Mio RAM_libre_apres=637Mio debut=2026-11-20T19:05:29
+suite=03-echecs exit=1 lances=14 echoues=2 ignores=0 RAM_libre_avant=637Mio RAM_libre_apres=607Mio debut=2026-11-20T19:06:00
+suite=04-verrous-sans-test25 exit=0 lances=25 echoues=0 ignores=0 RAM_libre_avant=607Mio RAM_libre_apres=1069Mio debut=2026-11-20T19:07:51
+suite=05-correction-VA001 exit=0 lances=2 echoues=0 ignores=0 RAM_libre_avant=1072Mio RAM_libre_apres=1102Mio debut=2026-11-20T19:08:32
+suite=06-mode-economique exit=0 lances=20 echoues=0 ignores=0 RAM_libre_avant=1103Mio RAM_libre_apres=1291Mio debut=2026-11-20T19:08:42
+suite=07-VA009 exit=0 lances=12 echoues=0 ignores=0 RAM_libre_avant=1292Mio RAM_libre_apres=1294Mio debut=2026-11-20T19:10:03
+suite=08-E1-pause exit=0 lances=5 echoues=0 ignores=0 RAM_libre_avant=1284Mio RAM_libre_apres=1272Mio debut=2026-11-20T19:10:39
+suite=09-A1-autorisation exit=0 lances=24 echoues=0 ignores=0 RAM_libre_avant=1274Mio RAM_libre_apres=1287Mio debut=2026-11-20T19:11:09

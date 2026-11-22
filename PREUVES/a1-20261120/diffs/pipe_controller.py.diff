@@ -1,0 +1,17 @@
+﻿diff --git a/pipe_controller.py "b/C:\\dev\\viral-agent-eco-20261120\\pipe_controller.py"
+index a4c9895..9aaa36c 100644
+--- a/pipe_controller.py
++++ "b/C:\\dev\\viral-agent-eco-20261120\\pipe_controller.py"
+@@ -55,8 +55,11 @@ class Commands:
+             for line in sys.stdin:
+                 if len(line)>256:continue
+                 parts=line.strip().split(" ",1)
+-                if parts and parts[0] in ("arm","start","confirm","pause","stop","cancel","close"):
++                # A1 : « authorize <PIN> » arrive par le tube anonyme (jamais en argument de commande) ;
++                # il n'est ni réaffiché ni journalisé ; sans PIN valide, le moteur ne délivre rien.
++                if parts and parts[0] in ("arm","start","confirm","pause","stop","cancel","close","authorize"):
+                     self.send(parts[0],parts[1] if len(parts)>1 else "")
++                line=parts=None
+         finally:self.send("close")
+ 
+ def main():

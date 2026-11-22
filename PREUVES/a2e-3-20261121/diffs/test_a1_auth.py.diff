@@ -1,0 +1,22 @@
+﻿diff --git "a/PREUVES\\a2e-3-20261121/avant/tests/test_a1_auth.py" b/test_a1_auth.py
+index faf1423..65d1cf2 100644
+--- "a/PREUVES\\a2e-3-20261121/avant/tests/test_a1_auth.py"
++++ b/test_a1_auth.py
+@@ -313,7 +313,7 @@ class Admission(Base):
+ 
+     def test_a08_low_ram_refused_without_consuming_grant_or_cadence(self):
+         cid, token, attempt = self.ready()
+-        self.m.ram = 1024 * 2**20 - 1
++        self.m.ram = 700 * 2**20   # A2e-3 : plancher 768 Mio
+         with self.assertRaises(rest.ResourcePause): self.admit(cid, attempt, token)
+         self.assertEqual(self.state_of(token), "ISSUED"); self.assertIsNone(self.q("SELECT * FROM start_cadence"))
+         self.m.ram = 2 * GIB; self.admit(cid, attempt, token); self.assertEqual(self.state_of(token), "CONSUMED")
+@@ -382,7 +382,7 @@ class Diagnostic(Base):
+     def test_d01_enabled_needs_ram_and_pin_grant(self):
+         self.set_pin(); self.armed()
+         with self.assertRaises(rest.ResourcePause): self.e.inspect_h264("h264-check", reading=None)   # pas de mesure
+-        self.m.ram = 1024 * 2**20 - 1
++        self.m.ram = 700 * 2**20   # A2e-3 : plancher 768 Mio
+         with self.assertRaises(rest.ResourcePause): self.e.inspect_h264("h264-check", reading=self.m.read)
+         self.m.ram = 2 * GIB
+         with self.assertRaisesRegex(Blocked, "authorization"): self.e.inspect_h264("h264-check", reading=self.m.read)

@@ -1,0 +1,145 @@
+﻿diff --git "a/PREUVES\\a2e-3-20261121/avant/adaptive.py" b/adaptive.py
+index bb7a044..27d70b6 100644
+--- "a/PREUVES\\a2e-3-20261121/avant/adaptive.py"
++++ b/adaptive.py
+@@ -27,6 +27,7 @@ CADENCE_FAULT_DDL = """CREATE TABLE IF NOT EXISTS cadence_fault(
+     id INTEGER PRIMARY KEY, at INTEGER, reason TEXT NOT NULL, cleared INTEGER NOT NULL DEFAULT 0)"""
+ 
+ GIB = 1024**3
++MIB = 1024**2
+ DAY = 86400
+ SIX_HOURS = 21600
+ POLICY = Path(__file__).with_name("policy.json")
+@@ -51,8 +52,8 @@ def policy(path=POLICY):
+             raise ValueError(key)
+     for k, lo, hi in (("cycle_max",1,20),("day_max",1,80),("hours_between_cycles",6,24),
+                       ("cycles_per_day",1,4),("queue_limit",1,100),("max_storage_bytes",1,10**10),
+-                      ("ram_floor_bytes",GIB,2**60),("free_disk_floor_bytes",5_000_000_000,2**60),
+-                      ("cpu_limit",1,85),("disk_busy_limit",1,90),("sample_max_age_seconds",1,2),
++                      ("ram_floor_bytes",768*MIB,2**60),("free_disk_floor_bytes",GIB,2**60),
++                      ("cpu_limit",1,95),("sample_max_age_seconds",1,2),
+                       ("forecast_bytes_per_video",1,2**40),("temporary_peak_bytes",1,2**40)):
+         integer(k,lo,hi)
+     if p["stages"] != [1,5,20] or any(type(i) is not int for i in p["stages"]):
+@@ -60,15 +61,18 @@ def policy(path=POLICY):
+     period = p["monitor_period_seconds"]
+     if type(period) not in (float,int) or not 0.05 <= period <= 0.5:
+         raise ValueError("monitor_period_seconds")
+-    integer("resume_ram_bytes",p["ram_floor_bytes"]+1,2**60)
++    # A2e-3 (décision de Billel du 21/11/2026) : RAM critique pendant l'encodage (seuil PROVISOIRE, jamais sous 300 Mio) ;
++    # reprise dès le plancher retrouvé ; l'activité disque n'est plus un motif de refus (aucune clé disque).
++    integer("ram_critical_bytes",300*MIB,p["ram_floor_bytes"]-1)
++    integer("resume_ram_bytes",p["ram_floor_bytes"],2**60)
+     integer("resume_cpu_percent",1,p["cpu_limit"]-1)
+-    integer("resume_disk_busy_percent",1,p["disk_busy_limit"]-1)
+     integer("resume_disk_margin_bytes",1,2**40)
+     integer("rest_sample_seconds",1,10)
+     integer("stable_seconds",2*p["rest_sample_seconds"],3600)
+     integer("retry_seconds",p["stable_seconds"],86400)
+-    # Economy mode: provisional 2 h minimum between admitted start attempts; can never be configured lower.
+-    integer("min_start_interval_seconds",7200,86400)
++    # Mode économique : au moins 300 s entre deux tentatives admises (décision de Billel du 21/11/2026) ; jamais moins.
++    # L'anti-rejeu ne dépend PAS de ce délai : il repose sur les autorisations à usage unique (real_auth.consume).
++    integer("min_start_interval_seconds",300,86400)
+     return p
+ 
+ @dataclass(frozen=True)
+@@ -80,23 +84,43 @@ class Reading:
+     free: int
+     other_encoders: int
+ 
+-def checked(p,s,now=None):
++PHASES = {"admission": "avant lancement", "encoding": "encodage"}
++
++def _mio(n):
++    return f"{n/MIB:.0f} Mio"
++
++def checked(p,s,now=None,phase="admission"):
++    """Contrôle des ressources (A2e-3, décision de Billel du 21/11/2026). Chaque refus donne la CAUSE, la PHASE et les
++    VALEURS mesurées (aucun secret).
++    - « admission » (avant lancement) : RAM >= ram_floor_bytes ; CPU < cpu_limit (la mesure Windows fournit une fenêtre
++      stable, pas un pic isolé) ; espace libre >= réserve + prévision + pic temporaire ; aucun autre encodeur.
++    - « encoding » (pendant l'encodage) : AUCUN arrêt pour la charge CPU ; arrêt si RAM < ram_critical_bytes ou si la
++      réserve d'espace disque est entamée ; autre encodeur et télémétrie inchangés.
++    L'activité disque (% busy) n'est jamais un motif de refus."""
++    label = PHASES[phase]
+     if now is None: now=time.monotonic()
+     if not isinstance(s,Reading):
+-        raise rest.ResourcePause("unavailable telemetry")
++        raise rest.ResourcePause(f"télémétrie indisponible ({label})")
+     if (type(s.monotonic) not in (int,float) or not 0<=now-s.monotonic<=p["sample_max_age_seconds"]
+         or type(s.ram) is not int or s.ram<0 or type(s.free) is not int or s.free<0
+         or type(s.other_encoders) is not int or s.other_encoders<0
+         or any(type(x) not in (int,float) or not 0<=x<=100 for x in (s.cpu,s.busy))):
+-        raise rest.ResourcePause("invalid or stale telemetry")
+-    if s.ram<p["ram_floor_bytes"]:
+-        raise rest.ResourcePause("low RAM")
+-    if s.cpu>=p["cpu_limit"] or s.busy>=p["disk_busy_limit"]:
+-        raise rest.ResourcePause("busy CPU or disk")
+-    if s.free-p["temporary_peak_bytes"]-p["forecast_bytes_per_video"]<p["free_disk_floor_bytes"]:
+-        raise rest.ResourcePause("low disk space")
++        raise rest.ResourcePause(f"télémétrie invalide ou périmée ({label})")
++    if phase=="admission":
++        if s.ram<p["ram_floor_bytes"]:
++            raise rest.ResourcePause(f"RAM {_mio(s.ram)} < {_mio(p['ram_floor_bytes'])} ({label})")
++        if s.cpu>=p["cpu_limit"]:
++            raise rest.ResourcePause(f"CPU {s.cpu:.0f} % >= {p['cpu_limit']} % ({label})")
++        need=p["free_disk_floor_bytes"]+p["temporary_peak_bytes"]+p["forecast_bytes_per_video"]
++        if s.free<need:
++            raise rest.ResourcePause(f"espace disque {_mio(s.free)} < réserve {_mio(need)} ({label})")
++    else:
++        if s.ram<p["ram_critical_bytes"]:
++            raise rest.ResourcePause(f"RAM {_mio(s.ram)} < {_mio(p['ram_critical_bytes'])} ({label})")
++        if s.free<p["free_disk_floor_bytes"]:
++            raise rest.ResourcePause(f"espace disque {_mio(s.free)} < réserve {_mio(p['free_disk_floor_bytes'])} ({label})")
+     if s.other_encoders:
+-        raise rest.ResourcePause("other encoding activity")
++        raise rest.ResourcePause(f"autre encodeur actif ({s.other_encoders}) ({label})")
+     return s
+ 
+ class Engine:
+@@ -532,8 +556,7 @@ class Engine:
+             if phase!="PAUSE" or cid not in self.recovery:
+                 raise rest.Critical("unknown recovery state")
+             p=self.p
+-            strong=(sample.ram>=p["resume_ram_bytes"] and sample.cpu<=p["resume_cpu_percent"]
+-                    and sample.busy<=p["resume_disk_busy_percent"] and
++            strong=(sample.ram>=p["resume_ram_bytes"] and sample.cpu<=p["resume_cpu_percent"] and
+                     sample.free>=p["free_disk_floor_bytes"]+p["forecast_bytes_per_video"]+
+                                  p["temporary_peak_bytes"]+p["resume_disk_margin_bytes"])
+             if not self.recovery[cid].observe(sample.monotonic,strong,now=self.tick(),
+@@ -582,6 +605,7 @@ class Engine:
+         proof=None
+         decoding=False
+         self.last_disposition=None
++        self.encoding_min_ram=None   # A2e-3 : RAM minimale mesurée pendant l'encodage (affichée et journalisée)
+         try:
+             if not self.observe(cid,self.sample(reading)):
+                 raise rest.ResourcePause("awaiting stable resources")
+@@ -614,7 +638,7 @@ class Engine:
+             def checkpoint_output():
+                 with self.safety_tx() as conn:
+                     self._window(conn,cid)
+-                    checked(self.p,self.sample(reading),self.tick())
++                    checked(self.p,self.sample(reading),self.tick(),phase="encoding")
+             while True:
+                 if real and proof is None and not tree.count() and tree.return_code()==0:
+                     target=folder/"trial.mp4"
+@@ -663,7 +687,8 @@ class Engine:
+                             raise failures.WorkerFailure("OUTPUT_IO")
+                         if not finished:
+                             raise failures.WorkerFailure("INCOMPLETE_OUTPUT")
+-                    checked(self.p,self.sample(reading),self.tick())
++                    s=checked(self.p,self.sample(reading),self.tick(),phase="encoding")
++                    self.encoding_min_ram=s.ram if self.encoding_min_ram is None else min(self.encoding_min_ram,s.ram)
+                     if ended:
+                         with self.gate.intent:
+                             if self.gate.latched.is_set():raise Blocked("STOP before completion")
+@@ -676,6 +701,7 @@ class Engine:
+                             if cursor.rowcount!=1:raise rest.Critical("lost task ownership")
+                             db.execute("UPDATE render_attempt SET state=? WHERE folder=?",(final_state,folder.name))
+                             self.gate.log(db,"supervisor",row["epoch"],"ENCODER_TREE_COMPLETE",detail=folder.name)
++                            self.gate.log(db,"resources",row["epoch"],"ENCODING_RAM_MIN",detail=_mio(self.encoding_min_ram))
+                             return ticket
+                 self.gate.latched.wait(self.p["monitor_period_seconds"])
+         except failures.WorkerFailure as err:

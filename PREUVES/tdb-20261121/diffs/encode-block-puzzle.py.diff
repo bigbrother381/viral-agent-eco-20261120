@@ -1,0 +1,43 @@
+﻿diff --git a/PREUVES/tdb-20261121/avant/encode-block-puzzle.py b/encode-block-puzzle.py
+index f8e2a70..66e285d 100644
+--- a/PREUVES/tdb-20261121/avant/encode-block-puzzle.py
++++ b/encode-block-puzzle.py
+@@ -36,6 +36,27 @@ def resource_checkpoint(folder,limits,meter,checked):
+     except ResourcePause as err:
+         resource_stop(folder,"ressources",str(err))
+ 
++PROGRESS_EVERY=10        # tableau de bord : progress.json toutes les 10 images
++TOTAL_FRAMES=540
++PRE_LOOP_CHECKPOINTS=4   # h264_native.encode_original_frames : 4 points de contrôle avant la boucle, puis 2 par image
++
++def progress_writer(folder,total=TOTAL_FRAMES):
++    """Progression pour le tableau de bord (image terminée / 540), écrite toutes les 10 images dans le dossier de
++    tentative. Lecture seule de l'état ; une erreur d'écriture de la progression est ignorée (sans effet sur l'encodage)."""
++    state={"calls":0,"written":-PROGRESS_EVERY}
++    def tick():
++        state["calls"]+=1
++        frame=min(total,max(0,(state["calls"]-PRE_LOOP_CHECKPOINTS)//2))
++        if frame-state["written"]>=PROGRESS_EVERY or (frame==total and state["written"]!=total):
++            state["written"]=frame
++            try:
++                tmp=folder/"progress.json.tmp"
++                tmp.write_text(json.dumps({"frame":frame,"total":total}),encoding="utf-8")
++                os.replace(tmp,folder/"progress.json")
++            except OSError:
++                pass
++    return tick
++
+ def real_entry(folder):
+     from h264_native import encode_original_frames,require_render_authorization
+     from adaptive import checked,policy
+@@ -48,8 +69,10 @@ def real_entry(folder):
+             if (folder/"stop.signal").exists():raise InterruptedError("STOP")
+             time.sleep(.04)
+         limits=policy()
++        progress=progress_writer(folder)
+         def checkpoint():
+             resource_checkpoint(folder,limits,meter,checked)
++            progress()
+         try:
+             encode_original_frames(folder.parent/"approved-frames",folder/"trial.mp4",checkpoint)
+         except MemoryError:

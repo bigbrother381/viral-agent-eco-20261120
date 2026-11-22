@@ -1,0 +1,238 @@
+﻿diff --git "a/PREUVES\\a1-2c-3-20261120/avant/eventlog_anchor.py" b/eventlog_anchor.py
+index dff2fa9..64667f0 100644
+--- "a/PREUVES\\a1-2c-3-20261120/avant/eventlog_anchor.py"
++++ b/eventlog_anchor.py
+@@ -17,8 +17,10 @@ LIMITES : n'importe quel programme de la session peut écrire de fausses entrée
+ à 20 Mio ; effacement par un programme élevé. DÉTECTION, pas PROTECTION.
+ """
+ import ctypes
++import hashlib
+ import json
+ import struct
++import threading
+ 
+ import anchors
+ 
+@@ -29,6 +31,8 @@ MAX_CHARS = 31839
+ EVENTLOG_INFORMATION_TYPE = 0x0004
+ EVENTLOG_SEQUENTIAL_READ = 0x0001
+ EVENTLOG_FORWARDS_READ = 0x0004
++EVENTLOG_SEEK_READ = 0x0002
++ERROR_EVENTLOG_FILE_CHANGED = 1503
+ ERROR_HANDLE_EOF = 38
+ ERROR_INSUFFICIENT_BUFFER = 122
+ BLOCK = 64 * 1024
+@@ -57,6 +61,12 @@ class _RealApi:
+         self.ReportEventW.restype = w.BOOL
+         self.DeregisterEventSource = dll.DeregisterEventSource
+         self.DeregisterEventSource.argtypes, self.DeregisterEventSource.restype = [w.HANDLE], w.BOOL
++        self.GetOldestEventLogRecord = dll.GetOldestEventLogRecord
++        self.GetOldestEventLogRecord.argtypes = [w.HANDLE, ctypes.POINTER(ctypes.c_ulong)]
++        self.GetOldestEventLogRecord.restype = w.BOOL
++        self.GetNumberOfEventLogRecords = dll.GetNumberOfEventLogRecords
++        self.GetNumberOfEventLogRecords.argtypes = [w.HANDLE, ctypes.POINTER(ctypes.c_ulong)]
++        self.GetNumberOfEventLogRecords.restype = w.BOOL
+     def last_error(self):
+         return ctypes.get_last_error()
+ 
+@@ -123,40 +133,163 @@ def encode_entry(entry):
+         raise anchors.AnchorUnavailable("anchor C entry too long")
+     return s
+ 
++class _Retry(Exception):
++    """Erreur passagère ou incohérence : UNE SEULE relecture complète, puis None."""
++
++def split_records(buf):
++    """Découpe un tampon en enregistrements bruts à longueur sûre : [(numéro, date, octets bruts)]."""
++    out, pos, n = [], 0, len(buf)
++    while pos + HEADER.size <= n:
++        length, _res, number, time_generated = struct.unpack_from("<IIII", buf, pos)
++        if length < HEADER.size + 4 or length % 4 or pos + length > n:
++            break
++        out.append((number, time_generated, bytes(buf[pos:pos + length])))
++        pos += length
++    return out
++
+ class WindowsEventLog(anchors.EventLogAnchor):
+-    """Ancre C réelle. AUCUNE création de source, AUCUNE élévation, AUCUN effacement."""
++    """Ancre C réelle. AUCUNE création de source, AUCUNE élévation, AUCUN effacement.
++
++    A1.2c-3 — cache avec PREUVE DE CONTINUITÉ (propre à l'instance et au processus, jamais écrit sur disque) :
++    - à chaque read() : GetOldestEventLogRecord + GetNumberOfEventLogRecords (plus ancien, plus récent) ;
++    - plus ancien ou plus récent inchangés : relecture du SEUL dernier enregistrement connu (EVENTLOG_SEEK_READ) et
++      comparaison (numéro, date, SHA-256 des octets bruts) ; identique -> résultat en cache ; sinon relecture complète ;
++    - nouveaux enregistrements : même vérification, puis lecture des SEULS nouveaux (SEEK au dernier numéro + 1) ;
++    - plus ancien qui avance (rotation), qui recule, plus récent qui recule, journal vide (effacement) -> relecture
++      complète ; le résultat ne contient jamais une entrée disparue du journal ;
++    - erreur passagère ou incohérence -> cache VIDÉ, UNE relecture complète ; nouvel échec -> None (« C indisponible »).
++      Un ancien résultat n'est JAMAIS renvoyé après un échec.
++    LIMITE (condition 1 de Billel, testée) : le remplacement d'un enregistrement ANCIEN (pas le dernier) à numéros
++    inchangés N'EST PAS détecté par le cache ; une telle modification exige normalement des droits élevés, et un
++    programme élevé contourne de toute façon tout.
++    Repli : une API sans GetOldestEventLogRecord / GetNumberOfEventLogRecords (faux API d'A1.2c-2) -> lecture complète
++    fraîche à CHAQUE appel, sans cache (comportement A1.2c-2)."""
+     def __init__(self, api_loader=None):
+         self._loader = api_loader or _load_api
++        self._lock = threading.Lock()
++        self._cache = None
++        self.stats = dict(full=0, incremental=0, cached=0, failures=0)
++
++    # --- lecture brute -------------------------------------------------------------------------------------------
++    def _read_records(self, api, handle, seek=None, single=False):
++        """Lecture vers l'avant jusqu'à la fin (ou un seul tampon si single). Toute erreur hors fin -> _Retry."""
++        size, out, first = BLOCK, [], True
++        while True:
++            buf = ctypes.create_string_buffer(size)
++            read, needed = ctypes.c_ulong(0), ctypes.c_ulong(0)
++            if seek is not None and first:
++                flags, offset = EVENTLOG_SEEK_READ | EVENTLOG_FORWARDS_READ, seek
++            else:
++                flags, offset = EVENTLOG_SEQUENTIAL_READ | EVENTLOG_FORWARDS_READ, 0
++            ok = api.ReadEventLogW(handle, flags, offset, buf, size, ctypes.byref(read), ctypes.byref(needed))
++            if not ok:
++                err = api.last_error()
++                if err == ERROR_HANDLE_EOF and not (seek is not None and first):
++                    return out
++                if err == ERROR_INSUFFICIENT_BUFFER and BLOCK <= needed.value <= MAX_BUFFER:
++                    size = needed.value
++                    continue
++                raise _Retry(f"read error {err}")            # ERROR_EVENTLOG_FILE_CHANGED, EOF inattendu, etc.
++            frames = split_records(buf.raw[:read.value])
++            if not frames:
++                raise _Retry("empty buffer")
++            out.extend(frames)
++            first, size = False, BLOCK
++            if single:
++                return out
++
++    def _info(self, api, handle):
++        oldest, count = ctypes.c_ulong(0), ctypes.c_ulong(0)
++        if not api.GetOldestEventLogRecord(handle, ctypes.byref(oldest)):
++            raise _Retry("GetOldestEventLogRecord")
++        if not api.GetNumberOfEventLogRecords(handle, ctypes.byref(count)):
++            raise _Retry("GetNumberOfEventLogRecords")
++        return oldest.value, count.value
++
++    @staticmethod
++    def _viral(frames):
++        """Enregistrements analysés, réduits à la source « ViralAgent » (seuls utiles à decode_entries)."""
++        out = []
++        for _n, _t, raw in frames:
++            out.extend(r for r in parse_records(raw) if r[1] == SOURCE)
++        return out
++
++    # --- trois chemins -----------------------------------------------------------------------------------------------
++    def _full(self, api, handle):
++        oldest, count = self._info(api, handle)
++        frames = self._read_records(api, handle)
++        if self._info(api, handle) != (oldest, count):
++            raise _Retry("log changed during the full read")
++        numbers = [n for n, _t, _r in frames]
++        if count == 0:
++            if frames:
++                raise _Retry("records in an empty log")
++            self._cache = dict(oldest=oldest, newest=None, last=None, viral=[])
++        else:
++            newest = oldest + count - 1
++            if not frames or numbers[0] != oldest or numbers[-1] != newest or numbers != list(range(oldest, newest + 1)):
++                raise _Retry("inconsistent record numbers")
++            n, tg, raw = frames[-1]
++            self._cache = dict(oldest=oldest, newest=newest, last=(n, tg, hashlib.sha256(raw).hexdigest()),
++                               viral=self._viral(frames))
++        self.stats["full"] += 1
++        return decode_entries(self._cache["viral"])
++
++    def _last_matches(self, api, handle, last):
++        n, tg, digest = last
++        frames = self._read_records(api, handle, seek=n, single=True)
++        fn, ftg, raw = frames[0]
++        return fn == n and ftg == tg and hashlib.sha256(raw).hexdigest() == digest
++
++    def _read_once(self, api, handle):
++        c = self._cache
++        oldest, count = self._info(api, handle)
++        if c is None or count == 0 or c["newest"] is None or oldest != c["oldest"]:
++            return self._full(api, handle)                 # premier appel, effacement, rotation ou recul
++        newest = oldest + count - 1
++        if newest < c["newest"]:
++            return self._full(api, handle)                 # le plus récent recule
++        if not continuity_ok(self, api, handle, c["last"]):
++            return self._full(api, handle)                 # dernier enregistrement remplacé
++        if newest == c["newest"]:
++            self.stats["cached"] += 1
++            return decode_entries(c["viral"])
++        frames = self._read_records(api, handle, seek=c["newest"] + 1)
++        numbers = [n for n, _t, _r in frames]
++        if numbers != list(range(c["newest"] + 1, c["newest"] + 1 + len(numbers))) or not numbers or numbers[-1] < newest:
++            raise _Retry("inconsistent new records")
++        if self._info(api, handle)[0] != oldest:
++            raise _Retry("rotation during the incremental read")
++        n, tg, raw = frames[-1]
++        c.update(newest=n, last=(n, tg, hashlib.sha256(raw).hexdigest()), viral=c["viral"] + self._viral(frames))
++        self.stats["incremental"] += 1
++        return decode_entries(c["viral"])
++
++    def _legacy_full(self, api, handle):
++        """Repli sans cache (API sans fonctions d'information) : lecture complète fraîche à chaque appel."""
++        frames = self._read_records(api, handle)
++        self.stats["full"] += 1
++        return decode_entries([r for _n, _t, raw in frames for r in parse_records(raw)])
+ 
+     def read(self):
+-        try:
+-            api = self._loader()
+-            handle = api.OpenEventLogW(None, "Application")
+-            if not handle:
+-                return None
+-            try:
+-                size, records = BLOCK, []
+-                while True:
+-                    buf = ctypes.create_string_buffer(size)
+-                    read, needed = ctypes.c_ulong(0), ctypes.c_ulong(0)
+-                    ok = api.ReadEventLogW(handle, EVENTLOG_SEQUENTIAL_READ | EVENTLOG_FORWARDS_READ, 0, buf, size,
+-                                           ctypes.byref(read), ctypes.byref(needed))
+-                    if not ok:
+-                        err = api.last_error()
+-                        if err == ERROR_HANDLE_EOF:
+-                            break
+-                        if err == ERROR_INSUFFICIENT_BUFFER and BLOCK <= needed.value <= MAX_BUFFER:
+-                            size = needed.value
+-                            continue
+-                        return None
+-                    records.extend(parse_records(buf.raw[:read.value]))
+-                    size = BLOCK
+-            finally:
+-                api.CloseEventLog(handle)
+-            self.records_read = len(records)
+-            return decode_entries(records)
+-        except Exception:
+-            return None
++        with self._lock:                                   # un seul read() à la fois par processus
++            for attempt in (1, 2):
++                try:
++                    api = self._loader()
++                    handle = api.OpenEventLogW(None, "Application")
++                    if not handle:
++                        raise _Retry("OpenEventLogW")
++                    try:
++                        if not (hasattr(api, "GetOldestEventLogRecord") and hasattr(api, "GetNumberOfEventLogRecords")):
++                            self._cache = None
++                            return self._legacy_full(api, handle)
++                        return self._full(api, handle) if attempt == 2 else self._read_once(api, handle)
++                    finally:
++                        api.CloseEventLog(handle)
++                except Exception:
++                    self._cache = None                     # VIDÉ immédiatement : jamais d'ancien résultat
++                    self.stats["failures"] += 1
++            return None                                    # deux échecs : « C indisponible »
+ 
+     def append(self, entry):
+         if not anchors.real_anchors_armed():
+@@ -177,3 +310,7 @@ class WindowsEventLog(anchors.EventLogAnchor):
+             raise
+         except Exception as error:
+             raise anchors.AnchorUnavailable("anchor C: " + type(error).__name__)
++
++def continuity_ok(log, api, handle, last):
++    """Preuve de continuité : le dernier enregistrement connu est toujours là, identique (numéro, date, SHA-256)."""
++    return last is not None and log._last_matches(api, handle, last)

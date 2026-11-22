@@ -1,0 +1,100 @@
+﻿diff --git a/test_a1_auth.py "b/C:\\dev\\viral-agent-eco-20261120\\test_a1_auth.py"
+index 8065367..cf3f091 100644
+--- a/test_a1_auth.py
++++ "b/C:\\dev\\viral-agent-eco-20261120\\test_a1_auth.py"
+@@ -59,12 +59,12 @@ class Base(unittest.TestCase):
+         finally: self.e.close()
+         self.assertFalse(list(self.root.rglob("*.mp4")))
+     # helpers
+-    def set_pin(self): owner_pin.save(self.pin_store, owner_pin.make_record(TEST_PIN))
++    def set_pin(self): self.e.configure_owner_pin(TEST_PIN)   # A1.1 : enregistré au journal (empreinte du fichier)
+     def q(self, sql, args=()):
+         with self.e.gate.connection() as db: return db.execute(sql, args).fetchone()
+     def n(self, sql, args=()): return self.q(sql, args)[0]
+     def confirm(self, kind):
+-        self.p.apply(kind); ch = self.p.snapshot()["challenge"]; self.assertTrue(ch, self.p.reason)
++        self.p.apply(kind, TEST_PIN if kind == "arm" else ""); ch = self.p.snapshot()["challenge"]; self.assertTrue(ch, self.p.reason)
+         self.p.apply("confirm", ch); return self.p.snapshot()
+     def armed(self): self.assertEqual(self.confirm("arm")["status"], "Prêt")
+     def cycle(self): self.armed(); return self.e.new_cycle()
+@@ -76,8 +76,9 @@ class Base(unittest.TestCase):
+ 
+ class PinAndController(Base):
+     def test_t01_no_pin_configured_refused(self):
+-        cid = self.cycle()
+-        with self.assertRaisesRegex(Blocked, "not configured"): self.grant(cid)
++        self.p.apply("arm", TEST_PIN)                                # A1.1 : sans PIN configuré, même le réarmement est refusé
++        self.assertIn("Aucun PIN", self.p.reason); self.assertEqual(self.p.snapshot()["status"], "STOP verrouillé")
++        with self.assertRaisesRegex(Blocked, "not configured"): self.e.issue_arm_grant(TEST_PIN)
+         self.assertEqual(self.guard(), (0, 0)); self.assertEqual(self.n("SELECT COUNT(*) FROM render_grant"), 0)
+ 
+     def test_t02_wrong_pin_refused_and_counted(self):
+@@ -97,16 +98,21 @@ class PinAndController(Base):
+         self.assertIn("locked", str(err.exception)); self.assertEqual(self.guard(), (3, 1))
+         self.assertEqual(self.state_of(token), "CANCELLED")         # blocage : autorisations annulées
+         with self.assertRaisesRegex(Blocked, "locked"): self.grant(cid)   # même le bon PIN est refusé
+-        self.e.close(); self.boot(False); self.armed()
++        self.e.close(); self.boot(False)
+         self.assertEqual(self.guard(), (3, 1))                      # survit au redémarrage
++        self.p.apply("arm", TEST_PIN)                               # A1.1 M2 : réarmement refusé, PIN bloqué
++        self.assertIn("bloqué", self.p.reason); self.assertEqual(self.p.snapshot()["status"], "STOP verrouillé")
+         self.p.apply("reset-lock", TEST_PIN); self.assertIn("inconnue", self.p.reason)   # aucune commande du contrôleur
+         self.p.apply("authorize", TEST_PIN); self.assertFalse(self.p.snapshot()["real_authorization"])
+         with self.assertRaisesRegex(Blocked, "delay"): self.e.reset_pin_lock(TEST_PIN)   # avant le délai
+         self.clock.t += real_auth.LOCK_DELAY_SECONDS
+         with self.assertRaisesRegex(Blocked, "invalid"): self.e.reset_pin_lock(WRONG)
+         self.assertEqual(self.guard(), (3, 1))
++        with self.assertRaisesRegex(Blocked, "delay"): self.e.reset_pin_lock(TEST_PIN)   # un échec relance le délai
++        self.clock.t += real_auth.LOCK_DELAY_SECONDS
+         self.e.reset_pin_lock(TEST_PIN)                             # chemin de l'outil local (configure_pin.py)
+         self.assertEqual(self.guard(), (0, 0))
++        self.armed()                                                # après réarmement contrôlé du PIN
+ 
+     def test_t04_injected_stdin_commands_without_pin_script_launched_controller(self):
+         """Contrôleur lancé directement par un script, commandes injectées sur l'entrée : aucune autorisation."""
+@@ -132,13 +138,14 @@ class PinAndController(Base):
+             view(lambda v: v["status"] == "STOP verrouillé")
+             send("authorize " + WRONG)                              # en STOP : refus
+             send("authorize")                                       # sans PIN
+-            send("arm"); v = view(lambda v: v["pending"] == "arm"); send("confirm " + v["challenge"])
+-            view(lambda v: v["code"] == "armed")
+-            send("start"); v = view(lambda v: v["pending"] == "start"); send("confirm " + v["challenge"])
+-            view(lambda v: v["status"] == "Simulation en cours")
+-            send("authorize " + WRONG)                              # cycle ouvert, aucun PIN configuré
+-            v = view(lambda v: "PIN" in v["reason"])
+-            self.assertIn("Aucun PIN", v["reason"]); self.assertFalse(v["real_authorization"])
++            send("arm")                                             # A1.1 M2 : réarmement sans PIN
++            send("arm " + WRONG)                                    # réarmement avec un PIN, aucun PIN configuré
++            v = view(lambda v: "Aucun PIN" in v["reason"])
++            send("confirm " + "0" * 32)                             # confirmation inventée
++            time.sleep(1.5)
++            v = view(lambda v: True)
++            self.assertEqual(v["status"], "STOP verrouillé"); self.assertFalse(v["real_authorization"])
++            self.assertEqual(v["pending"], "")
+             send("close"); proc.wait(15)
+         finally:
+             if proc.poll() is None: proc.kill()
+@@ -166,7 +173,7 @@ class PinAndController(Base):
+         self.assertEqual(self.state_of(token), "CANCELLED")
+ 
+     def test_t06_diagnostic_disabled(self):
+-        self.armed()
++        self.set_pin(); self.armed()
+         with self.assertRaisesRegex(Blocked, "diagnostic disabled"): self.e.inspect_h264("h264-check")
+ 
+     def test_t07_no_trace_of_pin_or_token(self):
+@@ -364,12 +371,12 @@ class Admission(Base):
+     def test_a13_engine_refuses_grant_under_stop(self):
+         self.set_pin(); cid = self.cycle(); self.e.stop("test")
+         with self.assertRaises(Blocked): self.grant(cid)
+-        self.assertEqual(self.n("SELECT COUNT(*) FROM render_grant"), 0); self.assertEqual(self.guard(), (0, 0))
++        self.assertEqual(self.n("SELECT COUNT(*) FROM render_grant WHERE purpose='render'"), 0); self.assertEqual(self.guard(), (0, 0))
+ 
+ class Diagnostic(Base):
+     DIAG_ENABLED = True
+     def test_d01_enabled_needs_ram_and_pin_grant(self):
+-        self.armed()
++        self.set_pin(); self.armed()
+         with self.assertRaises(rest.ResourcePause): self.e.inspect_h264("h264-check", reading=None)   # pas de mesure
+         self.m.ram = 1024 * 2**20 - 1
+         with self.assertRaises(rest.ResourcePause): self.e.inspect_h264("h264-check", reading=self.m.read)

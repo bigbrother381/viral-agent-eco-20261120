@@ -1,0 +1,21 @@
+﻿test_s01_conform_writes_nothing_controller_open (__main__.Status.test_s01_conform_writes_nothing_controller_open) ... ok
+test_s02_no_secret_displayed (__main__.Status.test_s02_no_secret_displayed) ... ok
+test_s03_each_anchor_state (__main__.Status.test_s03_each_anchor_state) ... ok
+test_s04_no_install_and_pin_incidents (__main__.Status.test_s04_no_install_and_pin_incidents) ... ok
+test_s05_locked_pin_and_open_incidents (__main__.Status.test_s05_locked_pin_and_open_incidents) ... ok
+test_s06_journal_without_security_tables_untouched (__main__.Status.test_s06_journal_without_security_tables_untouched) ... ok
+test_s07_read_errors_exit_2 (__main__.Status.test_s07_read_errors_exit_2) ... ok
+test_s08_other_essai_refused (__main__.Status.test_s08_other_essai_refused) ... ok
+test_s09_readonly_anchor_b (__main__.Status.test_s09_readonly_anchor_b) ... ok
+test_s10_tool_never_uses_engine_or_writers (__main__.Status.test_s10_tool_never_uses_engine_or_writers) ... C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000002B4C37FC040>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000002B4C375B920>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.948s
+
+OK

@@ -1,0 +1,4 @@
+﻿MANIFEST attendu par le moteur : MANIFESTE.json ; MANIFEST_SHA : 3ac1d901329ed9c2b2ed9f8845d1f484023232fe243673f74829ad0b4924aada
+pin_poses : REUSSI ; 16 poses verrouillees : 0, 3, 6, 9, 90, 93, 96, 99, 270, 273, 276, 279, 390, 393, 396, 399
+noms = quiz_guards.NAMES : True
+fichiers inchanges apres le controle : True (17 fichiers)

@@ -1,0 +1,18 @@
+﻿DETECTEE   1/1  Sous-type non vérifié
+DETECTEE   4/1  Taille non vérifiée
+DETECTEE   1/1  Largeur élargie quelconque (multiple de 16)
+DETECTEE   6/1  Zone utile non vérifiée
+DETECTEE   2/1  Zone utile : décalage x accepté
+DETECTEE   1/1  Stride absent accepté
+DETECTEE   5/1  Valeur du stride non vérifiée
+DETECTEE   3/1  Longueur de surface élargie non vérifiée
+DETECTEE   2/2  Recadrage décalé (8 pixels)
+DETECTEE   1/1  Signe du stride perdu
+DETECTEE   1/1  2 changements acceptés
+DETECTEE   1/1  Changement après l'image 0 accepté
+DETECTEE   7/1  Autres drapeaux acceptés
+DETECTEE   1/1  idx ≠ 0 accepté
+DETECTEE   1/1  Surface non élargie : longueur non vérifiée
+DETECTEE   2/2  Fichier d'erreur non écrit
+DETECTEE   1/1  Message d'erreur altéré
+BILAN : 17/17 mutations détectées

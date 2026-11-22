@@ -1,0 +1,7 @@
+﻿RAM libre avant=365 Mio apres=357 Mio ; mp4 avant=143 apres=143
+test_25_production_decoder_worker_rejects_unapproved_inputs (__main__.Admission.test_25_production_decoder_worker_rejects_unapproved_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.627s
+
+OK

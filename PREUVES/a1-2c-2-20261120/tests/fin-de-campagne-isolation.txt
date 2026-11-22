@@ -1,0 +1,11 @@
+﻿fin de campagne : 2026-11-20T23:25:25
+console-locale SHA apres : cec8c37c58a084497a781ca3b4824cfe0c761adec37f42b3360d7994707b67a7
+LOCALAPPDATA\ViralAgent : False
+config\ : False
+source ViralAgent (registre) : False
+lecture reussie : True
+enregistrements analyses : 41883
+entrees ViralAgent trouvees : 0
+duree : 1.10 s
+memoire du processus : 18 Mio avant, 21 Mio apres, pic 40 Mio
+arme apres lecture : False

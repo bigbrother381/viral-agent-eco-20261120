@@ -1,0 +1,20 @@
+﻿diff --git "a/PREUVES\\a1-2c-1-20261120/avant/adaptive.py" b/adaptive.py
+index 3858404..74160d2 100644
+--- "a/PREUVES\\a1-2c-1-20261120/avant/adaptive.py"
++++ b/adaptive.py
+@@ -421,9 +421,13 @@ class Engine:
+         import recovery
+         return recovery.recover_finish(self, request_id, code, ui)
+ 
+-    def rebuild_journal(self, code, ui):
++    def rebuild_start(self):
+         import recovery
+-        return recovery.rebuild(self, code, ui)
++        return recovery.rebuild_start(self)
++
++    def rebuild_finish(self, request_id, code, ui):
++        import recovery
++        return recovery.rebuild_finish(self, request_id, code, ui)
+ 
+     def acknowledge_anchor_c(self, pin, paper_generation):
+         import recovery

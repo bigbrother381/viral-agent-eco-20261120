@@ -1,0 +1,13 @@
+﻿diff --git "a/PREUVES\\a2e-3-20261121/avant/tests/test_quiz_guards.py" b/test_quiz_guards.py
+index 74121a2..d155c97 100644
+--- "a/PREUVES\\a2e-3-20261121/avant/tests/test_quiz_guards.py"
++++ b/test_quiz_guards.py
+@@ -237,7 +237,7 @@ class Admission(unittest.TestCase):
+         with self.e.gate.connection() as db:self.assertEqual(db.execute("SELECT count(*) FROM quiz_admission").fetchone()[0],1)
+     def test_19_stop_and_low_ram_block_admission(self):
+         token=self.token()
+-        self.ram=1024**3-1
++        self.ram=700*1024**2   # A2e-3 : plancher 768 Mio
+         with self.assertRaises(ResourcePause):self.admit(token)
+         self.e.stop()
+         self.ram=2*1024**3

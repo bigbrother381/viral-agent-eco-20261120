@@ -1,0 +1,7 @@
+﻿fin : 2026-11-21T00:36:33
+console-locale SHA : cec8c37c58a084497a781ca3b4824cfe0c761adec37f42b3360d7994707b67a7
+LOCALAPPDATA\ViralAgent : False
+config\ : False
+source ViralAgent (registre) : False
+entrees ViralAgent dans le Journal (compte seulement) : 0
+Journal Application : numberOfLogRecords: 41888

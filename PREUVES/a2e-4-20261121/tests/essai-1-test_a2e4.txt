@@ -1,0 +1,42 @@
+﻿test_c01_two_cycles_back_to_back_without_waiting (__main__.Cadence.test_c01_two_cycles_back_to_back_without_waiting) ... ok
+test_c02_twelve_per_day_then_thirteenth_refused (__main__.Cadence.test_c02_twelve_per_day_then_thirteenth_refused) ... ok
+test_c03_hour_gap_rule_still_in_code (__main__.Cadence.test_c03_hour_gap_rule_still_in_code) ... ok
+test_c04_quotas_unchanged (__main__.Cadence.test_c04_quotas_unchanged) ... ok
+test_h01_two_trials_five_minutes_apart (__main__.Chained.test_h01_two_trials_five_minutes_apart) ... ok
+test_h02_minimum_start_interval_300_s_still_enforced (__main__.Chained.test_h02_minimum_start_interval_300_s_still_enforced) ... FAIL
+test_r01_previous_epoch_cycle_unusable_after_stop_and_rearm (__main__.CycleReuse.test_r01_previous_epoch_cycle_unusable_after_stop_and_rearm) ... ok
+test_r02_interrupted_cycle_closed_and_counted_by_next_new_cycle (__main__.CycleReuse.test_r02_interrupted_cycle_closed_and_counted_by_next_new_cycle) ... FAIL
+test_r03_render_once_unchanged (__main__.CycleReuse.test_r03_render_once_unchanged) ... ok
+test_i01_true_and_lock_free_becomes_false (__main__.StartupFlag.test_i01_true_and_lock_free_becomes_false) ... ok
+test_i02_true_and_lock_taken_untouched (__main__.StartupFlag.test_i02_true_and_lock_taken_untouched) ... ok
+test_i03_false_untouched (__main__.StartupFlag.test_i03_false_untouched) ... ok
+test_i04_main_uses_it_and_shows_message (__main__.StartupFlag.test_i04_main_uses_it_and_shows_message) ... ok
+test_v01_bounds (__main__.Validator.test_v01_bounds) ... ok
+test_v02_other_limits_still_refused (__main__.Validator.test_v02_other_limits_still_refused) ... ok
+test_v03_policy_file_values (__main__.Validator.test_v03_policy_file_values) ... ok
+
+======================================================================
+FAIL: test_h02_minimum_start_interval_300_s_still_enforced (__main__.Chained.test_h02_minimum_start_interval_300_s_still_enforced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a2e4.py", line 127, in test_h02_minimum_start_interval_300_s_still_enforced
+    self.assertEqual(self.launch(ui), 1); self.assertEqual(len(self.renders), 1)  # anti-rafale inchangé
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_r02_interrupted_cycle_closed_and_counted_by_next_new_cycle (__main__.CycleReuse.test_r02_interrupted_cycle_closed_and_counted_by_next_new_cycle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a2e4.py", line 100, in test_r02_interrupted_cycle_closed_and_counted_by_next_new_cycle
+    self.assertEqual(self.one("SELECT task_state FROM video WHERE cycle=?", (old,)), "DEFERRED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'INTERRUPTED' != 'DEFERRED'
+- INTERRUPTED
++ DEFERRED
+
+
+----------------------------------------------------------------------
+Ran 16 tests in 5.838s
+
+FAILED (failures=2)

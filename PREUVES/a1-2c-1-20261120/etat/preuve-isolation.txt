@@ -1,0 +1,19 @@
+﻿date: 2026-11-20T22:51:06
+LOCALAPPDATA\ViralAgent existe : False
+config\ existe : False
+source ViralAgent du Journal : absente (aucun fournisseur)
+eco_config.json : {"real_render_enabled":false,"diagnostic_h264_enabled":false} SHA 8c25f2cc668aa9a0 (avant 8c25f2cc668aa9a0)
+Pilotage.cs : 184c3b8a5f10a1cd (avant 184c3b8a5f10a1cd)
+Pilotage.exe : 3cca790089fd05c4 (avant 3cca790089fd05c4)
+Pilotage-A1.exe : 77c155519977f3e6 (avant 77c155519977f3e6)
+pilot.py : 6f3c4de8086ec6b7 (avant 6f3c4de8086ec6b7)
+pipe_controller.py : 14b3ed516292c2e3 (avant 14b3ed516292c2e3)
+owner_pin.py : 333f1f06015af22a (avant 333f1f06015af22a)
+recovery_code.py : f9cae2f7ae84e788 (avant f9cae2f7ae84e788)
+h264_native.py : 3e3aecab6cdae27a (avant 3e3aecab6cdae27a)
+eco_mode.py : 26eb8be98fb92625 (avant 26eb8be98fb92625)
+CLAUDE.md : 25438eb022dc470c  AGENTS.md : 25438eb022dc470c
+C:\dev\viral-agent : 40 fichiers, derniere ecriture 2026-11-18T16:39:59
+C:\dev\VIRAL-AGENT-Sauvegarde-20261119-144336 : 4 fichiers, derniere ecriture 2026-11-19T15:06:17
+C:\dev\Viral-Agent-finalisation-cd689d62 : 207 fichiers, derniere ecriture 2026-11-19T15:06:17
+C:\dev\darkmatter : 90 fichiers, derniere ecriture 2026-11-20T14:20:34

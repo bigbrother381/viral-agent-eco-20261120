@@ -1,0 +1,50 @@
+﻿diff --git "a/PREUVES\\a1-2c-1-20261120/avant/real_auth.py" b/real_auth.py
+index 0331963..43e2620 100644
+--- "a/PREUVES\\a1-2c-1-20261120/avant/real_auth.py"
++++ b/real_auth.py
+@@ -265,7 +265,9 @@ def _security_state_for_change(engine):
+ def configure_pin(engine, pin, ui=None, declared=None):
+     """« set » : seulement si aucun PIN n'a JAMAIS existé dans ce journal, qu'aucun fichier n'est présent et
+     qu'aucune ancre ne connaît d'installation (R3). Génère le code de secours (génération 1, ou génération du papier
+-    + 1 pour une réinstallation déclarée), affiché une fois et recopié AVANT toute écriture."""
++    + 1 pour une réinstallation déclarée), affiché une fois et recopié AVANT toute écriture.
++    A1.2c-1 : interface de remise du code OBLIGATOIRE (ui=None refusé avant toute écriture)."""
++    anchors.require_ui(ui, "show_code", "info")
+     if declared is not None:
+         paper_install, paper_generation = declared
+         if not (isinstance(paper_install, str) and len(paper_install) >= 8 and type(paper_generation) is int
+@@ -278,8 +280,7 @@ def configure_pin(engine, pin, ui=None, declared=None):
+     generation = 1 if declared is None else declared[1] + 1
+     code = recovery_code.generate()
+     crec = recovery_code.make_record(code, generation)
+-    if ui is not None:
+-        recovery_code.show_and_confirm(ui, code, generation, install)
++    recovery_code.show_and_confirm(ui, code, generation, install)
+     code = None
+     st = dict(install=install, generation=generation, sequence=1, recovery=crec)
+     def journal(db):
+@@ -290,7 +291,7 @@ def configure_pin(engine, pin, ui=None, declared=None):
+                    (_sha(engine.pin_store.read_bytes()), now))
+         engine.gate.log(db, "owner-pin-tool", engine.gate.state(db)[1], "PIN_CONFIGURED")
+         engine.gate.log(db, "owner-recovery", engine.gate.state(db)[1], "RECOVERY_CODE_REGENERATED",
+-                        detail=f"generation={generation}" + ("" if ui is not None else " (not displayed)"))
++                        detail=f"generation={generation}")
+         if declared is not None:
+             anchors._incident_in_db(engine, db, "DECLARED_REINSTALL",
+                                     f"paper install {declared[0][:8]} generation {declared[1]}", False)
+@@ -395,6 +396,7 @@ def anchor_summary(engine):
+         incidents = db.execute("SELECT COUNT(*) FROM anchor_incident WHERE treated=0").fetchone()[0]
+         req = db.execute("SELECT COUNT(*) FROM recovery_request WHERE state='OPEN'").fetchone()[0]
+         last = anchors.last_reconcile(db)
++        rebuilt = db.execute("SELECT at FROM anchor_incident WHERE kind='JOURNAL_REBUILT' ORDER BY id DESC LIMIT 1").fetchone()
+     s = info["status"]
+     if s in anchors.BLOCKING:
+         txt = "INCIDENT ancres : " + ANCHOR_TEXT[s] + " — tout est refusé"
+@@ -410,4 +412,6 @@ def anchor_summary(engine):
+         txt += f" ; {incidents} incident(s) de sécurité non traité(s)"
+     if last:
+         txt += " ; dernière modification interrompue : " + last.split(" : ", 1)[-1]
+-    return txt, s in anchors.BLOCKING or bool(req)
++    if rebuilt:   # A1.2c-1 : incident majeur, persistant (jamais effacé de la ligne « Sécurité »)
++        txt += " ; INCIDENT MAJEUR : journal reconstruit le " + _date(rebuilt["at"])
++    return txt, s in anchors.BLOCKING or bool(req) or bool(rebuilt)

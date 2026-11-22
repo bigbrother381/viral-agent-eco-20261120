@@ -1,0 +1,2 @@
+﻿tronquée 60 % : mf_decode.InvalidMedia: invalid MP4 box size
+64 Kio écrasés au milieu : mf_decode.InvalidMedia: incorrect frame timestamp or duration

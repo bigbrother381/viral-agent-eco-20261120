@@ -1,0 +1,8 @@
+﻿DETECTEE   6/2  Point 1 : bornes 6..24 remises
+DETECTEE   4/2  Point 1 : bornes 1..4 remises
+DETECTEE   1/1  Point 1 : plafond cycles_per_day supprimé
+DETECTEE   4/1  Point 1 : stages non vérifiés
+NON DETECTEE  0/1  Point 2 : cycle d'une époque précédente réutilisable
+DETECTEE   2/1  Point 3 : remise à false au démarrage supprimée
+DETECTEE   2/1  Point 3 : remise à false même si déjà false (écriture inutile)
+BILAN : 6/7 mutations détectées

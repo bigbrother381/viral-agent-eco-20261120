@@ -1,0 +1,85 @@
+﻿suite=03-mutation-VA009 exit=0 RAM_libre_avant=535Mio RAM_libre_apres=541Mio Ran 6 tests in 2.746s FAILED (failures=6) MUTATION DETECTEE PAR 6/6 TESTS
+test_v01_run_one_admission_consumes_interval (test_va009.EnginePaths.test_v01_run_one_admission_consumes_interval) ... FAIL
+test_v02_admitted_then_failed_consumes_interval (test_va009.EnginePaths.test_v02_admitted_then_failed_consumes_interval) ... FAIL
+test_v04_run_cycle_no_chained_starts (test_va009.EnginePaths.test_v04_run_cycle_no_chained_starts) ... FAIL
+test_v05_failure_in_run_cycle_no_chained_retry (test_va009.EnginePaths.test_v05_failure_in_run_cycle_no_chained_retry) ... FAIL
+test_v07_lock_persists_after_interruption_and_reboot (test_va009.EnginePaths.test_v07_lock_persists_after_interruption_and_reboot) ... FAIL
+test_v09_inconsistent_cadence_timestamp_blocks_until_verified (test_va009.EnginePaths.test_v09_inconsistent_cadence_timestamp_blocks_until_verified) ... FAIL
+
+======================================================================
+FAIL: test_v01_run_one_admission_consumes_interval (test_va009.EnginePaths.test_v01_run_one_admission_consumes_interval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_va009.py", line 110, in test_v01_run_one_admission_consumes_interval
+    stamp=self.cadence();self.assertIsNotNone(stamp)
+                         ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_v02_admitted_then_failed_consumes_interval (test_va009.EnginePaths.test_v02_admitted_then_failed_consumes_interval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_va009.py", line 122, in test_v02_admitted_then_failed_consumes_interval
+    stamp=self.cadence();self.assertIsNotNone(stamp)
+                         ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_v04_run_cycle_no_chained_starts (test_va009.EnginePaths.test_v04_run_cycle_no_chained_starts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_va009.py", line 143, in test_v04_run_cycle_no_chained_starts
+    self.assertEqual((done,len(FakeTree.instances)),(1,1))   # une seule vidéo admise, pas d'enchaînement
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (5, 5) != (1, 1)
+
+First differing element 0:
+5
+1
+
+- (5, 5)
++ (1, 1)
+
+======================================================================
+FAIL: test_v05_failure_in_run_cycle_no_chained_retry (test_va009.EnginePaths.test_v05_failure_in_run_cycle_no_chained_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_va009.py", line 152, in test_v05_failure_in_run_cycle_no_chained_retry
+    self.assertEqual((done,len(FakeTree.instances)),(0,1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 5) != (0, 1)
+
+First differing element 1:
+5
+1
+
+- (0, 5)
+?     ^
+
++ (0, 1)
+?     ^
+
+
+======================================================================
+FAIL: test_v07_lock_persists_after_interruption_and_reboot (test_va009.EnginePaths.test_v07_lock_persists_after_interruption_and_reboot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_va009.py", line 178, in test_v07_lock_persists_after_interruption_and_reboot
+    stamp=self.cadence();self.assertIsNotNone(stamp)
+                         ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_v09_inconsistent_cadence_timestamp_blocks_until_verified (test_va009.EnginePaths.test_v09_inconsistent_cadence_timestamp_blocks_until_verified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_va009.py", line 222, in test_v09_inconsistent_cadence_timestamp_blocks_until_verified
+    with self.assertRaises(Blocked):self.e.run_one(cid,self.sample,"short")
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: Blocked not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.746s
+
+FAILED (failures=6)
+MUTATION DETECTEE PAR 6/6 TESTS

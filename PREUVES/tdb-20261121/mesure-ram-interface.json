@@ -1,0 +1,15 @@
+{
+  "ram_avant_interface_mio": 27.3,
+  "ram_interface_mio": 40.1,
+  "ram_interface_max_mio": 40.2,
+  "pic_processus_mio": 51.7,
+  "prive_mio": 24.4,
+  "objectif_mio": 60,
+  "sous_objectif": true,
+  "capture": {
+    "printwindow": true,
+    "lignes": 739,
+    "largeur": 1056,
+    "hauteur": 739
+  }
+}

@@ -1,0 +1,44 @@
+﻿suite=08-E1-pause exit=1 lances=5 echoues=3 ignores=0 duree=5.7s RAM_libre_avant=372Mio RAM_libre_apres=372Mio debut=2026-11-21T05:26:21
+test_p1_manual_pause_waits_as_retry_then_same_video_resumes (__main__.PauseDuringInterval.test_p1_manual_pause_waits_as_retry_then_same_video_resumes) ... FAIL
+test_p2_pause_outliving_6h_cycle_window_video_deferred_new_video_created (__main__.PauseDuringInterval.test_p2_pause_outliving_6h_cycle_window_video_deferred_new_video_created) ... FAIL
+test_p3_stop_during_interval_video_interrupted_for_good (__main__.PauseDuringInterval.test_p3_stop_during_interval_video_interrupted_for_good) ... ok
+test_p4_reboot_during_interval_same_as_stop (__main__.PauseDuringInterval.test_p4_reboot_during_interval_same_as_stop) ... ok
+test_p5_resource_pause_recovers_but_still_waits_2h (__main__.PauseDuringInterval.test_p5_resource_pause_recovers_but_still_waits_2h) ... FAIL
+
+======================================================================
+FAIL: test_p1_manual_pause_waits_as_retry_then_same_video_resumes (__main__.PauseDuringInterval.test_p1_manual_pause_waits_as_retry_then_same_video_resumes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_e1_pause.py", line 34, in test_p1_manual_pause_waits_as_retry_then_same_video_resumes
+    self.assertIn("deux heures",c.command("start")["reason"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'deux heures' not found in 'Confirmez une seule tentative de simulation. L’autorisation expire dans 45 s.'
+
+======================================================================
+FAIL: test_p2_pause_outliving_6h_cycle_window_video_deferred_new_video_created (__main__.PauseDuringInterval.test_p2_pause_outliving_6h_cycle_window_video_deferred_new_video_created)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_e1_pause.py", line 45, in test_p2_pause_outliving_6h_cycle_window_video_deferred_new_video_created
+    c.m.ram=GIB-1;self.assertEqual(c.command("tick")["status"],"En pause")   # pause ressources
+                  ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Simulation en cours' != 'En pause'
+- Simulation en cours
++ En pause
+
+
+======================================================================
+FAIL: test_p5_resource_pause_recovers_but_still_waits_2h (__main__.PauseDuringInterval.test_p5_resource_pause_recovers_but_still_waits_2h)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_e1_pause.py", line 79, in test_p5_resource_pause_recovers_but_still_waits_2h
+    self.assertEqual(c.n("SELECT phase FROM resource_state WHERE cycle=?",(cid,)),"REPRISE")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'READY' != 'REPRISE'
+- READY
++ REPRISE
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.865s
+
+FAILED (failures=3)

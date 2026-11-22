@@ -1,0 +1,125 @@
+﻿test_g01_install_roundtrip_then_api_failure_blocks (__main__.EngineWithWindowsLog.test_g01_install_roundtrip_then_api_failure_blocks) ... ERROR
+test_g02_unarmed_writer_means_C_unavailable_never_bypass (__main__.EngineWithWindowsLog.test_g02_unarmed_writer_means_C_unavailable_never_bypass) ... ERROR
+test_e01_valid_and_invalid_records (__main__.Parser.test_e01_valid_and_invalid_records) ... ok
+test_e02_truncated_buffer_stops_safely (__main__.Parser.test_e02_truncated_buffer_stops_safely) ... ok
+test_r01_refusals (__main__.RealAnchors.test_r01_refusals) ... ok
+test_r02_same_real_anchors_no_write (__main__.RealAnchors.test_r02_same_real_anchors_no_write) ... ok
+test_r03_main_functions_wired_statically (__main__.RealAnchors.test_r03_main_functions_wired_statically) ... ok
+test_r04_no_suite_calls_main_or_real_anchors (__main__.RealAnchors.test_r04_no_suite_calls_main_or_real_anchors)
+Lecture du texte de TOUTES les suites (arbre syntaxique : vrais appels, pas les commentaires). ... ok
+test_r05_fileanchor_real_path_refused_without_arming (__main__.RealAnchors.test_r05_fileanchor_real_path_refused_without_arming) ... ok
+test_w01_append_parameters (__main__.Writer.test_w01_append_parameters) ... ERROR
+test_w02_append_refused_without_arming_no_advapi_call (__main__.Writer.test_w02_append_refused_without_arming_no_advapi_call) ... ERROR
+test_w03_errors (__main__.Writer.test_w03_errors) ... ERROR
+test_w04_large_record_buffer_resized (__main__.Writer.test_w04_large_record_buffer_resized) ... ok
+test_w05_module_guard_installed (__main__.Writer.test_w05_module_guard_installed) ... ok
+
+======================================================================
+ERROR: test_g01_install_roundtrip_then_api_failure_blocks (__main__.EngineWithWindowsLog.test_g01_install_roundtrip_then_api_failure_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\anchors.py", line 412, in apply_change
+    a.c.append(_entry(st, "pending", anomalies))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\anchors.py", line 124, in append
+    raise NotImplementedError
+NotImplementedError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a1_2c2.py", line 164, in test_g01_install_roundtrip_then_api_failure_blocks
+    self.install(); self.assertIsNone(self.status())
+    ~~~~~~~~~~~~^^
+  File "C:\dev\viral-agent-eco-20261120\test_a1_2b.py", line 85, in install
+    ui = UI(); self.e.configure_owner_pin(pin, ui); return ui.codes[0]
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\adaptive.py", line 414, in configure_owner_pin
+    real_auth.configure_pin(self, pin, ui, declared)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\real_auth.py", line 298, in configure_pin
+    anchors.apply_change(engine, st, journal, label="declared-reinstall" if declared else "set")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\anchors.py", line 424, in apply_change
+    _cancel_pending(engine, st)       # erreur ordinaire (pas une coupure) : on annule l'attente
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\anchors.py", line 439, in _cancel_pending
+    a.c.append(_entry(st, "cancelled", []))           # annulation : C d'abord, puis B
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\anchors.py", line 124, in append
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_g02_unarmed_writer_means_C_unavailable_never_bypass (__main__.EngineWithWindowsLog.test_g02_unarmed_writer_means_C_unavailable_never_bypass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\anchors.py", line 412, in apply_change
+    a.c.append(_entry(st, "pending", anomalies))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\anchors.py", line 124, in append
+    raise NotImplementedError
+NotImplementedError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a1_2c2.py", line 174, in test_g02_unarmed_writer_means_C_unavailable_never_bypass
+    with Armed(): self.install()
+                  ~~~~~~~~~~~~^^
+  File "C:\dev\viral-agent-eco-20261120\test_a1_2b.py", line 85, in install
+    ui = UI(); self.e.configure_owner_pin(pin, ui); return ui.codes[0]
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\adaptive.py", line 414, in configure_owner_pin
+    real_auth.configure_pin(self, pin, ui, declared)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\real_auth.py", line 298, in configure_pin
+    anchors.apply_change(engine, st, journal, label="declared-reinstall" if declared else "set")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\anchors.py", line 424, in apply_change
+    _cancel_pending(engine, st)       # erreur ordinaire (pas une coupure) : on annule l'attente
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\anchors.py", line 439, in _cancel_pending
+    a.c.append(_entry(st, "cancelled", []))           # annulation : C d'abord, puis B
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\anchors.py", line 124, in append
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_w01_append_parameters (__main__.Writer.test_w01_append_parameters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a1_2c2.py", line 109, in test_w01_append_parameters
+    with Armed(): c.append({"status": "confirmed", "generation": 3})
+                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\anchors.py", line 124, in append
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_w02_append_refused_without_arming_no_advapi_call (__main__.Writer.test_w02_append_refused_without_arming_no_advapi_call)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a1_2c2.py", line 121, in test_w02_append_refused_without_arming_no_advapi_call
+    with self.assertRaisesRegex(anchors.AnchorUnavailable, "not armed"): EL.WindowsEventLog(loader).append({"a": 1})
+                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\anchors.py", line 124, in append
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_w03_errors (__main__.Writer.test_w03_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a1_2c2.py", line 125, in test_w03_errors
+    with self.assertRaisesRegex(anchors.AnchorUnavailable, "too long"): c.append({"x": "y" * 40000})
+                                                                        ~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\anchors.py", line 124, in append
+    raise NotImplementedError
+NotImplementedError
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.058s
+
+FAILED (errors=5)

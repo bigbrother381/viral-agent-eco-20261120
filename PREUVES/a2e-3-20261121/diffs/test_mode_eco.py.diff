@@ -1,0 +1,118 @@
+﻿diff --git "a/PREUVES\\a2e-3-20261121/avant/tests/test_mode_eco.py" b/test_mode_eco.py
+index 4be7897..8b16221 100644
+--- "a/PREUVES\\a2e-3-20261121/avant/tests/test_mode_eco.py"
++++ b/test_mode_eco.py
+@@ -17,7 +17,7 @@ from production_failures import WorkerFailure
+ 
+ GIB=fixture.GIB
+ MIB=2**20
+-H2=7200
++H2=300   # A2e-3 : délai entre tentatives admises (décision de Billel du 21/11/2026)
+ HERE=Path(__file__).resolve().parent
+ 
+ class Base(unittest.TestCase):
+@@ -108,8 +108,8 @@ class Cadence(Base):
+     def test_c06_interval_elapsed_allowed_only_if_other_conditions(self):
+         c=self.c;self.tier(5);c.running();t0=c.clock.t;self.finish_running()
+         c.clock.t=t0+H2
+-        c.m.ram=GIB-1                                    # RAM insuffisante : refus même après 2 h
+-        self.assertIn("1 024",c.command("start")["reason"]);self.assertEqual(self.admissions(),1)
++        c.m.ram=700*MIB                                  # RAM insuffisante : refus même après le délai (A2e-3)
++        self.assertIn("768 Mio",c.command("start")["reason"]);self.assertEqual(self.admissions(),1)
+         c.m.ram=2*GIB
+         self.assertTrue(c.p.snapshot()["can_start"])
+         self.assertEqual(c.confirm("start")["status"],"Simulation en cours")
+@@ -126,11 +126,11 @@ class Cadence(Base):
+ 
+     def test_c08_refused_before_admission_does_not_count(self):
+         c=self.c;c.armed()
+-        c.m.ram=GIB-1
+-        self.assertIn("1 024",c.command("start")["reason"])     # refus à la préparation
++        c.m.ram=700*MIB
++        self.assertIn("768 Mio",c.command("start")["reason"])   # refus à la préparation (A2e-3)
+         self.assertIsNone(self.cadence())
+         c.m.ram=2*GIB;req=c.command("start")["challenge"]
+-        c.m.ram=GIB-1;c.p.apply("confirm",req)                  # refus à la confirmation
++        c.m.ram=700*MIB;c.p.apply("confirm",req)                # refus à la confirmation (A2e-3)
+         self.assertIsNone(self.cadence());self.assertEqual(self.admissions(),0)
+         c.m.ram=2*GIB                                           # pas d'attente : rien n'a été admis
+         self.assertEqual(c.confirm("start")["status"],"Simulation en cours")
+@@ -150,11 +150,11 @@ class Cadence(Base):
+         self.assertEqual(c.n("SELECT COUNT(*) FROM render_attempt WHERE state='RUNNING'"),1)
+ 
+     def test_c10_lock_persists_after_interruption(self):
+-        # Admissions at T, T+2h, T+4h30 in one cycle; STOP + reboot; at T+6h the 6 h cycle rule allows a
+-        # new cycle, so only the persisted 2 h lock (last admission T+4h30) can refuse.
++        # Admissions at T, T+H2, T+6h-100s in one cycle; STOP + reboot; at T+6h the 6 h cycle rule allows a
++        # new cycle, so only the persisted H2 lock (last admission 100 s earlier) can refuse (A2e-3 : H2 = 300 s).
+         c=self.c;self.tier(5);c.running();t0=c.clock.t;self.finish_running()
+         c.clock.t=t0+H2;c.confirm("start");self.finish_running()
+-        c.clock.t=t0+16200;c.confirm("start");stamp=self.cadence()
++        c.clock.t=t0+21500;c.confirm("start");stamp=self.cadence()
+         self.assertEqual(self.admissions(),3)
+         c.command("stop")                                # interruption
+         self.assertEqual(c.n("SELECT COUNT(*) FROM render_attempt WHERE state='INTERRUPTED'"),1)
+@@ -162,14 +162,14 @@ class Cadence(Base):
+         c.clock.t=t0+21600
+         self.assertIn("deux heures",c.command("start")["reason"])
+         self.assertEqual(self.cadence(),stamp)
+-        c.clock.t=t0+16200+H2
++        c.clock.t=t0+21500+H2
+         self.assertEqual(c.confirm("start")["status"],"Simulation en cours")
+ 
+     def test_c11_policy_cannot_lower_interval(self):
+         p=json.loads((HERE/"policy.json").read_text(encoding="utf-8"))
+-        self.assertEqual(p["min_start_interval_seconds"],7200)
++        self.assertEqual(p["min_start_interval_seconds"],300)   # A2e-3
+         bad=self.c.root/"policy-low.json"
+-        bad.write_text(json.dumps(dict(p,min_start_interval_seconds=7199)),encoding="utf-8")
++        bad.write_text(json.dumps(dict(p,min_start_interval_seconds=299)),encoding="utf-8")
+         with self.assertRaises(ValueError):policy(bad)
+ 
+ class Sequential(Base):
+@@ -250,34 +250,34 @@ class FakeComplete(Base):
+ class RamAndRearm(Base):
+     def test_r01_ram_floor_boundary(self):
+         c=self.c;c.armed()
+-        c.m.ram=1024*MIB-1
+-        self.assertFalse(c.p.snapshot()["can_start"]);self.assertIn("1 024",c.command("start")["reason"])
+-        c.m.ram=1024*MIB
++        c.m.ram=768*MIB-1   # A2e-3 : plancher 768 Mio avant lancement
++        self.assertFalse(c.p.snapshot()["can_start"]);self.assertIn("768 Mio",c.command("start")["reason"])
++        c.m.ram=768*MIB
+         self.assertTrue(c.p.snapshot()["can_start"])
+ 
+     def phase(self):return self.c.n("SELECT phase FROM resource_state ORDER BY cycle DESC LIMIT 1")
+ 
+     def test_r02_rearm_needs_125_gib_stable_60s_and_120s_after_pause(self):
+         c=self.c;c.running()
+-        c.m.ram=GIB-1;self.assertEqual(c.command("tick")["status"],"En pause");paused=c.clock.t
+-        c.m.ram=int(1.25*GIB)-1                            # au-dessus du plancher, sous le seuil de reprise
++        c.m.ram=250*MIB;self.assertEqual(c.command("tick")["status"],"En pause");paused=c.clock.t   # A2e-3 : < 300 Mio
++        c.m.ram=768*MIB-1                                  # au-dessus du seuil critique, sous le seuil de reprise
+         for _ in range(60):c.clock.t+=5;c.command("tick")
+         self.assertEqual(self.phase(),"PAUSE")
+-        c.m.ram=int(1.25*GIB)
++        c.m.ram=768*MIB                                    # A2e-3 : reprise dès 768 Mio stables pendant 15 s
+         c.clock.t+=5;c.command("tick");first=c.clock.t        # premier échantillon stable
+-        while c.clock.t-first<55:c.clock.t+=5;c.command("tick")
+-        self.assertEqual(self.phase(),"PAUSE")               # 55 s stables : insuffisant
++        while c.clock.t-first<10:c.clock.t+=5;c.command("tick")
++        self.assertEqual(self.phase(),"PAUSE")               # 10 s stables : insuffisant
+         c.clock.t+=5;c.command("tick")
+-        self.assertEqual(self.phase(),"REPRISE")             # 60 s stables et >120 s depuis la pause
++        self.assertEqual(self.phase(),"REPRISE")             # 15 s stables et >120 s depuis la pause
+         self.assertGreaterEqual(c.clock.t-paused,120)
+         self.assertIsNone(c.p.active)                        # aucune reprise automatique
+ 
+     def test_r03_stable_early_still_waits_120s(self):
+         c=self.c;c.running()
+-        c.m.ram=GIB-1;c.command("tick");paused=c.clock.t
++        c.m.ram=250*MIB;c.command("tick");paused=c.clock.t   # A2e-3 : < 300 Mio pendant l'encodage
+         c.m.ram=2*GIB
+         while c.clock.t-paused<115:c.clock.t+=5;c.command("tick")
+-        self.assertEqual(self.phase(),"PAUSE")               # stable depuis >60 s mais <120 s
++        self.assertEqual(self.phase(),"PAUSE")               # stable depuis >15 s mais <120 s
+         while c.clock.t-paused<125:c.clock.t+=5;c.command("tick")
+         self.assertEqual(self.phase(),"REPRISE")
+         self.assertIsNone(c.p.active)

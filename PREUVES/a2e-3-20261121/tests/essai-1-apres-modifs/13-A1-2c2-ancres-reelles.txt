@@ -1,0 +1,21 @@
+﻿suite=13-A1-2c2-ancres-reelles exit=0 lances=14 echoues=0 ignores=0 duree=2.6s RAM_libre_avant=373Mio RAM_libre_apres=383Mio debut=2026-11-21T05:28:23
+test_g01_install_roundtrip_then_api_failure_blocks (__main__.EngineWithWindowsLog.test_g01_install_roundtrip_then_api_failure_blocks) ... ok
+test_g02_unarmed_writer_means_C_unavailable_never_bypass (__main__.EngineWithWindowsLog.test_g02_unarmed_writer_means_C_unavailable_never_bypass) ... ok
+test_e01_valid_and_invalid_records (__main__.Parser.test_e01_valid_and_invalid_records) ... ok
+test_e02_truncated_buffer_stops_safely (__main__.Parser.test_e02_truncated_buffer_stops_safely) ... ok
+test_r01_refusals (__main__.RealAnchors.test_r01_refusals) ... ok
+test_r02_same_real_anchors_no_write (__main__.RealAnchors.test_r02_same_real_anchors_no_write) ... ok
+test_r03_main_functions_wired_statically (__main__.RealAnchors.test_r03_main_functions_wired_statically) ... ok
+test_r04_no_suite_calls_main_or_real_anchors (__main__.RealAnchors.test_r04_no_suite_calls_main_or_real_anchors)
+Lecture du texte de TOUTES les suites (arbre syntaxique : vrais appels, pas les commentaires). ... ok
+test_r05_fileanchor_real_path_refused_without_arming (__main__.RealAnchors.test_r05_fileanchor_real_path_refused_without_arming) ... ok
+test_w01_append_parameters (__main__.Writer.test_w01_append_parameters) ... ok
+test_w02_append_refused_without_arming_no_advapi_call (__main__.Writer.test_w02_append_refused_without_arming_no_advapi_call) ... ok
+test_w03_errors (__main__.Writer.test_w03_errors) ... ok
+test_w04_large_record_buffer_resized (__main__.Writer.test_w04_large_record_buffer_resized) ... ok
+test_w05_module_guard_installed (__main__.Writer.test_w05_module_guard_installed) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.662s
+
+OK

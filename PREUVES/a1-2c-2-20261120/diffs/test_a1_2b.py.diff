@@ -1,0 +1,18 @@
+﻿diff --git "a/PREUVES\\a1-2c-2-20261120/avant/test_a1_2b.py" b/test_a1_2b.py
+index 6a58eff..a2b3e0e 100644
+--- "a/PREUVES\\a1-2c-2-20261120/avant/test_a1_2b.py"
++++ b/test_a1_2b.py
+@@ -123,10 +123,11 @@ class AB(base.Base):
+ class Isolation(unittest.TestCase):
+     def test_i01_real_anchor_locations_refused(self):
+         with self.assertRaisesRegex(Blocked, "not authorized"): anchors.default_anchors()
++        self.assertFalse(anchors.real_anchors_armed())      # A1.2c-2 : jamais armé dans les tests (aucun main() appelé)
+         with self.assertRaisesRegex(Blocked, "Billel"): anchors.FileAnchorB(REAL_B_DIR / "anchor.json")
++        with self.assertRaisesRegex(Blocked, "Billel"):
++            anchors.FileAnchorB(REAL_B_DIR / anchors.REAL_ESSAI / "anchor-b.json")
+         with self.assertRaisesRegex(Blocked, "config"): anchors.FileAnchorB(REAL_CONFIG / "anchor.json")
+-        self.assertFalse(anchors.REAL_B_AUTHORIZED)
+-        with self.assertRaisesRegex(Blocked, "not authorized"): configure_pin.main(["set", "console-locale"])
+         self.assertEqual((REAL_CONFIG.exists(), REAL_B_DIR.exists()), PRE_EXISTING)
+     def test_i02_no_real_event_log_writer(self):
+         for name in ("anchors.py", "recovery.py", "recovery_code.py", "configure_pin.py", "real_auth.py"):

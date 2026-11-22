@@ -1,0 +1,6 @@
+﻿DETECTEE   2/2  Arrêt CPU réintroduit pendant l'encodage
+DETECTEE   3/3  Arrêt RAM critique supprimé
+DETECTEE   3/3  Réserve d'espace disque supprimée
+DETECTEE   1/1  Usage unique supprimé
+DETECTEE   2/1  Échec d'allocation ignoré
+BILAN : 5/5 mutations détectées

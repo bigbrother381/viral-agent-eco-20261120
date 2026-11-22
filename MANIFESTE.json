@@ -1,0 +1,119 @@
+{
+  "title": "Vice City or Leonida: Which One Is the State?",
+  "state": "DRAFT_REVIEW_REQUIRED",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "frames": 540,
+  "duration_seconds": 18,
+  "audio": false,
+  "source": "https://www.take2games.com/ir/news/rockstar-games-announces-grand-theft-auto-vi-coming-2025",
+  "timeline": [
+    {
+      "start": 0,
+      "end_exclusive": 90,
+      "caption": "Vice City or Leonida?"
+    },
+    {
+      "start": 90,
+      "end_exclusive": 270,
+      "caption": "Which one is the state?"
+    },
+    {
+      "start": 270,
+      "end_exclusive": 390,
+      "caption": "Leonida is the state."
+    },
+    {
+      "start": 390,
+      "end_exclusive": 540,
+      "caption": "Vice City is in Leonida."
+    }
+  ],
+  "poses": [
+    {
+      "frame": 0,
+      "path": "frames-a-valider/frame-000.png",
+      "sha256": "f57d7c1a6f882bd7dcf30b3d1896bde3bcadfcf27615d6b0212fec81f4b8f3dd"
+    },
+    {
+      "frame": 3,
+      "path": "frames-a-valider/frame-003.png",
+      "sha256": "802c3a2dde04c33c28612c21886cdf4aa15e034fbce9741254158dcbc5d9b056"
+    },
+    {
+      "frame": 6,
+      "path": "frames-a-valider/frame-006.png",
+      "sha256": "71179e75c36b8b10d1e20f71afa372e95b15322b644251ea78f5ae71830e230e"
+    },
+    {
+      "frame": 9,
+      "path": "frames-a-valider/frame-009.png",
+      "sha256": "26e2b9265ff67d3bba81150f8a865aa034d72b48493876bd737513cf6627f81b"
+    },
+    {
+      "frame": 90,
+      "path": "frames-a-valider/frame-090.png",
+      "sha256": "5199f623fd9c5f5e7ecfe43ab0113a544038075e3afa28cb34c6dd0417274309"
+    },
+    {
+      "frame": 93,
+      "path": "frames-a-valider/frame-093.png",
+      "sha256": "374284c34b4a877a8a097efeb27cb12b6c81307883a602e561c65b08bbe60cbf"
+    },
+    {
+      "frame": 96,
+      "path": "frames-a-valider/frame-096.png",
+      "sha256": "7f015c379addfea8d476a720cd19524db4b81d0f6788cfc402c75b0bc19a7157"
+    },
+    {
+      "frame": 99,
+      "path": "frames-a-valider/frame-099.png",
+      "sha256": "9cc4652126b63642453a5cf4ff596666addbbb173756e89937ab2982d83ca912"
+    },
+    {
+      "frame": 270,
+      "path": "frames-a-valider/frame-270.png",
+      "sha256": "ad5d9d9d9bfce4a1395ce350eca7f12e145a344fe4f952930ca5a101c2413163"
+    },
+    {
+      "frame": 273,
+      "path": "frames-a-valider/frame-273.png",
+      "sha256": "05131b9cafc6f6d376be16d543e64a1caa9b03a756964a7acd23d2fc981335f4"
+    },
+    {
+      "frame": 276,
+      "path": "frames-a-valider/frame-276.png",
+      "sha256": "3696812f738b2c9974f85a9896c951ddf93d1b9219d2e31ac26d8c72dad9e950"
+    },
+    {
+      "frame": 279,
+      "path": "frames-a-valider/frame-279.png",
+      "sha256": "2839fa6647e8012c6a4a897d8c5fe6545e5c6abd4bc445526a64170c0936ffe0"
+    },
+    {
+      "frame": 390,
+      "path": "frames-a-valider/frame-390.png",
+      "sha256": "ada9c47e5016b24b8c93d5fb5b85aa52a10227c4ee401cddae6495ef9fb8711b"
+    },
+    {
+      "frame": 393,
+      "path": "frames-a-valider/frame-393.png",
+      "sha256": "d8eadcb1819b719aeea66f03505f4aeaa2bb176c6a938960bbb515ec4f9f4211"
+    },
+    {
+      "frame": 396,
+      "path": "frames-a-valider/frame-396.png",
+      "sha256": "56a59e22622cecf9a3b1f93562a5f870aa5b1531239da1627bbf965106f5aa73"
+    },
+    {
+      "frame": 399,
+      "path": "frames-a-valider/frame-399.png",
+      "sha256": "9df67fe36505b4c96bc42e3a9824897de0517c636df5399bc4dd821595f5623e"
+    }
+  ],
+  "artwork_script_sha256": "343caf7bd2cba23e3162b041533f44343dba7e8021d7ef15aa4b4bce1dea1be9",
+  "storyboard_sha256": "05ec9dc25417488f55f0f7c201efe5fe37c79ab1519be8d62570ebde85b542f5"
+}

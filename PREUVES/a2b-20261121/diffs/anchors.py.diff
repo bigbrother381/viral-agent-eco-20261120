@@ -1,0 +1,22 @@
+﻿diff --git "a/PREUVES\\a2b-20261121/avant/anchors.py" b/anchors.py
+index 43485ce..3d08834 100644
+--- "a/PREUVES\\a2b-20261121/avant/anchors.py"
++++ b/anchors.py
+@@ -115,6 +115,17 @@ class FileAnchorB:
+                 time.sleep(0.02)
+         os.replace(tmp, self.path)
+ 
++class ReadOnlyAnchorB(FileAnchorB):
++    """A2b : ancre B en LECTURE SEULE, pour security_status.py uniquement. Chemin réel autorisé en lecture SANS
++    armement ; write() interdit ; aucune création de dossier ; config\\ toujours refusé."""
++    def __init__(self, path):
++        path = Path(path).resolve()
++        d = CONFIG_DIR.resolve()
++        if path == d or d in path.parents:
++            raise Blocked("anchor B: config directory refused")
++        self.path = path
++    def write(self, data):
++        raise Blocked("anchor B is read-only (security_status)")
+ # --- C : Journal d'événements (interface + faux en mémoire) -----------------------------------------------------
+ class EventLogAnchor:
+     """Interface de l'ancre C (ajout seul). read() -> liste d'entrées, ou None si C est illisible."""

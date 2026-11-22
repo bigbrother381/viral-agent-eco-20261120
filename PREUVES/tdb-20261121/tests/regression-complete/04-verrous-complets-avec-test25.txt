@@ -1,0 +1,32 @@
+﻿suite=04-verrous-complets-avec-test25 exit=0 lances=26 echoues=0 ignores=0 duree=6.7s RAM_libre_avant=631Mio RAM_libre_apres=646Mio debut=2026-11-21T06:00:34
+test_15_first_grant_durable_before_launch_replay_and_reissue_blocked (__main__.Admission.test_15_first_grant_durable_before_launch_replay_and_reissue_blocked) ... ok
+test_16_expired_even_after_restart_and_forgery (__main__.Admission.test_16_expired_even_after_restart_and_forgery) ... ok
+test_17_wrong_attempt_manifest_and_scope (__main__.Admission.test_17_wrong_attempt_manifest_and_scope) ... ok
+test_18_parallel_claims_only_one_acceptance (__main__.Admission.test_18_parallel_claims_only_one_acceptance) ... ok
+test_19_stop_and_low_ram_block_admission (__main__.Admission.test_19_stop_and_low_ram_block_admission) ... ok
+test_20_official_render_refuses_fixture_credentials (__main__.Admission.test_20_official_render_refuses_fixture_credentials) ... ok
+test_21_evidence_commit_binding_and_atomic_rollback (__main__.Admission.test_21_evidence_commit_binding_and_atomic_rollback) ... ok
+test_22_missing_pose_rejected_before_nonce_is_spent (__main__.Admission.test_22_missing_pose_rejected_before_nonce_is_spent) ... ok
+test_23_abrupt_process_exit_after_consumption (__main__.Admission.test_23_abrupt_process_exit_after_consumption) ... ok
+test_24_supervised_native_fixture_decoder_stops_midstream (__main__.Admission.test_24_supervised_native_fixture_decoder_stops_midstream) ... ok
+test_25_production_decoder_worker_rejects_unapproved_inputs (__main__.Admission.test_25_production_decoder_worker_rejects_unapproved_inputs) ... ok
+test_26_supervisor_checks_receipt_identity_digest_and_content (__main__.Admission.test_26_supervisor_checks_receipt_identity_digest_and_content) ... ok
+test_05_native_mp4_decoder_reads_540_synthetic_jpeg_samples_and_sha (__main__.Output.test_05_native_mp4_decoder_reads_540_synthetic_jpeg_samples_and_sha) ... ok
+test_06_native_decoder_rejects_shifted_reveal_or_absent_last_card (__main__.Output.test_06_native_decoder_rejects_shifted_reveal_or_absent_last_card) ... ok
+test_07_extra_audio_track_and_external_references_rejected_before_decode (__main__.Output.test_07_extra_audio_track_and_external_references_rejected_before_decode) ... ok
+test_08_truncated_container_and_corrupt_sample_rejected (__main__.Output.test_08_truncated_container_and_corrupt_sample_rejected) ... ok
+test_09_real_entry_refuses_mjpeg_even_with_valid_synthetic_receipt (__main__.Output.test_09_real_entry_refuses_mjpeg_even_with_valid_synthetic_receipt) ... ok
+test_10_full_profile_checks_540_and_visuals_at_269_270_389_390_539 (__main__.Output.test_10_full_profile_checks_540_and_visuals_at_269_270_389_390_539) ... ok
+test_11_frame_count_dimensions_and_rate (__main__.Output.test_11_frame_count_dimensions_and_rate) ... ok
+test_12_irregular_timestamps_and_wrong_final_duration (__main__.Output.test_12_irregular_timestamps_and_wrong_final_duration) ... ok
+test_13_visual_comparator_detects_local_removed_mark_and_orientation (__main__.Output.test_13_visual_comparator_detects_local_removed_mark_and_orientation) ... ok
+test_14_stop_during_validation_yields_no_evidence (__main__.Output.test_14_stop_during_validation_yields_no_evidence) ... ok
+test_01_sixteen_hashed_poses_are_read_locked (__main__.Poses.test_01_sixteen_hashed_poses_are_read_locked) ... ok
+test_02_missing_each_pose_refused (__main__.Poses.test_02_missing_each_pose_refused) ... ok
+test_03_modified_each_pose_refused (__main__.Poses.test_03_modified_each_pose_refused) ... ok
+test_04_changed_manifest_extra_pose_and_redirected_names (__main__.Poses.test_04_changed_manifest_extra_pose_and_redirected_names) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 5.710s
+
+OK

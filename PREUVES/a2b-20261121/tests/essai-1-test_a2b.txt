@@ -1,0 +1,129 @@
+﻿test_s01_conform_writes_nothing_controller_open (__main__.Status.test_s01_conform_writes_nothing_controller_open) ... ERROR
+test_s02_no_secret_displayed (__main__.Status.test_s02_no_secret_displayed) ... ERROR
+test_s03_each_anchor_state (__main__.Status.test_s03_each_anchor_state) ... ERROR
+test_s04_no_install_and_pin_incidents (__main__.Status.test_s04_no_install_and_pin_incidents) ... ERROR
+test_s05_locked_pin_and_open_incidents (__main__.Status.test_s05_locked_pin_and_open_incidents) ... ERROR
+test_s06_journal_without_security_tables_untouched (__main__.Status.test_s06_journal_without_security_tables_untouched) ... ok
+test_s07_read_errors_exit_2 (__main__.Status.test_s07_read_errors_exit_2) ... ok
+test_s08_other_essai_refused (__main__.Status.test_s08_other_essai_refused) ... ok
+test_s09_readonly_anchor_b (__main__.Status.test_s09_readonly_anchor_b) ... ok
+test_s10_tool_never_uses_engine_or_writers (__main__.Status.test_s10_tool_never_uses_engine_or_writers) ... C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000002C401F50040>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000002C401F50120>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+======================================================================
+ERROR: test_s01_conform_writes_nothing_controller_open (__main__.Status.test_s01_conform_writes_nothing_controller_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 62, in test_s01_conform_writes_nothing_controller_open
+    rc, text = self.run_untouched()
+               ~~~~~~~~~~~~~~~~~~^^
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 50, in run_untouched
+    before, n = self.files(), self.C.appends
+                ~~~~~~~~~~^^
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 47, in files
+    return {p.relative_to(self.root).as_posix(): sha(p) for p in sorted(self.root.rglob("*")) if p.is_file()}
+                                                 ~~~^^^
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 28, in sha
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest() if Path(p).exists() else None
+                          ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\pathlib\__init__.py", line 977, in read_bytes
+    return f.read()
+           ~~~~~~^^
+PermissionError: [Errno 13] Permission denied
+
+======================================================================
+ERROR: test_s02_no_secret_displayed (__main__.Status.test_s02_no_secret_displayed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 72, in test_s02_no_secret_displayed
+    rc, text = self.run_untouched()
+               ~~~~~~~~~~~~~~~~~~^^
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 50, in run_untouched
+    before, n = self.files(), self.C.appends
+                ~~~~~~~~~~^^
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 47, in files
+    return {p.relative_to(self.root).as_posix(): sha(p) for p in sorted(self.root.rglob("*")) if p.is_file()}
+                                                 ~~~^^^
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 28, in sha
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest() if Path(p).exists() else None
+                          ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\pathlib\__init__.py", line 977, in read_bytes
+    return f.read()
+           ~~~~~~^^
+PermissionError: [Errno 13] Permission denied
+
+======================================================================
+ERROR: test_s03_each_anchor_state (__main__.Status.test_s03_each_anchor_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 87, in test_s03_each_anchor_state
+    check("conforme", "conforme", 0)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 84, in check
+    rc, text = self.run_untouched()
+               ~~~~~~~~~~~~~~~~~~^^
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 50, in run_untouched
+    before, n = self.files(), self.C.appends
+                ~~~~~~~~~~^^
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 47, in files
+    return {p.relative_to(self.root).as_posix(): sha(p) for p in sorted(self.root.rglob("*")) if p.is_file()}
+                                                 ~~~^^^
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 28, in sha
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest() if Path(p).exists() else None
+                          ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\pathlib\__init__.py", line 977, in read_bytes
+    return f.read()
+           ~~~~~~^^
+PermissionError: [Errno 13] Permission denied
+
+======================================================================
+ERROR: test_s04_no_install_and_pin_incidents (__main__.Status.test_s04_no_install_and_pin_incidents)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 112, in test_s04_no_install_and_pin_incidents
+    rc, text = self.run_untouched()
+               ~~~~~~~~~~~~~~~~~~^^
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 50, in run_untouched
+    before, n = self.files(), self.C.appends
+                ~~~~~~~~~~^^
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 47, in files
+    return {p.relative_to(self.root).as_posix(): sha(p) for p in sorted(self.root.rglob("*")) if p.is_file()}
+                                                 ~~~^^^
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 28, in sha
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest() if Path(p).exists() else None
+                          ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\pathlib\__init__.py", line 977, in read_bytes
+    return f.read()
+           ~~~~~~^^
+PermissionError: [Errno 13] Permission denied
+
+======================================================================
+ERROR: test_s05_locked_pin_and_open_incidents (__main__.Status.test_s05_locked_pin_and_open_incidents)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 123, in test_s05_locked_pin_and_open_incidents
+    rc, text = self.run_untouched()
+               ~~~~~~~~~~~~~~~~~~^^
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 50, in run_untouched
+    before, n = self.files(), self.C.appends
+                ~~~~~~~~~~^^
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 47, in files
+    return {p.relative_to(self.root).as_posix(): sha(p) for p in sorted(self.root.rglob("*")) if p.is_file()}
+                                                 ~~~^^^
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 28, in sha
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest() if Path(p).exists() else None
+                          ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\pathlib\__init__.py", line 977, in read_bytes
+    return f.read()
+           ~~~~~~^^
+PermissionError: [Errno 13] Permission denied
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.060s
+
+FAILED (errors=5)

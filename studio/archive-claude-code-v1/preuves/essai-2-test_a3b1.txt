@@ -1,0 +1,37 @@
+﻿test_a01_examples_accepted (__main__.Acceptes.test_a01_examples_accepted) ... ok
+test_a02_files_are_canonical (__main__.Acceptes.test_a02_files_are_canonical) ... ok
+test_c01_one_byte_changed_changes_sha_and_is_refused (__main__.Canonique.test_c01_one_byte_changed_changes_sha_and_is_refused) ... ok
+test_c02_non_canonical_refused (__main__.Canonique.test_c02_non_canonical_refused) ... ok
+test_c03_nan_duplicate_float_refused (__main__.Canonique.test_c03_nan_duplicate_float_refused) ... ok
+test_c04_too_big_refused (__main__.Canonique.test_c04_too_big_refused) ... ok
+test_c05_unknown_key_and_supplied_signature_refused (__main__.Canonique.test_c05_unknown_key_and_supplied_signature_refused) ... ok
+test_l01_expired_future_too_long (__main__.Lot.test_l01_expired_future_too_long) ... ok
+test_l02_empty_too_many_duplicates (__main__.Lot.test_l02_empty_too_many_duplicates) ... ok
+test_l03_other_kit_and_episode_outside_list (__main__.Lot.test_l03_other_kit_and_episode_outside_list) ... ok
+test_l04_now_must_be_aware (__main__.Lot.test_l04_now_must_be_aware) ... ok
+test_q01_same_phrase_twice_in_a_row (__main__.Quarantaine.test_q01_same_phrase_twice_in_a_row) ... ok
+test_q02_overlapping_bubbles (__main__.Quarantaine.test_q02_overlapping_bubbles) ... ok
+test_q03_actor_absent_during_gesture (__main__.Quarantaine.test_q03_actor_absent_during_gesture) ... ok
+test_q04_too_short_episode (__main__.Quarantaine.test_q04_too_short_episode) ... ok
+test_q05_longer_than_60_s (__main__.Quarantaine.test_q05_longer_than_60_s) ... ok
+test_q06_more_than_3_bubbles_in_5_s (__main__.Quarantaine.test_q06_more_than_3_bubbles_in_5_s) ... ok
+test_q07_undeterminable_rule_and_unexpected_error (__main__.Quarantaine.test_q07_undeterminable_rule_and_unexpected_error) ... ok
+test_r01_gesture_absent_from_kit (__main__.Refus.test_r01_gesture_absent_from_kit) ... ok
+test_r02_gesture_not_allowed_for_actor (__main__.Refus.test_r02_gesture_not_allowed_for_actor) ... ok
+test_r03_parameter_out_of_bounds_or_unknown (__main__.Refus.test_r03_parameter_out_of_bounds_or_unknown) ... ok
+test_r04_phrase_absent_or_not_allowed (__main__.Refus.test_r04_phrase_absent_or_not_allowed) ... ok
+test_r05_bubble_without_actor_on_screen (__main__.Refus.test_r05_bubble_without_actor_on_screen) ... ok
+test_r06_forbidden_pair (__main__.Refus.test_r06_forbidden_pair) ... ok
+test_r07_bubble_too_short (__main__.Refus.test_r07_bubble_too_short) ... ok
+test_r08_unsafe_texts_in_kit (__main__.Refus.test_r08_unsafe_texts_in_kit) ... ok
+test_r09_bad_ids (__main__.Refus.test_r09_bad_ids) ... ok
+test_r10_episode_from_another_kit (__main__.Refus.test_r10_episode_from_another_kit) ... ok
+test_r11_absent_character_decor_camera_sound_gag (__main__.Refus.test_r11_absent_character_decor_camera_sound_gag) ... ok
+test_s01_same_structure_despite_colors_and_names (__main__.Signature.test_s01_same_structure_despite_colors_and_names) ... ok
+test_s02_different_if_gag_structure_changes (__main__.Signature.test_s02_different_if_gag_structure_changes) ... ok
+test_s03_examples_have_distinct_signatures (__main__.Signature.test_s03_examples_have_distinct_signatures) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.183s
+
+OK

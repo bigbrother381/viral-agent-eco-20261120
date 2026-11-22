@@ -1,0 +1,52 @@
+﻿diff --git "a/PREUVES\\a1-2c-1-20261120/avant/configure_pin.py" b/configure_pin.py
+index 7b456b1..ae3364f 100644
+--- "a/PREUVES\\a1-2c-1-20261120/avant/configure_pin.py"
++++ b/configure_pin.py
+@@ -9,7 +9,8 @@ Usage (<essai> : dossier du contrôleur sous essais\\, par exemple console-local
+   python -IBS configure_pin.py reset-lock <essai>      réarme un PIN bloqué, après le délai, avec le PIN
+   python -IBS configure_pin.py recover-start <essai>   ouvre une demande de reprise (aucun code demandé)
+   python -IBS configure_pin.py recover-finish <essai>  au moins 900 s après : code de secours, nouveau code, nouveau PIN
+-  python -IBS configure_pin.py rebuild <essai>         reconstruit un journal PERDU (ancres B et C), avec le code
++  python -IBS configure_pin.py rebuild-start <essai>   journal PERDU ou EN DESSOUS de B + C : ouvre une demande
++  python -IBS configure_pin.py rebuild-finish <essai>  au moins 900 s après : génération du papier, code, nouveau PIN
+   python -IBS configure_pin.py acknowledge <essai>     acquitte « C indisponible » : PIN + génération du papier
+   python -IBS configure_pin.py reinstall <essai>       réinstallation déclarée (aucune ancre) : identifiant du papier
+ 
+@@ -26,7 +27,8 @@ import sys
+ 
+ HERE = Path(__file__).resolve().parent
+ sys.path.insert(0, str(HERE))
+-COMMANDS = ("set", "replace", "reset-lock", "recover-start", "recover-finish", "rebuild", "acknowledge", "reinstall")
++COMMANDS = ("set", "replace", "reset-lock", "recover-start", "recover-finish", "rebuild-start", "rebuild-finish",
++            "acknowledge", "reinstall")
+ 
+ class ConsoleIO:
+     def getpass(self, prompt):
+@@ -63,6 +65,9 @@ class ConsoleUI:
+         return a
+     def info(self, text):
+         self.io.print(text)
++    def paper_generation(self):
++        """A1.2c-1 : génération écrite sur le papier à côté du code de secours (vérifiée avant tout essai)."""
++        return self.io.input("Génération écrite sur le papier à côté de ce code : ").strip()
+ 
+ def run(argv, *, anchors, io, pin_store=None, settings=None, **clocks):
+     """Exécution de l'outil avec des ancres INJECTÉES (tests : ancres de test dans des dossiers temporaires).
+@@ -106,8 +111,15 @@ def run(argv, *, anchors, io, pin_store=None, settings=None, **clocks):
+             if rid is None:
+                 raise Blocked("no open recovery request")
+             engine.recover_finish(rid, io.getpass("Code de secours actuel (papier) : "), ui)
+-        elif cmd == "rebuild":
+-            engine.rebuild_journal(io.getpass("Code de secours actuel (papier) : "), ui)
++        elif cmd == "rebuild-start":
++            engine.rebuild_start()
++            io.print("Demande de reconstruction ouverte. Relancez rebuild-finish au plus tôt dans 15 minutes.")
++        elif cmd == "rebuild-finish":
++            import recovery
++            rid = recovery.open_rebuild_request(engine)
++            if rid is None:
++                raise Blocked("no open rebuild request")
++            engine.rebuild_finish(rid, io.getpass("Code de secours actuel (papier) : "), ui)
+         elif cmd == "acknowledge":
+             paper_generation = int(io.input("Génération écrite sur le papier : ").strip())
+             engine.acknowledge_anchor_c(io.getpass("PIN : "), paper_generation)

@@ -1,0 +1,15 @@
+﻿diff --git a/PREUVES/a2e-4-20261121/avant/policy.json b/policy.json
+index 816e583..2adfcc7 100644
+--- a/PREUVES/a2e-4-20261121/avant/policy.json
++++ b/policy.json
+@@ -8,8 +8,8 @@
+     5,
+     20
+   ],
+-  "hours_between_cycles": 6,
+-  "cycles_per_day": 4,
++  "hours_between_cycles": 0,
++  "cycles_per_day": 12,
+   "ram_floor_bytes": 805306368,
+   "ram_critical_bytes": 314572800,
+   "cpu_limit": 95,

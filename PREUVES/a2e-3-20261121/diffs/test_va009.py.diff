@@ -1,0 +1,22 @@
+﻿diff --git "a/PREUVES\\a2e-3-20261121/avant/tests/test_va009.py" b/test_va009.py
+index 9b2b44e..10d0f54 100644
+--- "a/PREUVES\\a2e-3-20261121/avant/tests/test_va009.py"
++++ b/test_va009.py
+@@ -23,7 +23,7 @@ import rest_state as rest
+ import worker_tree
+ from stop_lab import synthetic_confirmation
+ 
+-H2=7200
++H2=300   # A2e-3 : délai entre tentatives admises (décision de Billel du 21/11/2026)
+ 
+ class FakeTree:
+     """Remplaçant fictif de worker_tree.FixtureTree : mêmes méthodes, aucun processus.
+@@ -128,7 +128,7 @@ class EnginePaths(unittest.TestCase):
+ 
+     def test_v03_refusals_before_admission_do_not_consume(self):
+         cid=self.e.new_cycle()
+-        self.ram=GIB-1                                       # RAM
++        self.ram=700*2**20                                   # RAM (A2e-3 : < 768 Mio)
+         with self.assertRaises(rest.ResourcePause):self.e.run_one(cid,self.sample,"short")
+         self.assertIsNone(self.cadence());self.assertEqual(self.attempts(),0)
+         self.e.stop("test");self.ram=2*GIB                    # STOP GLOBAL

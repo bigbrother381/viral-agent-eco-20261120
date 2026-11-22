@@ -1,0 +1,20 @@
+﻿diff --git a/test_failures.py "b/C:\\dev\\viral-agent-eco-20261120\\test_failures.py"
+index 6e19a1a..e86d2f8 100644
+--- a/test_failures.py
++++ "b/C:\\dev\\viral-agent-eco-20261120\\test_failures.py"
+@@ -90,9 +90,13 @@ class ProductionFailures(unittest.TestCase):
+         with self.e.gate.tx() as db:db.execute("UPDATE tier SET n=3")
+         launches=[]
+         native=adaptive.FixtureTree
+-        def choose(folder,mode):
++        import worker_tree
++        def choose(folder,mode,ticket=None):
++            # A1 (VA-014) : le ticket délivré par le moteur est présenté ; le mode substitué (fictif) reçoit un ticket de test.
++            worker_tree.redeem(ticket,folder,mode)
+             launches.append(folder.name)
+-            return native(folder,"fault-exit" if len(launches)==1 else "short")
++            m="fault-exit" if len(launches)==1 else "short"
++            return native(folder,m,ticket=worker_tree.test_ticket(folder,m))
+         def read_sensor():
+             s=self.sample()
+             # Once the first fault is durable, make the next task wait.

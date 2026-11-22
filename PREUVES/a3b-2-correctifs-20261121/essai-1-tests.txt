@@ -1,0 +1,17 @@
+﻿test_c1a_sqlite_failure_during_revocation_stop_succeeds (__main__.C1.test_c1a_sqlite_failure_during_revocation_stop_succeeds) ... ok
+test_c1b_fault_recording_fails_memory_flag (__main__.C1.test_c1b_fault_recording_fails_memory_flag) ... ok
+test_c1c_no_lot_reuse_after_restart (__main__.C1.test_c1c_no_lot_reuse_after_restart) ... ok
+test_c2a_normal_start (__main__.C2.test_c2a_normal_start) ... ok
+test_c2b_studio_startup_failure_quiz_starts (__main__.C2.test_c2b_studio_startup_failure_quiz_starts) ... ok
+test_c2c_shared_anchor_fault_still_blocks_engine (__main__.C2.test_c2c_shared_anchor_fault_still_blocks_engine) ... ok
+test_c2d_install_failure_isolated (__main__.C2.test_c2d_install_failure_isolated) ... ok
+test_c2e_recovery_after_interruption (__main__.C2.test_c2e_recovery_after_interruption) ... ok
+test_c3a_backup_created_and_verified (__main__.C3.test_c3a_backup_created_and_verified) ... ok
+test_c3b_backup_failure_studio_not_installed_quiz_starts (__main__.C3.test_c3b_backup_failure_studio_not_installed_quiz_starts) ... ok
+test_c3c_second_start_no_new_copy (__main__.C3.test_c3c_second_start_no_new_copy) ... ok
+test_c3d_new_journal_no_copy (__main__.C3.test_c3d_new_journal_no_copy) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 14.416s
+
+OK

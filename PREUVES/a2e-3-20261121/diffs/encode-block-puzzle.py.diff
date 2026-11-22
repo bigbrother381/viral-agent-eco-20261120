@@ -1,0 +1,55 @@
+﻿diff --git "a/PREUVES\\a2e-3-20261121/avant/encode-block-puzzle.py" b/encode-block-puzzle.py
+index 94e1c5f..f8e2a70 100644
+--- "a/PREUVES\\a2e-3-20261121/avant/encode-block-puzzle.py"
++++ b/encode-block-puzzle.py
+@@ -15,6 +15,27 @@ def marker(folder,name,data):
+     with (folder/name).open("x",encoding="utf-8") as f:
+         f.write(data)
+ 
++RESOURCE_EXIT=70   # A2e-3 : arrêt propre pour une ressource -> ENCODER_EXIT (échec technique classé)
++
++def resource_stop(folder,cause,detail):
++    """A2e-3 : arrêt propre ; cause et valeurs (aucun secret) écrites dans resource-stop.json, puis sortie 70."""
++    try:
++        marker(folder,"resource-stop.json",json.dumps({"cause":cause,"detail":detail},ensure_ascii=False))
++    except OSError:
++        pass
++    raise SystemExit(RESOURCE_EXIT)
++
++def resource_checkpoint(folder,limits,meter,checked):
++    """A2e-3 (décision de Billel du 21/11/2026) : contrôle à chaque image, phase « encodage ». AUCUN arrêt pour la
++    charge CPU ni l'activité disque ; arrêt propre si RAM < ram_critical_bytes, réserve disque entamée, autre encodeur
++    ou télémétrie invalide. stop.signal inchangé."""
++    if (folder/"stop.signal").exists():raise InterruptedError("STOP")
++    from rest_state import ResourcePause
++    try:
++        checked(limits,meter.read(),phase="encoding")
++    except ResourcePause as err:
++        resource_stop(folder,"ressources",str(err))
++
+ def real_entry(folder):
+     from h264_native import encode_original_frames,require_render_authorization
+     from adaptive import checked,policy
+@@ -28,9 +49,19 @@ def real_entry(folder):
+             time.sleep(.04)
+         limits=policy()
+         def checkpoint():
+-            if (folder/"stop.signal").exists():raise InterruptedError("STOP")
+-            checked(limits,meter.read())
+-        encode_original_frames(folder.parent/"approved-frames",folder/"trial.mp4",checkpoint)
++            resource_checkpoint(folder,limits,meter,checked)
++        try:
++            encode_original_frames(folder.parent/"approved-frames",folder/"trial.mp4",checkpoint)
++        except MemoryError:
++            resource_stop(folder,"allocation","échec d'allocation mémoire (encodage)")
++        except OSError as err:
++            if "0X8007000E" in str(err).upper():
++                resource_stop(folder,"allocation","E_OUTOFMEMORY (encodage)")
++            try:   # erreur d'écriture : arrêt INCHANGÉ (même classement) ; seule la cause est ajoutée pour l'affichage
++                marker(folder,"resource-stop.json",json.dumps({"cause":"écriture","detail":type(err).__name__+" (encodage)"},ensure_ascii=False))
++            except OSError:
++                pass
++            raise
+     finally:
+         meter.close()
+ 

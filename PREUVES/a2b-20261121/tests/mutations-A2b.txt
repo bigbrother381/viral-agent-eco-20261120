@@ -1,0 +1,5 @@
+﻿DETECTEE   1/2  Écriture autorisée (base en lecture-écriture, tables créées)
+DETECTEE   1/1  Appel de startup / reconcile (ajout dans C)
+DETECTEE   1/1  Affichage de l'empreinte
+DETECTEE   1/1  Indicateurs lus par watch_settings
+BILAN : 4/4 mutations détectées

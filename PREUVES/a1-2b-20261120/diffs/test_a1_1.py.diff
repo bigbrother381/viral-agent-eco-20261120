@@ -1,0 +1,13 @@
+﻿diff --git "a/PREUVES\\a1-2b-20261120/avant/test_a1_1.py" b/test_a1_1.py
+index b1e6f43..229a53a 100644
+--- "a/PREUVES\\a1-2b-20261120/avant/test_a1_1.py"
++++ b/test_a1_1.py
+@@ -21,7 +21,7 @@ import owner_pin
+ import quiz_guards as quiz
+ import real_auth
+ 
+-OTHER = "".join(secrets.choice("0123456789") for _ in range(9))
++OTHER = "".join(secrets.choice("0123456789") for _ in range(11))
+ 
+ class Scrypt:
+     """Compte les vérifications scrypt réelles et leur simultanéité maximale."""

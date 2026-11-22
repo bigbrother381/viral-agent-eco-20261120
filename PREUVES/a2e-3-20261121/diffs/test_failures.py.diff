@@ -1,0 +1,22 @@
+﻿diff --git "a/PREUVES\\a2e-3-20261121/avant/tests/test_failures.py" b/test_failures.py
+index e86d2f8..268d8e1 100644
+--- "a/PREUVES\\a2e-3-20261121/avant/tests/test_failures.py"
++++ b/test_failures.py
+@@ -100,7 +100,7 @@ class ProductionFailures(unittest.TestCase):
+         def read_sensor():
+             s=self.sample()
+             # Once the first fault is durable, make the next task wait.
+-            if len(launches)==1 and self.count()==1 and not waits:self.ram=GIB-1;return self.sample()
++            if len(launches)==1 and self.count()==1 and not waits:self.ram=700*2**20;return self.sample()   # A2e-3 : < 768 Mio
+             return s
+         waits=[]
+         def wait_ready(stop,sec):
+@@ -131,7 +131,7 @@ class ProductionFailures(unittest.TestCase):
+         with ThreadPoolExecutor(1) as pool:
+             f=pool.submit(self.e.run_one,cid,self.sample,"cooperative")
+             handles,folder=spawned(self.root)
+-            self.ram=GIB-1
++            self.ram=250*2**20   # A2e-3 : RAM critique pendant l'encodage (< 300 Mio)
+             with self.assertRaises(rest.ResourcePause):f.result(8)
+             observe_exit(self,handles)
+         self.assertEqual(self.count(),0)

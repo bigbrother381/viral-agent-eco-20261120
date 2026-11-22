@@ -1,0 +1,22 @@
+﻿diff --git "a/PREUVES\\a1-2c-1-20261120/avant/test_a1_1.py" b/test_a1_1.py
+index 229a53a..fd3b1a7 100644
+--- "a/PREUVES\\a1-2c-1-20261120/avant/test_a1_1.py"
++++ b/test_a1_1.py
+@@ -46,7 +46,7 @@ class H1PinStore(Base):
+         self.pin_store.unlink()                                     # fichier du PIN supprimé
+         with self.assertRaisesRegex(Blocked, "owner PIN store absent"): self.grant(cid)
+         self.assertGreaterEqual(self.events("PIN_STORE_INCIDENT"), 1)       # incident journalisé
+-        with self.assertRaisesRegex(Blocked, "already existed"): self.e.configure_owner_pin(OTHER)   # « set » refusé
++        with self.assertRaisesRegex(Blocked, "already existed"): self.e.configure_owner_pin(OTHER, base.fx.TestCodeUI())   # « set » refusé
+         self.assertFalse(self.pin_store.exists())                   # aucune recréation automatique
+         self.p.apply("stop")
+         with self.assertRaisesRegex(Blocked, "owner PIN store absent"): self.e.issue_arm_grant(TEST_PIN)
+@@ -75,7 +75,7 @@ class H1PinStore(Base):
+     def test_h03_unregistered_store_refused(self):
+         owner_pin.save(self.pin_store, owner_pin.make_record(TEST_PIN))   # écrit sans passer par l'outil
+         with self.assertRaisesRegex(Blocked, "store unregistered"): self.e.issue_arm_grant(TEST_PIN)
+-        with self.assertRaisesRegex(Blocked, "unregistered PIN store present"): self.e.configure_owner_pin(TEST_PIN)
++        with self.assertRaisesRegex(Blocked, "unregistered PIN store present"): self.e.configure_owner_pin(TEST_PIN, base.fx.TestCodeUI())
+ 
+     def test_h04_replace_with_old_pin_only(self):
+         self.set_pin()

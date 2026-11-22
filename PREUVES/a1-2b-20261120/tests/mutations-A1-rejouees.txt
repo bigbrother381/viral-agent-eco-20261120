@@ -1,0 +1,34 @@
+﻿DETECTEE   2/2  PIN toujours accepté
+DETECTEE   2/2  Blocage après 3 échecs retiré
+DETECTEE   1/1  Délai de réarmement retiré
+NON DETECTEE  0/1  Absence de PIN acceptée
+DETECTEE   1/2  Contrôle d'autorisation « exists » retiré
+DETECTEE   1/2  Contrôle d'autorisation « state » retiré
+DETECTEE   2/2  Contrôle d'autorisation « purpose » retiré
+DETECTEE   2/2  Contrôle d'autorisation « instance » retiré
+DETECTEE   2/2  Contrôle d'autorisation « fresh » retiré
+DETECTEE   1/2  Contrôle d'autorisation « attempt » retiré
+DETECTEE   2/2  Contrôle d'autorisation « cycle » retiré
+DETECTEE   2/2  Contrôle d'autorisation « manifest » retiré
+DETECTEE   2/2  Contrôle d'autorisation « settings » retiré
+DETECTEE   2/2  Contrôle d'autorisation « epoch » retiré
+DETECTEE   1/2  Contrôle d'autorisation « batch » retiré
+DETECTEE   1/2  Contrôle d'autorisation « pin_not_locked » retiré
+NON DETECTEE  0/2  Contrôle d'autorisation « pin_store » retiré
+NON DETECTEE  0/2  Contrôle d'autorisation « anchors » retiré
+DETECTEE   1/2  Usage unique retiré (état + marquage)
+DETECTEE   3/3  Annulation des autorisations retirée
+DETECTEE   1/1  real_render_enabled ignoré
+DETECTEE   1/1  diagnostic_h264_enabled ignoré
+DETECTEE   2/2  RAM non vérifiée (admission et diagnostic)
+DETECTEE   1/1  Cadence hors transaction d'admission
+DETECTEE   1/1  Contrôle de ticket « issued » retiré
+DETECTEE   1/1  Contrôle de ticket « folder » retiré
+DETECTEE   1/1  Contrôle de ticket « mode » retiré
+DETECTEE   1/1  Contrôle de ticket « fresh » retiré
+DETECTEE   1/1  Contrôle de ticket « scope » retiré
+DETECTEE   1/1  Ticket réutilisable
+DETECTEE   1/1  Ticket de test accepté pour un mode réel
+DETECTEE   1/1  FixtureTree sans exigence de ticket
+DETECTEE   2/2  Lot de 5 accepté
+BILAN : 30/33 mutations détectées

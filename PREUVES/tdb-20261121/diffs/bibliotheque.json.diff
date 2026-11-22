@@ -1,0 +1,10 @@
+﻿diff --git a/bibliotheque.json b/bibliotheque.json
+new file mode 100644
+index 0000000..e23bd92
+--- /dev/null
++++ b/bibliotheque.json
+@@ -0,0 +1,4 @@
++{
++  "version": 1,
++  "videos": {}
++}

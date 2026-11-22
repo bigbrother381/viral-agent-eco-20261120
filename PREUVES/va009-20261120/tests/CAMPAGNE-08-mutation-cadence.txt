@@ -1,0 +1,50 @@
+﻿suite=08-mutation-cadence commande=PREUVES\reprise-20261120\mutation_cadence.py C:\dev\viral-agent-eco-20261120 debut=2026-11-20T13:36:51.4499872+01:00 exit=0 lances=4 RAM_libre_avant=474Mio RAM_libre_apres=492Mio
+test_c05_interval_not_elapsed_refused (test_mode_eco.Cadence.test_c05_interval_not_elapsed_refused) ... FAIL
+test_c07_admitted_then_failed_counts (test_mode_eco.Cadence.test_c07_admitted_then_failed_counts) ... FAIL
+test_c10_lock_persists_after_interruption (test_mode_eco.Cadence.test_c10_lock_persists_after_interruption) ... FAIL
+test_c04_inconsistent_timestamp_blocks_until_verified (test_mode_eco.Cadence.test_c04_inconsistent_timestamp_blocks_until_verified) ... FAIL
+
+======================================================================
+FAIL: test_c05_interval_not_elapsed_refused (test_mode_eco.Cadence.test_c05_interval_not_elapsed_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_mode_eco.py", line 105, in test_c05_interval_not_elapsed_refused
+    self.assertEqual(view["code"],"refused");self.assertIn("deux heures",c.p.reason)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'confirm' != 'refused'
+- confirm
++ refused
+
+
+======================================================================
+FAIL: test_c07_admitted_then_failed_counts (test_mode_eco.Cadence.test_c07_admitted_then_failed_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_mode_eco.py", line 123, in test_c07_admitted_then_failed_counts
+    self.assertIn("deux heures",c.command("start")["reason"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'deux heures' not found in 'Confirmez une seule tentative de simulation. L’autorisation expire dans 45 s.'
+
+======================================================================
+FAIL: test_c10_lock_persists_after_interruption (test_mode_eco.Cadence.test_c10_lock_persists_after_interruption)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_mode_eco.py", line 163, in test_c10_lock_persists_after_interruption
+    self.assertIn("deux heures",c.command("start")["reason"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'deux heures' not found in 'Confirmez une seule tentative de simulation. L’autorisation expire dans 45 s.'
+
+======================================================================
+FAIL: test_c04_inconsistent_timestamp_blocks_until_verified (test_mode_eco.Cadence.test_c04_inconsistent_timestamp_blocks_until_verified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_mode_eco.py", line 93, in test_c04_inconsistent_timestamp_blocks_until_verified
+    self.assertFalse(view["can_start"]);self.assertIsNone(c.p.pending)
+                                        ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: {'kind': 'start', 'id': 'a3db36fdf89e4621b585738fd2119426', 'epoch': 2, 'cycle': None, 'until': 1045} is not None
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.104s
+
+FAILED (failures=4)
+MUTATION DETECTEE PAR 4/4 TESTS

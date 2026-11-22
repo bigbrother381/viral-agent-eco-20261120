@@ -1,0 +1,13 @@
+﻿diff --git a/eco_config.json "b/C:\\dev\\viral-agent-eco-20261120\\eco_config.json"
+index fb0b285..814f455 100644
+--- a/eco_config.json
++++ "b/C:\\dev\\viral-agent-eco-20261120\\eco_config.json"
+@@ -2,6 +2,8 @@
+   "mode": "economique",
+   "simulation_only": true,
+   "parallel_renders": 1,
++  "real_render_enabled": false,
++  "diagnostic_h264_enabled": false,
+   "output_dir": "C:\\dev\\viral-agent-eco-20261120\\output",
+   "video": {
+     "width": 1080,

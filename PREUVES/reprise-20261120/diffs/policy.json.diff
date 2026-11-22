@@ -1,0 +1,12 @@
+﻿diff --git a/policy.json.AVANT "b/C:\\dev\\viral-agent-eco-20261120\\policy.json"
+index 451db83..e9ec796 100644
+--- a/policy.json.AVANT
++++ "b/C:\\dev\\viral-agent-eco-20261120\\policy.json"
+@@ -24,5 +24,6 @@
+   "resume_disk_margin_bytes": 268435456,
+   "stable_seconds": 60,
+   "retry_seconds": 120,
+-  "rest_sample_seconds": 5
++  "rest_sample_seconds": 5,
++  "min_start_interval_seconds": 7200
+ }

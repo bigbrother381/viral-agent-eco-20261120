@@ -1,0 +1,356 @@
+﻿suite=test_failures.py  debut=2026-11-20T11:58:33.3966050+01:00  exit=1  RAM_libre_avant=528Mio  RAM_libre_apres=533Mio
+test_01_terminal_rejection_at_review_queue_and_send (__main__.ProductionFailures.test_01_terminal_rejection_at_review_queue_and_send) ... ERROR
+test_02_next_distinct_video_only_after_stable_resources (__main__.ProductionFailures.test_02_next_distinct_video_only_after_stable_resources) ... ERROR
+test_03_ram_pause_in_flight_is_not_a_failure (__main__.ProductionFailures.test_03_ram_pause_in_flight_is_not_a_failure) ... ERROR
+test_04_cross_20_close_diagnose_preserve_then_next_authorized_cycle (__main__.ProductionFailures.test_04_cross_20_close_diagnose_preserve_then_next_authorized_cycle) ... ERROR
+test_05_thirtieth_is_global_durable_even_after_window_expires (__main__.ProductionFailures.test_05_thirtieth_is_global_durable_even_after_window_expires) ... ERROR
+test_06_security_fault_immediate_without_spending_technical_budget (__main__.ProductionFailures.test_06_security_fault_immediate_without_spending_technical_budget) ... ERROR
+test_07_duplicate_events_in_parallel_before_and_after_reboot (__main__.ProductionFailures.test_07_duplicate_events_in_parallel_before_and_after_reboot) ... ERROR
+test_08_rolling_day_excludes_exact_boundary_then_recross_20 (__main__.ProductionFailures.test_08_rolling_day_excludes_exact_boundary_then_recross_20) ... ERROR
+test_09_crash_after_transaction_before_ack_and_replay (__main__.ProductionFailures.test_09_crash_after_transaction_before_ack_and_replay) ... ERROR
+test_10_no_extra_video_after_20_in_cycle_or_80_in_24h (__main__.ProductionFailures.test_10_no_extra_video_after_20_in_cycle_or_80_in_24h) ... ERROR
+test_11_failed_journal_commit_fails_closed_instead_of_advancing (__main__.ProductionFailures.test_11_failed_journal_commit_fails_closed_instead_of_advancing) ... ERROR
+test_12_multiple_symptoms_one_count_late_security_alert_locks_once (__main__.ProductionFailures.test_12_multiple_symptoms_one_count_late_security_alert_locks_once) ... ERROR
+test_13_critical_alert_with_live_tree_drains_owned_processes (__main__.ProductionFailures.test_13_critical_alert_with_live_tree_drains_owned_processes) ... ERROR
+test_14_untrustworthy_clock_blocks_new_cycle_immediately (__main__.ProductionFailures.test_14_untrustworthy_clock_blocks_new_cycle_immediately) ... ERROR
+
+======================================================================
+ERROR: test_01_terminal_rejection_at_review_queue_and_send (__main__.ProductionFailures.test_01_terminal_rejection_at_review_queue_and_send)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 123, in tx
+    yield db
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 36, in setUp
+    db.execute("INSERT INTO video(cycle,at,done,elapsed,bytes,waiting,task_state) VALUES(?,?,?,20,1,0,'COMPLETE')",(c,past,past))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: verified production output required
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 32, in setUp
+    with self.e.gate.tx() as db:
+         ~~~~~~~~~~~~~~^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\contextlib.py", line 224, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 130, in tx
+    raise Blocked("Control or audit store unavailable") from error
+stop_lab.Blocked: Control or audit store unavailable
+
+======================================================================
+ERROR: test_02_next_distinct_video_only_after_stable_resources (__main__.ProductionFailures.test_02_next_distinct_video_only_after_stable_resources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 123, in tx
+    yield db
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 36, in setUp
+    db.execute("INSERT INTO video(cycle,at,done,elapsed,bytes,waiting,task_state) VALUES(?,?,?,20,1,0,'COMPLETE')",(c,past,past))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: verified production output required
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 32, in setUp
+    with self.e.gate.tx() as db:
+         ~~~~~~~~~~~~~~^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\contextlib.py", line 224, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 130, in tx
+    raise Blocked("Control or audit store unavailable") from error
+stop_lab.Blocked: Control or audit store unavailable
+
+======================================================================
+ERROR: test_03_ram_pause_in_flight_is_not_a_failure (__main__.ProductionFailures.test_03_ram_pause_in_flight_is_not_a_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 123, in tx
+    yield db
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 36, in setUp
+    db.execute("INSERT INTO video(cycle,at,done,elapsed,bytes,waiting,task_state) VALUES(?,?,?,20,1,0,'COMPLETE')",(c,past,past))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: verified production output required
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 32, in setUp
+    with self.e.gate.tx() as db:
+         ~~~~~~~~~~~~~~^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\contextlib.py", line 224, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 130, in tx
+    raise Blocked("Control or audit store unavailable") from error
+stop_lab.Blocked: Control or audit store unavailable
+
+======================================================================
+ERROR: test_04_cross_20_close_diagnose_preserve_then_next_authorized_cycle (__main__.ProductionFailures.test_04_cross_20_close_diagnose_preserve_then_next_authorized_cycle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 123, in tx
+    yield db
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 36, in setUp
+    db.execute("INSERT INTO video(cycle,at,done,elapsed,bytes,waiting,task_state) VALUES(?,?,?,20,1,0,'COMPLETE')",(c,past,past))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: verified production output required
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 32, in setUp
+    with self.e.gate.tx() as db:
+         ~~~~~~~~~~~~~~^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\contextlib.py", line 224, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 130, in tx
+    raise Blocked("Control or audit store unavailable") from error
+stop_lab.Blocked: Control or audit store unavailable
+
+======================================================================
+ERROR: test_05_thirtieth_is_global_durable_even_after_window_expires (__main__.ProductionFailures.test_05_thirtieth_is_global_durable_even_after_window_expires)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 123, in tx
+    yield db
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 36, in setUp
+    db.execute("INSERT INTO video(cycle,at,done,elapsed,bytes,waiting,task_state) VALUES(?,?,?,20,1,0,'COMPLETE')",(c,past,past))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: verified production output required
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 32, in setUp
+    with self.e.gate.tx() as db:
+         ~~~~~~~~~~~~~~^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\contextlib.py", line 224, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 130, in tx
+    raise Blocked("Control or audit store unavailable") from error
+stop_lab.Blocked: Control or audit store unavailable
+
+======================================================================
+ERROR: test_06_security_fault_immediate_without_spending_technical_budget (__main__.ProductionFailures.test_06_security_fault_immediate_without_spending_technical_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 123, in tx
+    yield db
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 36, in setUp
+    db.execute("INSERT INTO video(cycle,at,done,elapsed,bytes,waiting,task_state) VALUES(?,?,?,20,1,0,'COMPLETE')",(c,past,past))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: verified production output required
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 32, in setUp
+    with self.e.gate.tx() as db:
+         ~~~~~~~~~~~~~~^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\contextlib.py", line 224, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 130, in tx
+    raise Blocked("Control or audit store unavailable") from error
+stop_lab.Blocked: Control or audit store unavailable
+
+======================================================================
+ERROR: test_07_duplicate_events_in_parallel_before_and_after_reboot (__main__.ProductionFailures.test_07_duplicate_events_in_parallel_before_and_after_reboot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 123, in tx
+    yield db
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 36, in setUp
+    db.execute("INSERT INTO video(cycle,at,done,elapsed,bytes,waiting,task_state) VALUES(?,?,?,20,1,0,'COMPLETE')",(c,past,past))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: verified production output required
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 32, in setUp
+    with self.e.gate.tx() as db:
+         ~~~~~~~~~~~~~~^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\contextlib.py", line 224, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 130, in tx
+    raise Blocked("Control or audit store unavailable") from error
+stop_lab.Blocked: Control or audit store unavailable
+
+======================================================================
+ERROR: test_08_rolling_day_excludes_exact_boundary_then_recross_20 (__main__.ProductionFailures.test_08_rolling_day_excludes_exact_boundary_then_recross_20)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 123, in tx
+    yield db
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 36, in setUp
+    db.execute("INSERT INTO video(cycle,at,done,elapsed,bytes,waiting,task_state) VALUES(?,?,?,20,1,0,'COMPLETE')",(c,past,past))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: verified production output required
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 32, in setUp
+    with self.e.gate.tx() as db:
+         ~~~~~~~~~~~~~~^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\contextlib.py", line 224, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 130, in tx
+    raise Blocked("Control or audit store unavailable") from error
+stop_lab.Blocked: Control or audit store unavailable
+
+======================================================================
+ERROR: test_09_crash_after_transaction_before_ack_and_replay (__main__.ProductionFailures.test_09_crash_after_transaction_before_ack_and_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 123, in tx
+    yield db
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 36, in setUp
+    db.execute("INSERT INTO video(cycle,at,done,elapsed,bytes,waiting,task_state) VALUES(?,?,?,20,1,0,'COMPLETE')",(c,past,past))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: verified production output required
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 32, in setUp
+    with self.e.gate.tx() as db:
+         ~~~~~~~~~~~~~~^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\contextlib.py", line 224, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 130, in tx
+    raise Blocked("Control or audit store unavailable") from error
+stop_lab.Blocked: Control or audit store unavailable
+
+======================================================================
+ERROR: test_10_no_extra_video_after_20_in_cycle_or_80_in_24h (__main__.ProductionFailures.test_10_no_extra_video_after_20_in_cycle_or_80_in_24h)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 123, in tx
+    yield db
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 36, in setUp
+    db.execute("INSERT INTO video(cycle,at,done,elapsed,bytes,waiting,task_state) VALUES(?,?,?,20,1,0,'COMPLETE')",(c,past,past))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: verified production output required
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 32, in setUp
+    with self.e.gate.tx() as db:
+         ~~~~~~~~~~~~~~^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\contextlib.py", line 224, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 130, in tx
+    raise Blocked("Control or audit store unavailable") from error
+stop_lab.Blocked: Control or audit store unavailable
+
+======================================================================
+ERROR: test_11_failed_journal_commit_fails_closed_instead_of_advancing (__main__.ProductionFailures.test_11_failed_journal_commit_fails_closed_instead_of_advancing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 123, in tx
+    yield db
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 36, in setUp
+    db.execute("INSERT INTO video(cycle,at,done,elapsed,bytes,waiting,task_state) VALUES(?,?,?,20,1,0,'COMPLETE')",(c,past,past))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: verified production output required
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 32, in setUp
+    with self.e.gate.tx() as db:
+         ~~~~~~~~~~~~~~^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\contextlib.py", line 224, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 130, in tx
+    raise Blocked("Control or audit store unavailable") from error
+stop_lab.Blocked: Control or audit store unavailable
+
+======================================================================
+ERROR: test_12_multiple_symptoms_one_count_late_security_alert_locks_once (__main__.ProductionFailures.test_12_multiple_symptoms_one_count_late_security_alert_locks_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 123, in tx
+    yield db
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 36, in setUp
+    db.execute("INSERT INTO video(cycle,at,done,elapsed,bytes,waiting,task_state) VALUES(?,?,?,20,1,0,'COMPLETE')",(c,past,past))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: verified production output required
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 32, in setUp
+    with self.e.gate.tx() as db:
+         ~~~~~~~~~~~~~~^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\contextlib.py", line 224, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 130, in tx
+    raise Blocked("Control or audit store unavailable") from error
+stop_lab.Blocked: Control or audit store unavailable
+
+======================================================================
+ERROR: test_13_critical_alert_with_live_tree_drains_owned_processes (__main__.ProductionFailures.test_13_critical_alert_with_live_tree_drains_owned_processes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 123, in tx
+    yield db
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 36, in setUp
+    db.execute("INSERT INTO video(cycle,at,done,elapsed,bytes,waiting,task_state) VALUES(?,?,?,20,1,0,'COMPLETE')",(c,past,past))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: verified production output required
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 32, in setUp
+    with self.e.gate.tx() as db:
+         ~~~~~~~~~~~~~~^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\contextlib.py", line 224, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 130, in tx
+    raise Blocked("Control or audit store unavailable") from error
+stop_lab.Blocked: Control or audit store unavailable
+
+======================================================================
+ERROR: test_14_untrustworthy_clock_blocks_new_cycle_immediately (__main__.ProductionFailures.test_14_untrustworthy_clock_blocks_new_cycle_immediately)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 123, in tx
+    yield db
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 36, in setUp
+    db.execute("INSERT INTO video(cycle,at,done,elapsed,bytes,waiting,task_state) VALUES(?,?,?,20,1,0,'COMPLETE')",(c,past,past))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: verified production output required
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_failures.py", line 32, in setUp
+    with self.e.gate.tx() as db:
+         ~~~~~~~~~~~~~~^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\contextlib.py", line 224, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\stop_lab.py", line 130, in tx
+    raise Blocked("Control or audit store unavailable") from error
+stop_lab.Blocked: Control or audit store unavailable
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.777s
+
+FAILED (errors=14)

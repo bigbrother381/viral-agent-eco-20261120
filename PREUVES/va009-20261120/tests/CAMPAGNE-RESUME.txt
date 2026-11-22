@@ -1,0 +1,9 @@
+﻿suite=01-pilotage commande=test_pilot.py debut=2026-11-20T13:36:05.5793605+01:00 exit=0 lances=18 RAM_libre_avant=520Mio RAM_libre_apres=506Mio  
+suite=02-finalisation commande=test_finalisation.py debut=2026-11-20T13:36:11.3789608+01:00 exit=0 lances=11 RAM_libre_avant=507Mio RAM_libre_apres=489Mio  
+suite=03-echecs commande=test_failures.py debut=2026-11-20T13:36:15.3774978+01:00 exit=0 lances=14 RAM_libre_avant=489Mio RAM_libre_apres=484Mio  
+suite=04-verrous commande=PREUVES\reprise-20261120\run_verrous_sans_test25.py C:\dev\viral-agent-eco-20261120 debut=2026-11-20T13:36:26.4466519+01:00 exit=0 lances=25 RAM_libre_avant=484Mio RAM_libre_apres=474Mio  
+suite=05-correction-VA001 commande=test_correction_plafond.py debut=2026-11-20T13:36:31.8342702+01:00 exit=0 lances=2 RAM_libre_avant=475Mio RAM_libre_apres=478Mio  
+suite=06-mode-economique commande=test_mode_eco.py debut=2026-11-20T13:36:33.3847531+01:00 exit=0 lances=20 RAM_libre_avant=483Mio RAM_libre_apres=477Mio  
+suite=07-VA009-chemins commande=test_va009.py debut=2026-11-20T13:36:42.9568014+01:00 exit=0 lances=11 RAM_libre_avant=479Mio RAM_libre_apres=473Mio  
+suite=08-mutation-cadence commande=PREUVES\reprise-20261120\mutation_cadence.py C:\dev\viral-agent-eco-20261120 debut=2026-11-20T13:36:51.4499872+01:00 exit=0 lances=4 RAM_libre_avant=474Mio RAM_libre_apres=492Mio MUTATION DETECTEE PAR 4/4 TESTS 
+suite=09-mutation-VA009 commande=PREUVES\va009-20261120\mutation_va009.py C:\dev\viral-agent-eco-20261120 debut=2026-11-20T13:36:54.5083337+01:00 exit=0 lances=6 RAM_libre_avant=492Mio RAM_libre_apres=494Mio MUTATION DETECTEE PAR 6/6 TESTS 

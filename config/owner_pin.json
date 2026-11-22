@@ -1,0 +1,1 @@
+{"version": 1, "kdf": "scrypt", "salt": "b639349d86b2e059caa4537887ad08f3", "hash": "a9a184ec0db20058de6bef9a419d3799f5021db3aa249f1c3dfaba12f3d912a3", "n": 16384, "r": 8, "p": 1, "dklen": 32}

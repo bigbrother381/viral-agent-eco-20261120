@@ -1,0 +1,62 @@
+﻿diff --git a/adaptive.py.AVANT "b/C:\\dev\\viral-agent-eco-20261120\\adaptive.py"
+index e0a2c51..ed0e589 100644
+--- a/adaptive.py.AVANT
++++ "b/C:\\dev\\viral-agent-eco-20261120\\adaptive.py"
+@@ -14,6 +14,10 @@ import rest_state as rest
+ import production_failures as failures
+ import stat
+ from worker_tree import BusyActivity, FixtureTree, study_activity
++import eco_mode as eco
++
++CADENCE_DDL = """CREATE TABLE IF NOT EXISTS start_cadence(
++    id INTEGER PRIMARY KEY CHECK(id=1), last_start INTEGER NOT NULL, attempt TEXT NOT NULL)"""
+ 
+ GIB = 1024**3
+ DAY = 86400
+@@ -56,6 +60,8 @@ def policy(path=POLICY):
+     integer("rest_sample_seconds",1,10)
+     integer("stable_seconds",2*p["rest_sample_seconds"],3600)
+     integer("retry_seconds",p["stable_seconds"],86400)
++    # Economy mode: provisional 2 h minimum between admitted start attempts; can never be configured lower.
++    integer("min_start_interval_seconds",7200,86400)
+     return p
+ 
+ @dataclass(frozen=True)
+@@ -104,7 +110,11 @@ class Engine:
+                 rest.initialize(db)
+                 failures.initialize(db)
+                 quiz.install_completion_guards(db)
++                eco.initialize(db)
++                db.execute(CADENCE_DDL)
+                 rest.interrupt_all(db,"controller startup")
++                # At most one live render attempt in the whole store (one video at a time).
++                db.execute("CREATE UNIQUE INDEX IF NOT EXISTS one_running_attempt ON render_attempt(state) WHERE state='RUNNING'")
+         except BaseException:
+             self.gate.close()
+             raise
+@@ -149,6 +159,25 @@ class Engine:
+         db.execute("UPDATE clock_guard SET last=?",(now,))
+         return now
+ 
++    def cadence_check(self, db, now):
++        """Refuse a new admission less than min_start_interval_seconds after the last admitted one.
++        A stored start later than the trusted clock is an inconsistency: critical, no start until verified."""
++        row = db.execute("SELECT last_start FROM start_cadence WHERE id=1").fetchone()
++        if row is None:
++            return
++        last = row[0]
++        if type(last) is not int or last <= 0 or last > now:
++            raise rest.Critical("start cadence timestamp inconsistent")
++        if now - last < self.p["min_start_interval_seconds"]:
++            raise Blocked("start cadence")
++
++    def cadence_admit(self, db, attempt):
++        """Called inside the admission transaction: an admitted attempt counts, a refused one never does."""
++        now = self.now(db)
++        self.cadence_check(db, now)
++        db.execute("INSERT OR REPLACE INTO start_cadence(id,last_start,attempt) VALUES(1,?,?)", (now, attempt))
++        self.gate.log(db, "eco-cadence", self.gate.state(db)[1], "START_ADMITTED", detail=attempt)
++
+     @contextmanager
+     def safety_tx(self):
+         try:

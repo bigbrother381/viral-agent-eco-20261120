@@ -1,0 +1,31 @@
+﻿date: 2026-11-20T23:43:49
+wevtutil gli avant : numberOfLogRecords: 41883
+memoire initiale : (18, 19)
+lecture complete : 1761.9 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 0, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read sans changement 1 : 1.4 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 1, 'failures': 0} ; memoire=(22, 42) Mio (courante, pic)
+read sans changement 2 : 1.3 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 2, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read sans changement 3 : 1.1 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 3, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read sans changement 4 : 1.1 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 4, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read sans changement 5 : 1.1 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 5, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read sans changement : max 1.4 ms ; objectif < 50 ms : ATTEINT
+read apres attente : 3.2 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 6, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read apres attente : 3.6 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 7, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read apres attente : 3.1 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 8, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read apres attente : 3.1 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 9, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read apres attente : 3.1 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 10, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read apres attente : 3.3 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 11, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read apres attente : 3.1 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 12, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read apres attente : 3.1 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 13, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read apres attente : 3.3 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 14, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read apres attente : 3.1 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 15, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read apres attente : 3.3 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 16, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read apres attente : 3.1 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 17, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read apres attente : 3.1 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 18, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read apres attente : 2.8 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 19, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read apres attente : 3.2 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 20, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read apres attente : 3.2 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 21, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read apres attente : 3.1 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 22, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+read apres attente : 3.2 ms ; reussi=True ; entrees ViralAgent=0 ; enregistrements couverts=41883 ; stats={'full': 1, 'incremental': 0, 'cached': 23, 'failures': 0} ; memoire=(23, 42) Mio (courante, pic)
+aucun nouvel evenement naturel pendant l'attente
+arme : False
+wevtutil gli apres : numberOfLogRecords: 41883

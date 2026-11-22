@@ -1,0 +1,1 @@
+﻿CONTROLE POSITIF, evenements vus: ['_winapi.CreateProcess', 'open', 'subprocess.Popen']

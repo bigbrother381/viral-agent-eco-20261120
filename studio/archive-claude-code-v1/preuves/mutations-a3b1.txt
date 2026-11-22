@@ -1,0 +1,26 @@
+﻿DETECTEE   3/1  canonicité non vérifiée
+DETECTEE   1/1  liste blanche des gestes ignorée
+DETECTEE   1/1  geste non autorisé pour l'acteur accepté
+DETECTEE   1/1  bornes ignorées
+DETECTEE   1/1  paramètre inconnu accepté
+DETECTEE   1/1  banque de phrases ignorée
+DETECTEE   1/1  paires interdites ignorées
+DETECTEE   1/1  acteur à l'écran ignoré (bulles)
+DETECTEE   1/1  durée d'affichage ignorée
+DETECTEE   1/1  kit_sha ignoré
+DETECTEE   3/1  taille max ignorée
+DETECTEE   1/1  expiration ignorée
+DETECTEE   1/1  validité de 12 h ignorée
+DETECTEE   2/2  liste fermée ignorée
+DETECTEE   1/1  doublons acceptés
+DETECTEE   1/1  lot de plus de 40 accepté
+DETECTEE   1/1  « ok » par défaut au lieu de quarantaine
+DETECTEE   1/1  « ok » malgré une règle non évaluée
+DETECTEE   1/1  règle acteur absent supprimée
+DETECTEE   1/1  règle chevauchement supprimée
+DETECTEE   1/1  règle phrase répétée supprimée
+DETECTEE   1/1  règle densité supprimée
+DETECTEE   1/1  signature dépendante des noms
+DETECTEE   1/1  signature sans structure de gag
+DETECTEE   3/1  filtre URL du texte supprimé
+BILAN : 25/25 mutations détectées

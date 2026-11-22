@@ -1,0 +1,8 @@
+﻿suite=test_correction_plafond.py  debut=2026-11-20T13:17:45.9637678+01:00  exit=0  RAM_libre_avant=390Mio  RAM_libre_apres=390Mio
+test_budget_message_when_budget_blocks (__main__.OrdrePlafondBudget.test_budget_message_when_budget_blocks) ... ok
+test_cap_message_when_cap_blocks (__main__.OrdrePlafondBudget.test_cap_message_when_cap_blocks) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.667s
+
+OK

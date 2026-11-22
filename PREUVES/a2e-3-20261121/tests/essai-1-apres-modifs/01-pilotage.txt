@@ -1,0 +1,105 @@
+﻿suite=01-pilotage exit=1 lances=18 echoues=8 ignores=0 duree=15s RAM_libre_avant=338Mio RAM_libre_apres=365Mio debut=2026-11-21T05:24:29
+test_01_boot_stop_refusal_and_explicit_separate_rearm (__main__.PilotTests.test_01_boot_stop_refusal_and_explicit_separate_rearm) ... ok
+test_02_cancel_and_expire_without_start_or_cycle (__main__.PilotTests.test_02_cancel_and_expire_without_start_or_cycle) ... ok
+test_03_double_click_consumes_once_and_binds_exact_attempt (__main__.PilotTests.test_03_double_click_consumes_once_and_binds_exact_attempt) ... ok
+test_04_ram_drops_at_confirmation_no_permit_spent (__main__.PilotTests.test_04_ram_drops_at_confirmation_no_permit_spent) ... FAIL
+test_05_unavailable_stale_cpu_disk_and_other_encoder (__main__.PilotTests.test_05_unavailable_stale_cpu_disk_and_other_encoder) ... 
+  test_05_unavailable_stale_cpu_disk_and_other_encoder (__main__.PilotTests.test_05_unavailable_stale_cpu_disk_and_other_encoder) (attr='missing') ... FAIL
+  test_05_unavailable_stale_cpu_disk_and_other_encoder (__main__.PilotTests.test_05_unavailable_stale_cpu_disk_and_other_encoder) (attr='offset') ... FAIL
+  test_05_unavailable_stale_cpu_disk_and_other_encoder (__main__.PilotTests.test_05_unavailable_stale_cpu_disk_and_other_encoder) (attr='cpu') ... FAIL
+  test_05_unavailable_stale_cpu_disk_and_other_encoder (__main__.PilotTests.test_05_unavailable_stale_cpu_disk_and_other_encoder) (attr='busy') ... FAIL
+  test_05_unavailable_stale_cpu_disk_and_other_encoder (__main__.PilotTests.test_05_unavailable_stale_cpu_disk_and_other_encoder) (attr='free') ... FAIL
+  test_05_unavailable_stale_cpu_disk_and_other_encoder (__main__.PilotTests.test_05_unavailable_stale_cpu_disk_and_other_encoder) (attr='others') ... FAIL
+test_06_pause_requires_new_grant_same_task_no_double_count (__main__.PilotTests.test_06_pause_requires_new_grant_same_task_no_double_count) ... ok
+test_07_stop_invalidates_visible_confirmation (__main__.PilotTests.test_07_stop_invalidates_visible_confirmation) ... ok
+test_08_stop_during_work_and_reboot_remain_locked (__main__.PilotTests.test_08_stop_during_work_and_reboot_remain_locked) ... ok
+test_09_resource_pause_stable_recovery_no_automatic_task (__main__.PilotTests.test_09_resource_pause_stable_recovery_no_automatic_task) ... FAIL
+test_10_completed_simulation_enforces_cycle_cap (__main__.PilotTests.test_10_completed_simulation_enforces_cycle_cap) ... ok
+test_11_first_technical_failure_visible_and_rolls_off_at_24h (__main__.PilotTests.test_11_first_technical_failure_visible_and_rolls_off_at_24h) ... ok
+test_12_stop_latches_before_normal_queue_can_run (__main__.PilotTests.test_12_stop_latches_before_normal_queue_can_run) ... ok
+test_13_changed_confirmation_id_is_refused (__main__.PilotTests.test_13_changed_confirmation_id_is_refused) ... ok
+test_14_stale_stats_never_exposed_as_a_live_reading (__main__.PilotTests.test_14_stale_stats_never_exposed_as_a_live_reading) ... ok
+test_15_local_stop_precedes_open_start_confirmation (__main__.PilotTests.test_15_local_stop_precedes_open_start_confirmation) ... ok
+test_16_control_store_loss_fails_closed (__main__.PilotTests.test_16_control_store_loss_fails_closed) ... ok
+test_17_stop_arriving_during_rearm_cannot_clear_latch (__main__.PilotTests.test_17_stop_arriving_during_rearm_cannot_clear_latch) ... ok
+test_18_pose_check_refusal_shows_reason_and_preserves_cycle (__main__.PilotTests.test_18_pose_check_refusal_shows_reason_and_preserves_cycle) ... ok
+
+======================================================================
+FAIL: test_04_ram_drops_at_confirmation_no_permit_spent (__main__.PilotTests.test_04_ram_drops_at_confirmation_no_permit_spent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_pilot.py", line 88, in test_04_ram_drops_at_confirmation_no_permit_spent
+    self.assertIn("1 024",self.p.reason)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '1 024' not found in 'Tentative autorisée. Le contrôleur exécute une tâche fictive de 18 s.'
+
+======================================================================
+FAIL: test_05_unavailable_stale_cpu_disk_and_other_encoder (__main__.PilotTests.test_05_unavailable_stale_cpu_disk_and_other_encoder) (attr='missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_pilot.py", line 97, in test_05_unavailable_stale_cpu_disk_and_other_encoder
+    self.assertIn(expected,self.command("start")["reason"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'indisponibles' not found in 'télémétrie indisponible (avant lancement)'
+
+======================================================================
+FAIL: test_05_unavailable_stale_cpu_disk_and_other_encoder (__main__.PilotTests.test_05_unavailable_stale_cpu_disk_and_other_encoder) (attr='offset')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_pilot.py", line 97, in test_05_unavailable_stale_cpu_disk_and_other_encoder
+    self.assertIn(expected,self.command("start")["reason"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'périmées' not found in 'télémétrie indisponible (avant lancement)'
+
+======================================================================
+FAIL: test_05_unavailable_stale_cpu_disk_and_other_encoder (__main__.PilotTests.test_05_unavailable_stale_cpu_disk_and_other_encoder) (attr='cpu')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_pilot.py", line 97, in test_05_unavailable_stale_cpu_disk_and_other_encoder
+    self.assertIn(expected,self.command("start")["reason"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'limite' not found in 'télémétrie indisponible (avant lancement)'
+
+======================================================================
+FAIL: test_05_unavailable_stale_cpu_disk_and_other_encoder (__main__.PilotTests.test_05_unavailable_stale_cpu_disk_and_other_encoder) (attr='busy')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_pilot.py", line 97, in test_05_unavailable_stale_cpu_disk_and_other_encoder
+    self.assertIn(expected,self.command("start")["reason"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'limite' not found in 'télémétrie indisponible (avant lancement)'
+
+======================================================================
+FAIL: test_05_unavailable_stale_cpu_disk_and_other_encoder (__main__.PilotTests.test_05_unavailable_stale_cpu_disk_and_other_encoder) (attr='free')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_pilot.py", line 97, in test_05_unavailable_stale_cpu_disk_and_other_encoder
+    self.assertIn(expected,self.command("start")["reason"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Espace' not found in 'télémétrie indisponible (avant lancement)'
+
+======================================================================
+FAIL: test_05_unavailable_stale_cpu_disk_and_other_encoder (__main__.PilotTests.test_05_unavailable_stale_cpu_disk_and_other_encoder) (attr='others')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_pilot.py", line 97, in test_05_unavailable_stale_cpu_disk_and_other_encoder
+    self.assertIn(expected,self.command("start")["reason"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'encodeur' not found in 'télémétrie indisponible (avant lancement)'
+
+======================================================================
+FAIL: test_09_resource_pause_stable_recovery_no_automatic_task (__main__.PilotTests.test_09_resource_pause_stable_recovery_no_automatic_task)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_pilot.py", line 125, in test_09_resource_pause_stable_recovery_no_automatic_task
+    self.assertEqual(self.command("tick")["status"],"En pause")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Simulation en cours' != 'En pause'
+- Simulation en cours
++ En pause
+
+
+----------------------------------------------------------------------
+Ran 18 tests in 12.777s
+
+FAILED (failures=8)

@@ -1,0 +1,24 @@
+﻿diff --git a/test_pilot.py.AVANT "b/C:\\dev\\viral-agent-eco-20261120\\test_pilot.py"
+index 5425913..790765b 100644
+--- a/test_pilot.py.AVANT
++++ "b/C:\\dev\\viral-agent-eco-20261120\\test_pilot.py"
+@@ -91,6 +91,9 @@ class PilotTests(unittest.TestCase):
+         self.running();initial=self.p.active
+         self.assertEqual(self.command("pause")["status"],"En pause")
+         self.clock.t+=60;self.command("tick");self.assertIsNone(self.p.active)
++        # Ecart E1 (mode economique) : la reprise est une nouvelle admission, soumise aux 2 h.
++        self.assertIn("deux heures",self.command("start")["reason"])
++        self.clock.t+=7200
+         self.assertEqual(self.confirm("start")["status"],"Simulation en cours")
+         self.assertEqual(initial[1],self.p.active[1]);self.assertNotEqual(initial[2],self.p.active[2])
+         self.assertEqual(self.n("SELECT count(*) FROM quiz_admission"),2)
+@@ -116,6 +119,9 @@ class PilotTests(unittest.TestCase):
+             self.clock.t+=5;self.command("tick")
+         self.assertIsNone(self.p.active)
+         self.assertEqual(self.p.snapshot()["errors"],0)
++        # Ecart E1 (mode economique) : ressources stables, mais la cadence de 2 h s'applique aussi.
++        self.assertIn("deux heures",self.command("start")["reason"])
++        self.clock.t+=7200
+         self.assertEqual(self.confirm("start")["status"],"Simulation en cours")
+     def test_10_completed_simulation_enforces_cycle_cap(self):
+         self.running();self.clock.t+=19

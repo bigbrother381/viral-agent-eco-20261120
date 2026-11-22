@@ -1,0 +1,42 @@
+﻿test_s01_conform_writes_nothing_controller_open (__main__.Status.test_s01_conform_writes_nothing_controller_open) ... ok
+test_s02_no_secret_displayed (__main__.Status.test_s02_no_secret_displayed) ... ERROR
+test_s03_each_anchor_state (__main__.Status.test_s03_each_anchor_state) ... FAIL
+test_s04_no_install_and_pin_incidents (__main__.Status.test_s04_no_install_and_pin_incidents) ... ok
+test_s05_locked_pin_and_open_incidents (__main__.Status.test_s05_locked_pin_and_open_incidents) ... ok
+test_s06_journal_without_security_tables_untouched (__main__.Status.test_s06_journal_without_security_tables_untouched) ... ok
+test_s07_read_errors_exit_2 (__main__.Status.test_s07_read_errors_exit_2) ... ok
+test_s08_other_essai_refused (__main__.Status.test_s08_other_essai_refused) ... ok
+test_s09_readonly_anchor_b (__main__.Status.test_s09_readonly_anchor_b) ... ok
+test_s10_tool_never_uses_engine_or_writers (__main__.Status.test_s10_tool_never_uses_engine_or_writers) ... C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001B7DF410040>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\ast.py:46: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001B7DE05B3E0>
+  return compile(source, filename, mode, flags,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+======================================================================
+ERROR: test_s02_no_secret_displayed (__main__.Status.test_s02_no_secret_displayed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 79, in test_s02_no_secret_displayed
+    token_hashes = [r[0] for r in self.e.gate.connection().__enter__().execute("SELECT token_hash FROM render_grant")]
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.ProgrammingError: Cannot operate on a closed database.
+
+======================================================================
+FAIL: test_s03_each_anchor_state (__main__.Status.test_s03_each_anchor_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 109, in test_s03_each_anchor_state
+    check("conforme à nouveau", "conforme", 0)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\test_a2b.py", line 87, in check
+    self.assertIn("Ancres : " + expected_text, text, label); self.assertEqual(rc, expected_code, label)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Ancres : conforme' not found in 'VIRAL AGENT — état de sécurité (lecture seule)\nPIN configuré : oui, le 15/01/2027 09:16\nPIN bloqué : non\nFichier du PIN conforme au journal : oui\nAncres : RETOUR EN ARRIÈRE détecté\nGénération : 1 ; installation : a443af4b…\nAncre C : 3 entrée(s) « ViralAgent » ; dernière : génération 2, séquence 2\nIncidents ouverts : aucun\nreal_render_enabled : False ; diagnostic_h264_enabled : False\nRÉSULTAT : BLOQUANT' : conforme à nouveau
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.372s
+
+FAILED (failures=1, errors=1)

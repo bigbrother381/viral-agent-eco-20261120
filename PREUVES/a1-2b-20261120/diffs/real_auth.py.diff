@@ -1,0 +1,219 @@
+﻿diff --git "a/PREUVES\\a1-2b-20261120/avant/real_auth.py" b/real_auth.py
+index e452802..0331963 100644
+--- "a/PREUVES\\a1-2b-20261120/avant/real_auth.py"
++++ b/real_auth.py
+@@ -10,6 +10,10 @@ A1.1 M1 : vérification EXCLUSIVE (un seul scrypt à la fois) ; essai RÉSERVÉ
+       (lecture, contrôle du blocage, incrément) AVANT tout scrypt ; 3 essais comptés ou blocage -> refus sans scrypt.
+       Un PIN correct ne débloque jamais : seul reset_lock (outil local, contrôleur fermé, après le délai) le peut.
+ A1.1 M2 : le réarmement après STOP exige une autorisation « arm » délivrée sur PIN.
++A1.2b : contrôle nommé « anchors » (ancres B et C, génération et séquence) à la vérification du PIN, à la
++      délivrance et à la consommation ; « set » génère le code de secours et refuse toute installation existante
++      dans les ancres (R3) ; replace et reset-lock font monter la séquence ; toute action annule une demande de
++      reprise ouverte. Voir anchors.py et recovery.py.
+ Limite : un programme capable de modifier la base peut aussi effacer ou remplacer l'empreinte enregistrée ;
+ la protection rend un remplacement visible et plus difficile, pas impossible.
+ """
+@@ -21,7 +25,9 @@ import threading
+ import uuid
+ 
+ from stop_lab import Blocked
++import anchors
+ import owner_pin
++import recovery_code
+ 
+ GRANT_TTL_SECONDS = 120          # horloge monotone du processus
+ LOCK_AFTER = 3                   # essais comptés avant blocage
+@@ -65,6 +71,7 @@ SCHEMA = [
+ def initialize(db):
+     for sql in SCHEMA:
+         db.execute(sql)
++    anchors.initialize(db)
+ 
+ def _sha(data):
+     return hashlib.sha256(data).hexdigest()
+@@ -123,8 +130,10 @@ def _reserve_attempt(engine):
+             raise Blocked("owner PIN locked")
+         db.execute("UPDATE pin_guard SET consecutive=consecutive+1 WHERE id=1")
+ 
+-def verify_owner_pin(engine, pin):
+-    """Vérifie le PIN : registre conforme, essai réservé, un seul scrypt à la fois, blocage jamais levé ici."""
++def verify_owner_pin(engine, pin, *, allow=()):
++    """Vérifie le PIN : ancres conformes, registre conforme, essai réservé, un seul scrypt à la fois, blocage jamais
++    levé ici. « allow » : seul l'acquittement de « C indisponible » (outil local) l'utilise."""
++    anchors.require(engine, "verify", allow)
+     require_pin_store(engine)
+     record = owner_pin.load(engine.pin_store)
+     with _exclusive():
+@@ -156,6 +165,9 @@ def issue(engine, pin, *, purpose, cid=None, manifest=None):
+     """Vérifie le PIN et délivre UNE autorisation. Retourne (jeton, tentative). Le PIN n'est jamais stocké."""
+     if purpose not in ("render", "diagnostic", "arm"):
+         raise ValueError("purpose")
++    anchors.require(engine, "issue")
++    with engine.safety_tx() as db:                              # une action intermédiaire annule une demande de reprise
++        anchors.cancel_request(engine, db, "issue " + purpose)
+     with engine.safety_tx() as db:                              # état avant tout essai : rien n'est compté en STOP
+         if purpose == "arm":
+             if engine.gate.state(db)[0] != "STOP":
+@@ -209,6 +221,7 @@ CHECKS = [
+                                 and c["row"]["job_attempt"] == c["row"]["attempt"]),
+     ("pin_not_locked", lambda c: _guard(c["db"])["locked"] == 0),
+     ("pin_store",     lambda c: pin_store_status(c["engine"], c["db"]) is None),
++    ("anchors",       lambda c: anchors.check_ok(c["engine"], c["db"])),
+ ]
+ 
+ def _mark_consumed(db, th):
+@@ -233,41 +246,76 @@ def consume(engine, db, token, binding, *, purpose, epoch):
+     return "owner-pin"
+ 
+ # --- Outil local (configure_pin.py) : configuration, remplacement, réarmement du PIN ------------------------
+-def _check_set_allowed(engine):
++def _check_set_allowed(engine, declared=None):
+     with engine.gate.connection() as db:
+         existed = db.execute("SELECT existed FROM pin_registry WHERE id=1").fetchone()[0]
+     if existed:
+         raise Blocked("a PIN already existed: use replace with the old PIN")
+     if engine.pin_store.exists():
+         raise Blocked("unregistered PIN store present")
++    anchors.set_allowed(engine, declared)       # A1.2b R3 : une ancre existante interdit « set »
+ 
+-def configure_pin(engine, pin):
+-    """« set » : seulement si aucun PIN n'a JAMAIS existé dans ce journal et qu'aucun fichier n'est présent."""
+-    _check_set_allowed(engine)
+-    record = owner_pin.make_record(pin)
++def _security_state_for_change(engine):
++    with engine.gate.connection() as db:
++        J, _ = anchors.journal_state(db)
++    if J is None:
++        raise Blocked("no security state")
++    return dict(J, sequence=J["sequence"] + 1)   # SÉQUENCE : +1 à chaque modification de sécurité
++
++def configure_pin(engine, pin, ui=None, declared=None):
++    """« set » : seulement si aucun PIN n'a JAMAIS existé dans ce journal, qu'aucun fichier n'est présent et
++    qu'aucune ancre ne connaît d'installation (R3). Génère le code de secours (génération 1, ou génération du papier
++    + 1 pour une réinstallation déclarée), affiché une fois et recopié AVANT toute écriture."""
++    if declared is not None:
++        paper_install, paper_generation = declared
++        if not (isinstance(paper_install, str) and len(paper_install) >= 8 and type(paper_generation) is int
++                and paper_generation >= 1):
++            raise Blocked("declared reinstall: paper installation id and generation required")
++    _check_set_allowed(engine, declared)
++    record = owner_pin.make_record(pin)                         # 10 chiffres minimum
+     pin = None
+-    with engine.safety_tx() as db:
++    install = secrets.token_hex(16)
++    generation = 1 if declared is None else declared[1] + 1
++    code = recovery_code.generate()
++    crec = recovery_code.make_record(code, generation)
++    if ui is not None:
++        recovery_code.show_and_confirm(ui, code, generation, install)
++    code = None
++    st = dict(install=install, generation=generation, sequence=1, recovery=crec)
++    def journal(db):
++        anchors.cancel_request(engine, db, "set")
+         owner_pin.save(engine.pin_store, record)                # écriture atomique, sans écrasement
+         now = engine.now(db)
+         db.execute("UPDATE pin_registry SET existed=1,store_sha=?,configured_at=? WHERE id=1",
+                    (_sha(engine.pin_store.read_bytes()), now))
+         engine.gate.log(db, "owner-pin-tool", engine.gate.state(db)[1], "PIN_CONFIGURED")
++        engine.gate.log(db, "owner-recovery", engine.gate.state(db)[1], "RECOVERY_CODE_REGENERATED",
++                        detail=f"generation={generation}" + ("" if ui is not None else " (not displayed)"))
++        if declared is not None:
++            anchors._incident_in_db(engine, db, "DECLARED_REINSTALL",
++                                    f"paper install {declared[0][:8]} generation {declared[1]}", False)
++    anchors.apply_change(engine, st, journal, label="declared-reinstall" if declared else "set")
+ 
+ def replace_pin(engine, old_pin, new_pin):
+-    """« replace » : registre conforme et ANCIEN PIN vérifié (même compteur, même exclusivité)."""
++    """« replace » : ancres et registre conformes, ANCIEN PIN vérifié (même compteur, même exclusivité)."""
+     verify_owner_pin(engine, old_pin)
+     old_pin = None
+-    record = owner_pin.make_record(new_pin)
++    record = owner_pin.make_record(new_pin)                     # 10 chiffres minimum
+     new_pin = None
+-    with engine.safety_tx() as db:
++    st = _security_state_for_change(engine)
++    def journal(db):
++        anchors.cancel_request(engine, db, "replace")
+         owner_pin.save(engine.pin_store, record, replace=True)
+         db.execute("UPDATE pin_registry SET store_sha=?,configured_at=? WHERE id=1",
+                    (_sha(engine.pin_store.read_bytes()), engine.now(db)))
+         engine.gate.log(db, "owner-pin-tool", engine.gate.state(db)[1], "PIN_REPLACED")
+-
++    anchors.apply_change(engine, st, journal, label="replace")
+ def reset_lock(engine, pin):
+     """Réarmement contrôlé du PIN : outil local, contrôleur fermé, registre conforme, après le délai, avec le PIN.
+-    Un échec relance le délai."""
++    Un échec relance le délai. A1.2b : ancres conformes ; un succès fait monter la séquence."""
++    anchors.require(engine, "reset-lock")
++    with engine.safety_tx() as db:
++        anchors.cancel_request(engine, db, "reset-lock")
+     require_pin_store(engine)
+     record = owner_pin.load(engine.pin_store)
+     with engine.safety_tx() as db:
+@@ -279,16 +327,16 @@ def reset_lock(engine, pin):
+     with _exclusive():
+         ok = owner_pin.verify(record, pin)
+     pin = None
+-    with engine.safety_tx() as db:
+-        if not ok:
++    if not ok:
++        with engine.safety_tx() as db:
+             if RESET_FAILURE_RESTARTS_DELAY:
+                 db.execute("UPDATE pin_guard SET locked_at=? WHERE id=1", (engine.now(db),))   # nouveau délai
+             engine.gate.log(db, "owner-pin-tool", engine.gate.state(db)[1], "PIN_UNLOCK_REFUSED")
+-        else:
+-            db.execute("UPDATE pin_guard SET consecutive=0,locked=0,locked_at=NULL WHERE id=1")
+-            engine.gate.log(db, "owner-pin-tool", engine.gate.state(db)[1], "PIN_UNLOCKED")
+-    if not ok:
+         raise Blocked("owner PIN invalid")
++    def journal(db):
++        db.execute("UPDATE pin_guard SET consecutive=0,locked=0,locked_at=NULL WHERE id=1")
++        engine.gate.log(db, "owner-pin-tool", engine.gate.state(db)[1], "PIN_UNLOCKED")
++    anchors.apply_change(engine, _security_state_for_change(engine), journal, label="reset-lock")
+ 
+ # --- H1 d : historique affiché (aucune valeur secrète) --------------------------------------------------------
+ def _date(ts):
+@@ -324,4 +372,42 @@ def security_summary(engine):
+     else:
+         pin_txt = "PIN configuré le " + _date(reg["configured_at"]) + (" (BLOQUÉ)" if locked else "")
+     render_txt = ("rendu réel ACTIVÉ le " if enabled else "rendu réel désactivé (constaté le ") + _date(since) + ("" if enabled else ")")
+-    return dict(text=pin_txt + " ; " + render_txt, incident=status in ("absent", "modified", "unregistered"))
++    anchor_txt, anchor_incident = anchor_summary(engine)
++    return dict(text=pin_txt + " ; " + render_txt + " ; " + anchor_txt,
++                incident=status in ("absent", "modified", "unregistered") or anchor_incident)
++
++ANCHOR_TEXT = {
++    "anchors not configured": "ancres non configurées",
++    "journal reset": "journal réinitialisé alors qu'une installation existe",
++    "rollback": "RETOUR EN ARRIÈRE détecté (non acquittable : reprise avec le code courant)",
++    "divergence": "divergence entre le journal et les ancres",
++    "C unavailable": "ancre C indisponible (acquittement par l'outil local avec la génération du papier)",
++    "B missing": "ancre B absente",
++    "anchors lost": "ancres B et C absentes",
++    "mixed": "modification interrompue non résolue",
++}
++
++def anchor_summary(engine):
++    """Ligne « Sécurité » (A1.2b) : génération du code de secours VALIDE, incidents, demande de reprise.
++    Jamais de code, jamais d'empreinte."""
++    with engine.gate.connection() as db:
++        info = anchors.assess(engine, db)
++        incidents = db.execute("SELECT COUNT(*) FROM anchor_incident WHERE treated=0").fetchone()[0]
++        req = db.execute("SELECT COUNT(*) FROM recovery_request WHERE state='OPEN'").fetchone()[0]
++        last = anchors.last_reconcile(db)
++    s = info["status"]
++    if s in anchors.BLOCKING:
++        txt = "INCIDENT ancres : " + ANCHOR_TEXT[s] + " — tout est refusé"
++    elif info["J"] is not None:
++        txt = f"code de secours valide : génération {info['J']['generation']}"
++        if s == "unanchored":
++            txt += " (ancres non configurées)"
++    else:
++        txt = "aucune installation de sécurité"
++    if req:
++        txt += " ; DEMANDE DE REPRISE OUVERTE"
++    if incidents:
++        txt += f" ; {incidents} incident(s) de sécurité non traité(s)"
++    if last:
++        txt += " ; dernière modification interrompue : " + last.split(" : ", 1)[-1]
++    return txt, s in anchors.BLOCKING or bool(req)

@@ -1,0 +1,98 @@
+﻿diff --git "a/PREUVES\\a1-2b-20261120/avant/adaptive.py" b/adaptive.py
+index 9ed1c5c..7afc30e 100644
+--- "a/PREUVES\\a1-2b-20261120/avant/adaptive.py"
++++ b/adaptive.py
+@@ -18,6 +18,7 @@ import worker_tree
+ import eco_mode as eco
+ import owner_pin
+ import real_auth
++import anchors as anchor_check   # A1.2b
+ import secrets
+ 
+ CADENCE_DDL = """CREATE TABLE IF NOT EXISTS start_cadence(
+@@ -100,11 +101,13 @@ def checked(p,s,now=None):
+ 
+ class Engine:
+     def __init__(self, root, key, *, initialize, clock=time.time, config=POLICY, monotonic=time.monotonic,
+-                 settings=None, pin_store=None):
++                 settings=None, pin_store=None, anchors=None):
+         self.p = policy(config)
+         self.policy_path = Path(config)
+         self.settings = Path(settings or eco.CONFIG)                 # A1 : real_render_enabled, diagnostic_h264_enabled
+         self.pin_store = Path(pin_store or owner_pin.DEFAULT_STORE)  # A1 : empreinte scrypt du PIN (jamais le PIN)
++        # A1.2b : ancres B et C INJECTÉES (anchors.Anchors). Aucune ancre réelle par défaut (décision de Billel).
++        self.anchors = anchors
+         self.instance = secrets.token_hex(16)                        # A1 : une autorisation ne survit pas au redémarrage
+         self.clock = clock
+         self.tick = monotonic
+@@ -135,6 +138,7 @@ class Engine:
+ 
+         try:
+             real_auth.watch_settings(self)   # A1.1 : tout changement de real_render_enabled est journalisé
++            anchor_check.startup(self)       # A1.2b : réconciliation, renouvellement de C, incident si bloquant
+         except Exception:
+             self.gate.close()
+             raise
+@@ -204,6 +208,7 @@ class Engine:
+         (panel/consume_once, real route/consume_once, run_one/run_cycle/_run_one). STOP, trusted clock,
+         consistent cadence stamp. An admitted attempt counts; a refused one rolls back and never counts."""
+         self.permit(db)
++        anchor_check.require_db(self, db, "cadence")   # A1.2b : état des ancres conforme
+         now = self.now(db)
+         self.cadence_check(db, now)
+         db.execute("INSERT OR REPLACE INTO start_cadence(id,last_start,attempt) VALUES(1,?,?)", (now, attempt))
+@@ -379,10 +384,6 @@ class Engine:
+         real_auth.reset_lock(self, pin)
+ 
+     # --- A1.1 ---------------------------------------------------------------------------------------------------
+-    def configure_owner_pin(self, pin):
+-        """Réservé à configure_pin.py « set » (Billel). Refusé si un PIN a déjà existé dans ce journal."""
+-        real_auth.configure_pin(self, pin)
+-
+     def replace_owner_pin(self, old_pin, new_pin):
+         """Réservé à configure_pin.py « replace » (Billel), avec l'ancien PIN."""
+         real_auth.replace_pin(self, old_pin, new_pin)
+@@ -394,6 +395,7 @@ class Engine:
+     def rearm(self, token, attempt):
+         """M2 : consomme l'autorisation « arm » puis réarme. Aucun démarrage automatique."""
+         from stop_lab import synthetic_confirmation
++        anchor_check.require(self, "rearm")                    # A1.2b
+         with self.safety_tx() as db:
+             state, epoch = self.gate.state(db)
+             if state != "STOP":
+@@ -406,6 +408,27 @@ class Engine:
+     def security_summary(self):
+         return real_auth.security_summary(self)
+ 
++    # --- A1.2b : reprise (réservée à configure_pin.py, contrôleur fermé ; aucune commande du contrôleur) --------
++    def configure_owner_pin(self, pin, ui=None, declared=None):
++        """« set » (ou réinstallation déclarée). Refusé si une installation existe dans le journal ou les ancres."""
++        real_auth.configure_pin(self, pin, ui, declared)
++
++    def recover_start(self):
++        import recovery
++        return recovery.recover_start(self)
++
++    def recover_finish(self, request_id, code, ui):
++        import recovery
++        return recovery.recover_finish(self, request_id, code, ui)
++
++    def rebuild_journal(self, code, ui):
++        import recovery
++        return recovery.rebuild(self, code, ui)
++
++    def acknowledge_anchor_c(self, pin, paper_generation):
++        import recovery
++        recovery.acknowledge(self, pin, paper_generation)
++
+     def inspect_h264(self,mode="h264-check",token=None,attempt=None,reading=None):
+         """VA-012 (A1) : désactivé par défaut. Si réactivé : RAM vérifiée au démarrage, autorisation par PIN
+         (but « diagnostic », hors cadence), STOP et exclusivité conservés, ticket de lancement délivré par le moteur."""
+@@ -413,6 +436,7 @@ class Engine:
+             raise Blocked("H.264 diagnostic disabled")
+         if mode not in ("h264-check","h264-stubborn-child"):
+             raise Blocked("Real render locked")
++        anchor_check.require(self, "diagnostic")              # A1.2b
+         checked(self.p,self.sample(reading) if reading else None,self.tick())   # RAM et télémétrie au démarrage
+         with self.exclusive():
+             folder=self.root/(attempt if isinstance(attempt,str) and len(attempt)==32 else uuid.uuid4().hex)

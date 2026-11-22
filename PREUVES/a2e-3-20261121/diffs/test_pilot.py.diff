@@ -1,0 +1,33 @@
+﻿diff --git "a/PREUVES\\a2e-3-20261121/avant/tests/test_pilot.py" b/test_pilot.py
+index eb18560..9808bc7 100644
+--- "a/PREUVES\\a2e-3-20261121/avant/tests/test_pilot.py"
++++ b/test_pilot.py
+@@ -84,14 +84,15 @@ class PilotTests(unittest.TestCase):
+         self.assertEqual(self.n("SELECT count(*) FROM render_attempt WHERE folder=?",(req,)),1)
+     def test_04_ram_drops_at_confirmation_no_permit_spent(self):
+         self.armed();req=self.command("start")["challenge"]
+-        self.m.ram=GIB-1;self.p.apply("confirm",req)
+-        self.assertIn("1 024",self.p.reason)
++        self.m.ram=700*2**20;self.p.apply("confirm",req)   # A2e-3 : plancher 768 Mio avant lancement
++        self.assertIn("768 Mio",self.p.reason)
+         self.assertEqual(self.n("SELECT COUNT(*) FROM cycle"),0)
+         self.assertIsNone(self.p.active)
+     def test_05_unavailable_stale_cpu_disk_and_other_encoder(self):
+         self.armed()
+-        for attr,bad,expected in (("missing",True,"indisponibles"),("offset",-3,"périmées"),("cpu",85,"limite"),
+-                                  ("busy",90,"limite"),("free",4*GIB,"Espace"),("others",1,"encodeur")):
++        # A2e-3 : CPU >= 95 % ; activité disque : plus aucun refus ; réserve disque 1 Gio + prévision + pic.
++        for attr,bad,expected in (("missing",True,"indisponible"),("offset",-3,"périmée"),("cpu",95,"CPU 95 %"),
++                                  ("free",GIB,"espace disque"),("others",1,"encodeur")):
+             with self.subTest(attr=attr):
+                 old=getattr(self.m,attr);setattr(self.m,attr,bad)
+                 self.assertIn(expected,self.command("start")["reason"])
+@@ -121,7 +122,7 @@ class PilotTests(unittest.TestCase):
+         self.assertEqual(self.command("start")["code"],"refused")
+         self.assertEqual(self.n("SELECT COUNT(*) FROM quiz_admission"),1)
+     def test_09_resource_pause_stable_recovery_no_automatic_task(self):
+-        self.running();self.m.ram=GIB-1
++        self.running();self.m.ram=250*2**20   # A2e-3 : arrêt pendant l'encodage sous 300 Mio
+         self.assertEqual(self.command("tick")["status"],"En pause")
+         self.m.ram=2*GIB
+         self.assertEqual(self.command("start")["code"],"refused")

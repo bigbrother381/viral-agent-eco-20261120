@@ -1,0 +1,54 @@
+﻿diff --git a/PREUVES/a2e-4-20261121/avant/tableau_de_bord.py b/tableau_de_bord.py
+index b062959..1cb81d2 100644
+--- a/PREUVES/a2e-4-20261121/avant/tableau_de_bord.py
++++ b/tableau_de_bord.py
+@@ -594,6 +594,28 @@ def open_engine(factory):
+                           "copie du tableau de bord). Fermez-la puis relancez.")
+         return None, f"Ouverture refusée : {error}"
+ 
++def reset_flag_at_startup(engine):
++    """A2e-4 : appelée UNIQUEMENT avec un moteur ouvert, donc verrou OS du journal détenu par ce processus : aucun
++    rendu n'est en cours ailleurs. real_render_enabled = true -> false (fonction existante recovery._flags_false).
++    Retourne True si l'indicateur a été remis à false ; False s'il l'était déjà (rien n'est écrit)."""
++    import eco_mode, recovery
++    if eco_mode.load_flags(engine.settings)["real_render_enabled"] is not True:
++        return False
++    recovery._flags_false(engine)
++    return True
++
++def open_and_reset(factory):
++    """Ouvre le moteur ; si le verrou est pris (rendu ou autre fenêtre en cours) : refus, RIEN n'est touché.
++    Retourne (moteur, erreur, indicateur_remis_a_false)."""
++    engine, error = open_engine(factory)
++    if engine is None:
++        return None, error, False
++    try:
++        return engine, None, reset_flag_at_startup(engine)
++    except Exception:
++        engine.close()
++        raise
++
+ def main():
+     import tkinter as tk
+     from tkinter import messagebox
+@@ -602,14 +624,18 @@ def main():
+     from windows_meter import WindowsMeter
+     anchors.arm_real_anchors()                       # armement explicite, juste avant la création des ancres
+     real = anchors.real_anchors(ESSAI)
+-    engine, error = open_engine(lambda: Engine(HERE / "essais" / ESSAI, secrets.token_bytes(32), initialize=False,
++    engine, error, reset = open_and_reset(lambda: Engine(HERE / "essais" / ESSAI, secrets.token_bytes(32), initialize=False,
+                                                anchors=real))
+     root = tk.Tk()
+     if error:
+         root.withdraw(); messagebox.showerror("VIRALAGENT ECO", error); root.destroy(); return 1
+     meter = WindowsMeter()
+     try:
+-        Dashboard(root, Centre(engine, meter))
++        centre = Centre(engine, meter)
++        if reset:
++            centre.say("Information", "indicateur remis à false au démarrage (real_render_enabled était true ; "
++                                      "aucun rendu en cours).")
++        Dashboard(root, centre)
+         root.mainloop()
+     finally:
+         meter.close()

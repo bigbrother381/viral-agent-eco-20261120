@@ -1,0 +1,18 @@
+﻿
+Processus           Instances WorkingSet_Mio Prive_Mio
+---------           --------- -------------- ---------
+claude                     11           1089      1603
+svchost                    80            661       386
+MsMpEng                     1            297       330
+msedge                      5            245        94
+explorer                    1            101        90
+OneDrive                    1             77        97
+powershell                  1             66        56
+RuntimeBroker               5             50        26
+Registry                    1             48         7
+Memory Compression          1             40         1
+conhost                     5             39        32
+ShellExperienceHost         1             32        16
+
+
+

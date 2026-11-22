@@ -1,0 +1,19 @@
+﻿suite=10-A1-1-durcissement exit=0 lances=13 echoues=0 ignores=0 duree=10.8s RAM_libre_avant=608Mio RAM_libre_apres=601Mio debut=2026-11-20T22:06:36
+test_h01_deleted_store_refuses_everything_and_set_cannot_recreate (__main__.H1PinStore.test_h01_deleted_store_refuses_everything_and_set_cannot_recreate) ... ok
+test_h02_modified_store_refuses_authorization_rearm_and_consumption (__main__.H1PinStore.test_h02_modified_store_refuses_authorization_rearm_and_consumption) ... ok
+test_h03_unregistered_store_refused (__main__.H1PinStore.test_h03_unregistered_store_refused) ... ok
+test_h04_replace_with_old_pin_only (__main__.H1PinStore.test_h04_replace_with_old_pin_only) ... ok
+test_h05_history_displayed_without_secret (__main__.H1PinStore.test_h05_history_displayed_without_secret) ... ok
+test_h06_consumption_refused_by_pin_store_check (__main__.H1PinStore.test_h06_consumption_refused_by_pin_store_check) ... ok
+test_m01_ten_simultaneous_wrong_pins_at_most_three_verifications (__main__.M1Exclusive.test_m01_ten_simultaneous_wrong_pins_at_most_three_verifications) ... ok
+test_m02_correct_pin_after_lock_refused_without_verification (__main__.M1Exclusive.test_m02_correct_pin_after_lock_refused_without_verification) ... ok
+test_m03_correct_pin_never_unlocks_even_if_lock_appears_during_verification (__main__.M1Exclusive.test_m03_correct_pin_never_unlocks_even_if_lock_appears_during_verification) ... ok
+test_m04_counter_reset_only_after_correct_unlocked (__main__.M1Exclusive.test_m04_counter_reset_only_after_correct_unlocked) ... ok
+test_r01_arm_refusals_and_success_without_autostart (__main__.M2Rearm.test_r01_arm_refusals_and_success_without_autostart) ... ok
+test_r02_arm_refused_when_locked_or_store_bad (__main__.M2Rearm.test_r02_arm_refused_when_locked_or_store_bad) ... ok
+test_r03_rearm_requires_valid_arm_grant (__main__.M2Rearm.test_r03_rearm_requires_valid_arm_grant) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 9.887s
+
+OK

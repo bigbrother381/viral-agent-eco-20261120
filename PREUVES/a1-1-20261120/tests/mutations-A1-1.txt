@@ -1,0 +1,15 @@
+﻿exit=0 RAM_libre_avant=1085Mio RAM_libre_apres=1089Mio
+DETECTEE   1/1  Contrôle nommé « pin_store » retiré
+DETECTEE   3/3  Registre du fichier du PIN ignoré (autorisation et réarmement)
+DETECTEE   2/2  Modification du fichier non détectée
+DETECTEE   2/2  « set » autorisé après qu'un PIN a existé / sur fichier non enregistré
+DETECTEE   1/1  Incident non journalisé
+DETECTEE   1/1  Changement de real_render_enabled non journalisé
+DETECTEE   1/1  Vérification non exclusive
+DETECTEE   2/2  Essai non réservé avant scrypt
+DETECTEE   1/1  Un PIN correct débloque
+DETECTEE   1/1  Échec du réarmement du PIN sans nouveau délai
+DETECTEE   2/2  Réarmement sans vérification du PIN
+DETECTEE   1/1  Absence de PIN acceptée (nouvel emplacement : registre)
+DETECTEE   1/1  Réarmement sans consommer l'autorisation « arm »
+BILAN : 13/13 mutations détectées

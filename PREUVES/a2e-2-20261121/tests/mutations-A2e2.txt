@@ -1,0 +1,7 @@
+﻿DETECTEE   1/1  Réarmement sauté
+DETECTEE   1/1  Autorisation sautée
+DETECTEE   1/1  Indicateur real_render_enabled ignoré
+DETECTEE   1/1  RAM ignorée
+DETECTEE   4/2  real_render_enabled non remis à false
+DETECTEE   1/1  PIN affiché
+BILAN : 6/6 mutations détectées

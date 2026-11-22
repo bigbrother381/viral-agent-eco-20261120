@@ -1,0 +1,33 @@
+﻿suite=04-verrous-sans-test25 exit=0 lances=25 echoues=0 ignores=0 duree=5.7s RAM_libre_avant=511Mio RAM_libre_apres=520Mio debut=2026-11-20T23:48:27
+test_15_first_grant_durable_before_launch_replay_and_reissue_blocked (test_quiz_guards.Admission.test_15_first_grant_durable_before_launch_replay_and_reissue_blocked) ... ok
+test_16_expired_even_after_restart_and_forgery (test_quiz_guards.Admission.test_16_expired_even_after_restart_and_forgery) ... ok
+test_17_wrong_attempt_manifest_and_scope (test_quiz_guards.Admission.test_17_wrong_attempt_manifest_and_scope) ... ok
+test_18_parallel_claims_only_one_acceptance (test_quiz_guards.Admission.test_18_parallel_claims_only_one_acceptance) ... ok
+test_19_stop_and_low_ram_block_admission (test_quiz_guards.Admission.test_19_stop_and_low_ram_block_admission) ... ok
+test_20_official_render_refuses_fixture_credentials (test_quiz_guards.Admission.test_20_official_render_refuses_fixture_credentials) ... ok
+test_21_evidence_commit_binding_and_atomic_rollback (test_quiz_guards.Admission.test_21_evidence_commit_binding_and_atomic_rollback) ... ok
+test_22_missing_pose_rejected_before_nonce_is_spent (test_quiz_guards.Admission.test_22_missing_pose_rejected_before_nonce_is_spent) ... ok
+test_23_abrupt_process_exit_after_consumption (test_quiz_guards.Admission.test_23_abrupt_process_exit_after_consumption) ... ok
+test_24_supervised_native_fixture_decoder_stops_midstream (test_quiz_guards.Admission.test_24_supervised_native_fixture_decoder_stops_midstream) ... ok
+test_26_supervisor_checks_receipt_identity_digest_and_content (test_quiz_guards.Admission.test_26_supervisor_checks_receipt_identity_digest_and_content) ... ok
+test_05_native_mp4_decoder_reads_540_synthetic_jpeg_samples_and_sha (test_quiz_guards.Output.test_05_native_mp4_decoder_reads_540_synthetic_jpeg_samples_and_sha) ... ok
+test_06_native_decoder_rejects_shifted_reveal_or_absent_last_card (test_quiz_guards.Output.test_06_native_decoder_rejects_shifted_reveal_or_absent_last_card) ... ok
+test_07_extra_audio_track_and_external_references_rejected_before_decode (test_quiz_guards.Output.test_07_extra_audio_track_and_external_references_rejected_before_decode) ... ok
+test_08_truncated_container_and_corrupt_sample_rejected (test_quiz_guards.Output.test_08_truncated_container_and_corrupt_sample_rejected) ... ok
+test_09_real_entry_refuses_mjpeg_even_with_valid_synthetic_receipt (test_quiz_guards.Output.test_09_real_entry_refuses_mjpeg_even_with_valid_synthetic_receipt) ... ok
+test_10_full_profile_checks_540_and_visuals_at_269_270_389_390_539 (test_quiz_guards.Output.test_10_full_profile_checks_540_and_visuals_at_269_270_389_390_539) ... ok
+test_11_frame_count_dimensions_and_rate (test_quiz_guards.Output.test_11_frame_count_dimensions_and_rate) ... ok
+test_12_irregular_timestamps_and_wrong_final_duration (test_quiz_guards.Output.test_12_irregular_timestamps_and_wrong_final_duration) ... ok
+test_13_visual_comparator_detects_local_removed_mark_and_orientation (test_quiz_guards.Output.test_13_visual_comparator_detects_local_removed_mark_and_orientation) ... ok
+test_14_stop_during_validation_yields_no_evidence (test_quiz_guards.Output.test_14_stop_during_validation_yields_no_evidence) ... ok
+test_01_sixteen_hashed_poses_are_read_locked (test_quiz_guards.Poses.test_01_sixteen_hashed_poses_are_read_locked) ... ok
+test_02_missing_each_pose_refused (test_quiz_guards.Poses.test_02_missing_each_pose_refused) ... ok
+test_03_modified_each_pose_refused (test_quiz_guards.Poses.test_03_modified_each_pose_refused) ... ok
+test_04_changed_manifest_extra_pose_and_redirected_names (test_quiz_guards.Poses.test_04_changed_manifest_extra_pose_and_redirected_names) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 4.859s
+
+OK
+TOTAL=26 LANCES=25 NON_EXECUTES=1 (test_25_production_decoder_worker_rejects_unapproved_inputs : NON EXÉCUTÉ — encodeur H.264 réel absent)
+REUSSIS=25 ECHOUES=0 IGNORES=0

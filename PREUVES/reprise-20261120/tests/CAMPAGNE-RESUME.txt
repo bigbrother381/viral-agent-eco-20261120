@@ -1,0 +1,6 @@
+﻿suite=01-pilotage commande=test_pilot.py debut=2026-11-20T13:21:10.8386435+01:00 exit=0 lances=18 RAM_libre_avant=397Mio RAM_libre_apres=405Mio 
+suite=02-finalisation commande=test_finalisation.py debut=2026-11-20T13:21:16.9839303+01:00 exit=0 lances=11 RAM_libre_avant=405Mio RAM_libre_apres=406Mio 
+suite=03-echecs commande=test_failures.py debut=2026-11-20T13:21:20.9141634+01:00 exit=0 lances=14 RAM_libre_avant=406Mio RAM_libre_apres=408Mio 
+suite=04-verrous commande=PREUVES\reprise-20261120\run_verrous_sans_test25.py C:\dev\viral-agent-eco-20261120 debut=2026-11-20T13:21:32.0405804+01:00 exit=0 lances=25 RAM_libre_avant=408Mio RAM_libre_apres=405Mio 
+suite=05-correction-VA001 commande=test_correction_plafond.py debut=2026-11-20T13:21:37.3828052+01:00 exit=0 lances=2 RAM_libre_avant=405Mio RAM_libre_apres=406Mio 
+suite=06-mode-economique commande=test_mode_eco.py debut=2026-11-20T13:21:38.8781665+01:00 exit=0 lances=20 RAM_libre_avant=406Mio RAM_libre_apres=405Mio 

@@ -1,0 +1,51 @@
+﻿diff --git a/adaptive.py "b/C:\\dev\\viral-agent-eco-20261120\\adaptive.py"
+index 43ecf71..9ed1c5c 100644
+--- a/adaptive.py
++++ "b/C:\\dev\\viral-agent-eco-20261120\\adaptive.py"
+@@ -133,6 +133,11 @@ class Engine:
+             self.gate.close()
+             raise
+ 
++        try:
++            real_auth.watch_settings(self)   # A1.1 : tout changement de real_render_enabled est journalisé
++        except Exception:
++            self.gate.close()
++            raise
+         self.recovery = {}
+         self.halt_watcher = threading.Event()
+         self.watcher = threading.Thread(target=self.watch_requests,daemon=True)
+@@ -373,6 +378,34 @@ class Engine:
+         """Réservé à configure_pin.py (Billel). Aucune commande du contrôleur n'y mène."""
+         real_auth.reset_lock(self, pin)
+ 
++    # --- A1.1 ---------------------------------------------------------------------------------------------------
++    def configure_owner_pin(self, pin):
++        """Réservé à configure_pin.py « set » (Billel). Refusé si un PIN a déjà existé dans ce journal."""
++        real_auth.configure_pin(self, pin)
++
++    def replace_owner_pin(self, old_pin, new_pin):
++        """Réservé à configure_pin.py « replace » (Billel), avec l'ancien PIN."""
++        real_auth.replace_pin(self, old_pin, new_pin)
++
++    def issue_arm_grant(self, pin):
++        """M2 : le réarmement après STOP exige le PIN (même vérification exclusive, même compteur)."""
++        return real_auth.issue(self, pin, purpose="arm")
++
++    def rearm(self, token, attempt):
++        """M2 : consomme l'autorisation « arm » puis réarme. Aucun démarrage automatique."""
++        from stop_lab import synthetic_confirmation
++        with self.safety_tx() as db:
++            state, epoch = self.gate.state(db)
++            if state != "STOP":
++                raise Blocked("Le contrôleur est déjà réarmé.")
++            self.consume_render_grant(db, token, dict(attempt=attempt, cycle=None, manifest=real_auth.ARM_MANIFEST),
++                                      purpose="arm", epoch=epoch)
++        # Le jeton REPRISE interne n'est fabriqué qu'APRÈS la consommation de l'autorisation vérifiée sur PIN.
++        return self.gate.resume(synthetic_confirmation(self.gate.key, "REPRISE", epoch, {"restart_jobs": False}))
++
++    def security_summary(self):
++        return real_auth.security_summary(self)
++
+     def inspect_h264(self,mode="h264-check",token=None,attempt=None,reading=None):
+         """VA-012 (A1) : désactivé par défaut. Si réactivé : RAM vérifiée au démarrage, autorisation par PIN
+         (but « diagnostic », hors cadence), STOP et exclusivité conservés, ticket de lancement délivré par le moteur."""

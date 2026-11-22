@@ -1,0 +1,13 @@
+﻿diff --git "a/PREUVES\\a1-2c-1-20261120/avant/test_a1_auth.py" b/test_a1_auth.py
+index ea3eeb5..e33040c 100644
+--- "a/PREUVES\\a1-2c-1-20261120/avant/test_a1_auth.py"
++++ b/test_a1_auth.py
+@@ -59,7 +59,7 @@ class Base(unittest.TestCase):
+         finally: self.e.close()
+         self.assertFalse(list(self.root.rglob("*.mp4")))
+     # helpers
+-    def set_pin(self): self.e.configure_owner_pin(TEST_PIN)   # A1.1 : enregistré au journal (empreinte du fichier)
++    def set_pin(self): self.e.configure_owner_pin(TEST_PIN, fx.TestCodeUI())   # A1.1 : enregistré au journal (empreinte du fichier)
+     def q(self, sql, args=()):
+         with self.e.gate.connection() as db: return db.execute(sql, args).fetchone()
+     def n(self, sql, args=()): return self.q(sql, args)[0]

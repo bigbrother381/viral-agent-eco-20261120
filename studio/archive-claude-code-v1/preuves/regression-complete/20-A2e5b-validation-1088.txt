@@ -1,0 +1,29 @@
+﻿suite=20-A2e5b-validation-1088 exit=0 lances=23 echoues=0 ignores=0 duree=115.1s RAM_libre_avant=454Mio RAM_libre_apres=465Mio debut=2026-11-21T13:12:29
+test_f01_one_change_at_first_frame_cropped_top_down (__main__.Flow.test_f01_one_change_at_first_frame_cropped_top_down) ... ok
+test_f02_negative_stride_sign_kept (__main__.Flow.test_f02_negative_stride_sign_kept) ... ok
+test_f03_without_change_unchanged_behaviour (__main__.Flow.test_f03_without_change_unchanged_behaviour) ... ok
+test_f04_second_change_refused (__main__.Flow.test_f04_second_change_refused) ... ok
+test_f05_change_after_first_frame_refused (__main__.Flow.test_f05_change_after_first_frame_refused) ... ok
+test_f06_padded_length_refused (__main__.Flow.test_f06_padded_length_refused) ... ok
+test_f07_other_flags_and_index_refused (__main__.Flow.test_f07_other_flags_and_index_refused) ... ok
+test_f08_type_check_failure_propagates (__main__.Flow.test_f08_type_check_failure_propagates) ... ok
+test_f09_frame_index_attached (__main__.Flow.test_f09_frame_index_attached) ... ok
+test_t01_expected_type_accepted_both_signs (__main__.PaddedType.test_t01_expected_type_accepted_both_signs) ... ok
+test_t02_subtype (__main__.PaddedType.test_t02_subtype) ... ok
+test_t03_size (__main__.PaddedType.test_t03_size) ... ok
+test_t04_visible_area (__main__.PaddedType.test_t04_visible_area) ... ok
+test_t05_stride (__main__.PaddedType.test_t05_stride) ... ok
+test_r01_real_copy_now_passes (__main__.RealCopy.test_r01_real_copy_now_passes) ... ok
+test_r02_wrong_reference_refused (__main__.RealCopy.test_r02_wrong_reference_refused) ... ok
+test_r03_truncated_refused (__main__.RealCopy.test_r03_truncated_refused) ... ok
+test_r04_damaged_refused (__main__.RealCopy.test_r04_damaged_refused) ... ok
+test_r05_validation_error_json_on_damaged_copy (__main__.RealCopy.test_r05_validation_error_json_on_damaged_copy) ... ok
+test_s01_quiz_guards_and_manifest_unchanged (__main__.Static.test_s01_quiz_guards_and_manifest_unchanged) ... ok
+test_v01_exact_message_and_frame (__main__.ValidationErrorFile.test_v01_exact_message_and_frame) ... ok
+test_v02_frame_from_message_or_unknown (__main__.ValidationErrorFile.test_v02_frame_from_message_or_unknown) ... ok
+test_v03_no_secret_fields (__main__.ValidationErrorFile.test_v03_no_secret_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 114.374s
+
+OK

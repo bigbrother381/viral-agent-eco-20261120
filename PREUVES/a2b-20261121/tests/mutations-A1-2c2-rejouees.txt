@@ -1,0 +1,9 @@
+﻿DETECTEE   1/1  Refus d'essai supprimé dans real_anchors
+DETECTEE   1/1  Contrôle REAL_B_AUTHORIZED supprimé dans real_anchors
+DETECTEE   1/1  Contrôle d'armement supprimé dans real_anchors
+DETECTEE   2/2  Contrôle d'armement supprimé dans WindowsEventLog.append
+DETECTEE   3/3  Armement par défaut
+DETECTEE   2/2  read() renvoie des entrées malgré l'erreur
+DETECTEE   1/1  Autre source ou autre ID acceptés
+DETECTEE   1/1  Garde de test (faux advapi32) supprimée
+BILAN : 8/8 mutations détectées

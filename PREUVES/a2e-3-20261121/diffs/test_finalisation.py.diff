@@ -1,0 +1,13 @@
+﻿diff --git "a/PREUVES\\a2e-3-20261121/avant/tests/test_finalisation.py" b/test_finalisation.py
+index 5174ae6..3ece8e4 100644
+--- "a/PREUVES\\a2e-3-20261121/avant/tests/test_finalisation.py"
++++ b/test_finalisation.py
+@@ -23,7 +23,7 @@ class Finalisation(unittest.TestCase):
+         self.assertFalse(self.p.snapshot()["can_start"])
+         self.assertIn("STOP",self.p.snapshot()["admission_reason"])
+         c.armed()
+-        c.m.ram=fixture.GIB-1
++        c.m.ram=700*2**20   # A2e-3 : plancher 768 Mio
+         self.assertFalse(self.p.snapshot()["can_start"])
+         self.assertIn("RAM",self.p.snapshot()["admission_reason"])
+         c.m.ram=2*fixture.GIB

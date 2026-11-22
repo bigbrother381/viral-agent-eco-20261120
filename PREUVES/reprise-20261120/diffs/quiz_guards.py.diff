@@ -1,0 +1,13 @@
+﻿diff --git a/quiz_guards.py.AVANT "b/C:\\dev\\viral-agent-eco-20261120\\quiz_guards.py"
+index f5ddeff..9c1b705 100644
+--- a/quiz_guards.py.AVANT
++++ "b/C:\\dev\\viral-agent-eco-20261120\\quiz_guards.py"
+@@ -113,6 +113,8 @@ def consume_once(engine,cid,attempt,manifest_hash,token,read,*,fixture=False):
+             saved=db.execute("INSERT OR IGNORE INTO quiz_admission VALUES(?,?,?,?,?)",(attempt,manifest_hash,cid,epoch,action))
+             if saved.rowcount!=1:
+                 raise Blocked("attempt already consumed")
++            # Economy-mode cadence, in the same transaction: a refusal rolls back nonce and admission.
++            engine.cadence_admit(db,attempt)
+             engine.gate.log(db,actor,epoch,action+"_CONSUMED",detail=attempt)
+ 
+ def boxes(f,start,end):

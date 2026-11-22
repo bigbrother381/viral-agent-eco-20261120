@@ -1,0 +1,14 @@
+{
+  "mode": "economique",
+  "simulation_only": true,
+  "parallel_renders": 1,
+  "output_dir": "C:\\dev\\viral-agent-eco-20261120\\output",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "seconds": 18,
+    "frames": 540
+  },
+  "note": "Cadence: policy.json min_start_interval_seconds (7200, provisoire, modifiable seulement avec l'autorisation de Billel). Destination SSD des vraies videos: a choisir par Billel."
+}

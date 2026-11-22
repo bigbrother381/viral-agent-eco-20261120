@@ -1,0 +1,134 @@
+﻿diff --git a/adaptive.py "b/C:\\dev\\viral-agent-eco-20261120\\adaptive.py"
+index 10638ac..43ecf71 100644
+--- a/adaptive.py
++++ "b/C:\\dev\\viral-agent-eco-20261120\\adaptive.py"
+@@ -14,7 +14,11 @@ import rest_state as rest
+ import production_failures as failures
+ import stat
+ from worker_tree import BusyActivity, FixtureTree, study_activity
++import worker_tree
+ import eco_mode as eco
++import owner_pin
++import real_auth
++import secrets
+ 
+ CADENCE_DDL = """CREATE TABLE IF NOT EXISTS start_cadence(
+     id INTEGER PRIMARY KEY CHECK(id=1), last_start INTEGER NOT NULL, attempt TEXT NOT NULL)"""
+@@ -95,8 +99,13 @@ def checked(p,s,now=None):
+     return s
+ 
+ class Engine:
+-    def __init__(self, root, key, *, initialize, clock=time.time, config=POLICY, monotonic=time.monotonic):
++    def __init__(self, root, key, *, initialize, clock=time.time, config=POLICY, monotonic=time.monotonic,
++                 settings=None, pin_store=None):
+         self.p = policy(config)
++        self.policy_path = Path(config)
++        self.settings = Path(settings or eco.CONFIG)                 # A1 : real_render_enabled, diagnostic_h264_enabled
++        self.pin_store = Path(pin_store or owner_pin.DEFAULT_STORE)  # A1 : empreinte scrypt du PIN (jamais le PIN)
++        self.instance = secrets.token_hex(16)                        # A1 : une autorisation ne survit pas au redémarrage
+         self.clock = clock
+         self.tick = monotonic
+         self._cadence_fault = None
+@@ -116,7 +125,8 @@ class Engine:
+                 eco.initialize(db)
+                 db.execute(CADENCE_DDL)
+                 db.execute(CADENCE_FAULT_DDL)
+-                rest.interrupt_all(db,"controller startup")
++                real_auth.initialize(db)
++                rest.interrupt_all(db,"controller startup")   # annule aussi toute autorisation non consommée
+                 # At most one live render attempt in the whole store (one video at a time).
+                 db.execute("CREATE UNIQUE INDEX IF NOT EXISTS one_running_attempt ON render_attempt(state) WHERE state='RUNNING'")
+         except BaseException:
+@@ -129,6 +139,11 @@ class Engine:
+         self.watcher.start()
+ 
+     def close(self):
++        try:   # A1 : fermeture du contrôleur -> autorisations non consommées annulées
++            with self.gate.tx() as db:
++                real_auth.cancel_all(db, "controller closed")
++        except Blocked:
++            pass   # base illisible : l'instance change de toute façon au prochain démarrage
+         self.halt_watcher.set()
+         self.watcher.join(9)
+         self.gate.close()
+@@ -341,22 +356,45 @@ class Engine:
+         with self.gate.tx() as db:
+             rest.interrupt_all(db,"global STOP")
+ 
+-    def inspect_h264(self,mode="h264-check"):
+-        """Use the actual worker and STOP gate. No video object or production slot is credited."""
++    # --- A1 : autorisation sécurisée (B2) ---------------------------------------------------------------------
++    def issue_render_grant(self, pin, *, cid=None, manifest=None, purpose="render"):
++        """Un PIN par action. Retourne (jeton, tentative). Aucune session."""
++        return real_auth.issue(self, pin, purpose=purpose, cid=cid, manifest=manifest)
++
++    def consume_render_grant(self, db, token, binding, *, purpose="render", epoch):
++        return real_auth.consume(self, db, token, binding, purpose=purpose, epoch=epoch)
++
++    def require_real_render(self):
++        """real_render_enabled=false (défaut) -> refus, même avec un PIN valide."""
++        from h264_native import require_render_authorization
++        require_render_authorization(self.settings)
++
++    def reset_pin_lock(self, pin):
++        """Réservé à configure_pin.py (Billel). Aucune commande du contrôleur n'y mène."""
++        real_auth.reset_lock(self, pin)
++
++    def inspect_h264(self,mode="h264-check",token=None,attempt=None,reading=None):
++        """VA-012 (A1) : désactivé par défaut. Si réactivé : RAM vérifiée au démarrage, autorisation par PIN
++        (but « diagnostic », hors cadence), STOP et exclusivité conservés, ticket de lancement délivré par le moteur."""
++        if not eco.load_flags(self.settings)["diagnostic_h264_enabled"]:
++            raise Blocked("H.264 diagnostic disabled")
+         if mode not in ("h264-check","h264-stubborn-child"):
+             raise Blocked("Real render locked")
++        checked(self.p,self.sample(reading) if reading else None,self.tick())   # RAM et télémétrie au démarrage
+         with self.exclusive():
+-            folder=self.root/uuid.uuid4().hex
++            folder=self.root/(attempt if isinstance(attempt,str) and len(attempt)==32 else uuid.uuid4().hex)
+             tree=None
+             try:
+                 with self.gate.tx() as db:
+                     epoch=self.permit(db)
++                    self.consume_render_grant(db,token,dict(attempt=attempt,cycle=None,manifest=real_auth.DIAGNOSTIC_MANIFEST),
++                                              purpose="diagnostic",epoch=epoch)
+                     with self.gate.intent:
+                         if self.gate.latched.is_set():
+                             raise Blocked("STOP before H.264 startup")
+                         folder.mkdir()
+                         (folder/"control-only").touch(exist_ok=False)
+-                        tree=FixtureTree(folder,mode)
++                        tree=FixtureTree(folder,mode,ticket=worker_tree.engine_ticket(folder,mode,folder.name))
+                     self.gate.log(db,"h264-supervisor",epoch,"CONTROL_PROCESS_STARTED",detail=folder.name)
+                 while True:
+                     with self.gate.tx() as db:
+@@ -385,9 +423,8 @@ class Engine:
+ 
+     def render_h264(self,cid,attempt=None,token=None):
+         """One-shot real route. Both supervisor and worker require a real owner grant."""
+-        from h264_native import require_render_authorization
+         from windows_meter import WindowsMeter
+-        require_render_authorization()
++        self.require_real_render()   # A1 : real_render_enabled=false -> refus avant toute mesure ou admission
+         meter=WindowsMeter()
+         try:
+             until=time.monotonic()+2.5
+@@ -509,7 +546,8 @@ class Engine:
+                     if self.gate.latched.is_set():raise Blocked("STOP before launch")
+                     folder.mkdir()
+                     (folder/("one-shot-trial" if real else "synthetic-only")).touch(exist_ok=False)
+-                    tree=FixtureTree(folder,mode)
++                    # VA-014 : ticket délivré par le moteur, après l'admission enregistrée de cette tentative.
++                    tree=FixtureTree(folder,mode,ticket=worker_tree.engine_ticket(folder,mode,folder.name))
+                     if meter is not None:meter.own(tree.pid)
+                     self.gate.log(db,"supervisor",self.gate.state(db)[1],"ENCODER_TREE_STARTED",detail=folder.name)
+             def checkpoint_output():
+@@ -529,7 +567,8 @@ class Engine:
+                                 if self.gate.latched.is_set():
+                                     raise Blocked("STOP before decoding")
+                                 tree.close()
+-                                tree=FixtureTree(folder,"h264-validate-output")
++                                tree=FixtureTree(folder,"h264-validate-output",
++                                                 ticket=worker_tree.engine_ticket(folder,"h264-validate-output",folder.name))
+                                 if meter is not None:meter.own(tree.pid)
+                             decoding=True
+                             continue

@@ -1,0 +1,161 @@
+"""VA-009 : run_one / run_cycle doivent passer par le contrôle central d'admission (cadence, RAM, STOP,
+production unique, limites de cycle). Simulation : horloge et RAM fictives, travailleur synthétique
+(synthetic_worker.py, aucun média), aucun encodeur."""
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import secrets
+import sqlite3
+import sys
+import unittest
+import uuid
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from test_rest import BASE, Clock, initial, read, resume, spawned, observe_exit
+from adaptive import Blocked, GIB, DAY, SIX_HOURS
+import adaptive
+import production_failures as faults
+import rest_state as rest
+
+H2=7200
+
+class EnginePaths(unittest.TestCase):
+    def setUp(self):
+        self.root=BASE/uuid.uuid4().hex;self.root.mkdir()
+        self.key=secrets.token_bytes(32);self.clock=Clock()
+        self.e=initial(self.root,self.clock,self.key,True);resume(self.e)
+        self.addCleanup(lambda:self.e.close())
+        self.ram=2*GIB
+        with self.e.gate.tx() as db:   # palier 5 + historique synthétique : le plafond ne masque pas la cadence
+            db.execute("UPDATE tier SET n=5")
+            past=self.clock.wall()-2*DAY
+            c=db.execute("INSERT INTO cycle(epoch,start,cap,closed) VALUES(0,?,1,1)",(past,)).lastrowid
+            db.execute("INSERT INTO video(cycle,at,done,elapsed,bytes,waiting,task_state) VALUES(?,?,?,20,1,0,'SIMULATED_COMPLETE')",(c,past,past))
+    def tearDown(self):
+        self.assertFalse(list(self.root.rglob("*.mp4")))
+    def sample(self):return read(self.clock,self.ram)
+    def one(self,sql,args=()):
+        with self.e.gate.connection() as db:return db.execute(sql,args).fetchone()[0]
+    def cadence(self):
+        with self.e.gate.connection() as db:
+            r=db.execute("SELECT last_start,attempt FROM start_cadence").fetchone()
+            return tuple(r) if r else None
+    def attempts(self):return self.one("SELECT COUNT(*) FROM render_attempt")
+
+    # --- cadence ---
+    def test_v01_run_one_admission_consumes_interval(self):
+        cid=self.e.new_cycle()
+        self.e.run_one(cid,self.sample,"short")
+        stamp=self.cadence();self.assertIsNotNone(stamp)
+        self.clock.t+=H2-1
+        with self.assertRaisesRegex(Blocked,"start cadence"):self.e.run_one(cid,self.sample,"short")
+        self.assertEqual(self.attempts(),1);self.assertEqual(self.cadence(),stamp)
+        self.assertEqual(self.one("SELECT COUNT(*) FROM video WHERE cycle=?",(cid,)),1)
+        self.clock.t+=1
+        self.e.run_one(cid,self.sample,"short")
+        self.assertEqual(self.attempts(),2)
+
+    def test_v02_admitted_then_failed_consumes_interval(self):
+        cid=self.e.new_cycle()
+        with self.assertRaises(faults.WorkerFailure):self.e.run_one(cid,self.sample,"fault-exit")
+        stamp=self.cadence();self.assertIsNotNone(stamp)
+        with self.assertRaisesRegex(Blocked,"start cadence"):self.e.run_one(cid,self.sample,"short")
+        self.assertEqual(self.cadence(),stamp);self.assertEqual(self.attempts(),1)
+
+    def test_v03_refusals_before_admission_do_not_consume(self):
+        cid=self.e.new_cycle()
+        self.ram=GIB-1                                       # RAM
+        with self.assertRaises(rest.ResourcePause):self.e.run_one(cid,self.sample,"short")
+        self.assertIsNone(self.cadence());self.assertEqual(self.attempts(),0)
+        self.e.stop("test");self.ram=2*GIB                    # STOP GLOBAL
+        with self.assertRaises(Blocked):self.e.run_one(cid,self.sample,"short")
+        self.assertIsNone(self.cadence());self.assertEqual(self.attempts(),0)
+        resume(self.e);self.clock.t+=SIX_HOURS;cid=self.e.new_cycle()
+        with self.e.gate.tx() as db:db.execute("UPDATE cycle SET cap=0 WHERE id=?",(cid,))   # limite de cycle
+        with self.assertRaises(rest.BudgetEnd):self.e.run_one(cid,self.sample,"short")
+        self.assertIsNone(self.cadence());self.assertEqual(self.attempts(),0)
+
+    def test_v04_run_cycle_no_chained_starts(self):
+        launches=[]
+        native=adaptive.FixtureTree
+        def spy(folder,mode):
+            launches.append(mode);return native(folder,mode)
+        from unittest.mock import patch
+        def sleep(stop,sec):self.clock.t+=sec
+        with patch.object(adaptive,"FixtureTree",side_effect=spy):
+            cid,done=self.e.run_cycle(self.sample,wait_next=sleep)
+        self.assertEqual((done,len(launches)),(1,1))         # une seule vidéo admise, pas d'enchaînement
+        self.assertEqual(self.attempts(),1)
+        self.assertEqual(self.one("SELECT closed FROM cycle WHERE id=?",(cid,)),1)
+
+    def test_v05_failure_in_run_cycle_no_chained_retry(self):
+        from unittest.mock import patch
+        native=adaptive.FixtureTree;launches=[]
+        def first_fails(folder,mode):
+            launches.append(mode);return native(folder,"fault-exit")
+        with patch.object(adaptive,"FixtureTree",side_effect=first_fails):
+            cid,done=self.e.run_cycle(self.sample,wait_next=lambda stop,sec:None)
+        self.assertEqual((done,len(launches)),(0,1))
+        self.assertEqual(self.one("SELECT COUNT(*) FROM production_failure"),1)
+
+    # --- production unique ---
+    def test_v06_no_parallel_production(self):
+        cid=self.e.new_cycle()
+        with ThreadPoolExecutor(1) as pool:
+            work=pool.submit(self.e.run_one,cid,self.sample,"cooperative")
+            handles,folder=spawned(self.root)
+            self.clock.t+=H2                                 # même avec l'intervalle écoulé
+            with self.assertRaises(Blocked):self.e.run_one(cid,self.sample,"short")
+            with self.assertRaises(Blocked):
+                initial(self.root,self.clock,self.key,False)
+            self.e.stop("test")
+            with self.assertRaises(Blocked):work.result(10)
+            observe_exit(self,handles)
+        self.assertEqual(self.attempts(),1)
+        self.assertEqual(self.one("SELECT COUNT(*) FROM render_attempt WHERE state='RUNNING'"),0)
+
+    # --- interruption, redémarrage ---
+    def test_v07_lock_persists_after_interruption_and_reboot(self):
+        cid=self.e.new_cycle()
+        with ThreadPoolExecutor(1) as pool:
+            work=pool.submit(self.e.run_one,cid,self.sample,"cooperative")
+            handles,_=spawned(self.root)
+            self.e.stop("interruption")
+            with self.assertRaises(Blocked):work.result(10)
+            observe_exit(self,handles)
+        stamp=self.cadence();self.assertIsNotNone(stamp)
+        self.e.close();self.e=initial(self.root,self.clock,self.key,False)
+        with self.e.gate.connection() as db:self.assertEqual(self.e.gate.state(db)[0],"STOP")
+        with self.assertRaises(Blocked):self.e.run_one(cid,self.sample,"short")   # aucun démarrage automatique
+        resume(self.e)
+        self.clock.t+=SIX_HOURS-60;
+        with self.assertRaises(Blocked):self.e.new_cycle()   # règle des 6 h entre cycles
+        self.assertEqual(self.cadence(),stamp)
+        self.clock.t+=60;cid=self.e.new_cycle()
+        self.e.run_one(cid,self.sample,"short")              # > 2 h : admis
+        self.assertNotEqual(self.cadence(),stamp)
+
+    # --- horloge ---
+    def test_v08_clock_back_blocks_and_locks(self):
+        cid=self.e.new_cycle();self.e.run_one(cid,self.sample,"short");stamp=self.cadence()
+        self.clock.t-=5                                      # l'horloge recule
+        with self.assertRaises(Blocked):self.e.run_one(cid,self.sample,"short")
+        self.assertTrue(self.e.gate.latched.is_set())
+        self.assertEqual(self.one("SELECT state FROM control"),"STOP")
+        self.assertEqual(self.cadence(),stamp);self.assertEqual(self.attempts(),1)
+
+    def test_v09_inconsistent_cadence_timestamp_blocks_until_verified(self):
+        cid=self.e.new_cycle()
+        with self.e.gate.tx() as db:
+            db.execute("INSERT INTO start_cadence VALUES(1,?,?)",(self.clock.wall()+3600,"f"*32))
+        with self.assertRaises(Blocked):self.e.run_one(cid,self.sample,"short")
+        self.assertEqual(self.one("SELECT state FROM control"),"STOP")
+        resume(self.e);self.clock.t+=SIX_HOURS;cid=self.e.new_cycle()
+        with self.assertRaises(Blocked):self.e.run_one(cid,self.sample,"short")
+        self.assertEqual(self.attempts(),0)
+
+    # --- route réelle ---
+    def test_v10_real_route_stays_locked_and_untouched(self):
+        cid=self.e.new_cycle()
+        with self.assertRaises(PermissionError):self.e.render_h264(cid,uuid.uuid4().hex,None)
+        self.assertIsNone(self.cadence());self.assertEqual(self.attempts(),0)
+
+if __name__=="__main__":unittest.main(verbosity=2)

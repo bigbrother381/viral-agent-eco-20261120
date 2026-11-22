@@ -1,0 +1,87 @@
+﻿diff --git a/pilot.py "b/C:\\dev\\viral-agent-eco-20261120\\pilot.py"
+index 6b60841..df50537 100644
+--- a/pilot.py
++++ "b/C:\\dev\\viral-agent-eco-20261120\\pilot.py"
+@@ -51,7 +51,10 @@ REASONS = {
+     "owner PIN not configured": "Aucun PIN propriétaire configuré. Autorisation refusée.",
+     "owner PIN invalid": "PIN incorrect. Autorisation refusée.",
+     "owner PIN locked": "PIN bloqué après 3 erreurs. Réarmement uniquement par Billel avec l’outil local, après un délai.",
+-    "no open cycle for authorization": "Aucun cycle ouvert : l’autorisation doit viser une tentative précise."
++    "no open cycle for authorization": "Aucun cycle ouvert : l’autorisation doit viser une tentative précise.",
++    "owner PIN store absent": "INCIDENT : fichier du PIN supprimé ou absent. Autorisations et réarmement refusés.",
++    "owner PIN store modified": "INCIDENT : fichier du PIN modifié hors procédure. Autorisations et réarmement refusés.",
++    "owner PIN store unregistered": "INCIDENT : fichier du PIN non enregistré. Autorisations et réarmement refusés."
+ }
+ 
+ class Panel:
+@@ -157,7 +160,16 @@ class Panel:
+                     pending=(challenge["kind"] if challenge else ""),challenge=(challenge["id"] if challenge else ""),
+                     seconds=(max(0,math.ceil(challenge["until"]-self.e.tick())) if challenge else 0),
+                     progress=(min(100,int(100*(self.e.tick()-self.active[3])/18)) if self.active else 0),
+-                    real_authorization=(self.real_grant is not None))
++                    real_authorization=(self.real_grant is not None),
++                    **self.security_view())
++
++    def security_view(self):
++        """A1.1 H1 d : historique et incidents affichés dans Pilotage-A1 ; aucune valeur secrète."""
++        try:
++            s=self.e.security_summary()
++            return dict(security=s["text"],security_incident=s["incident"])
++        except Exception:
++            return dict(security="État de sécurité illisible : autorisations et réarmement refusés.",security_incident=True)
+ 
+     def release(self):
+         if self.slot:
+@@ -198,11 +210,16 @@ class Panel:
+         self.e.lock_incident("pilotage: état incertain")
+         self.note("incident","État du contrôleur ou du journal incertain. Le démarrage est bloqué.")
+ 
+-    def prepare(self, kind):
++    def prepare(self, kind, pin=None):
+         self.pending=None
+         state,epoch,cid,cap,done,_,_=self.state()
++        arm_grant=None
+         if kind=="arm":
+             if state!="STOP":raise Blocked("Le contrôleur est déjà réarmé.")
++            # A1.1 M2 : le PIN est vérifié par le moteur (exclusif, compteur atomique, registre du fichier du PIN).
++            arm_grant=self.e.issue_arm_grant(pin)
++            pin=None
++            state,epoch,cid,cap,done,_,_=self.state()
+         else:
+             denial=self.admission_reason(self.read())
+             if denial:raise Blocked(denial)
+@@ -217,7 +234,7 @@ class Panel:
+                     cid=None
+             if cid and done>=cap:raise Blocked("cycle cap reached")
+             if cid and not self.e.observe(cid,self.read()):raise Blocked("awaiting stable resources")
+-        self.pending=dict(kind=kind,id=uuid.uuid4().hex,epoch=epoch,cycle=cid,until=self.e.tick()+45)
++        self.pending=dict(kind=kind,id=uuid.uuid4().hex,epoch=epoch,cycle=cid,until=self.e.tick()+45,arm=arm_grant)
+         self.note("confirm","Confirmez le réarmement du banc fictif." if kind=="arm"
+                   else "Confirmez une seule tentative de simulation. L’autorisation expire dans 45 s.")
+ 
+@@ -228,9 +245,9 @@ class Panel:
+         state,epoch,cid,*_=self.state()
+         if p["epoch"]!=epoch or cid!=p["cycle"]:raise Blocked("Le contrôleur ou le cycle a changé.")
+         if p["kind"]=="arm":
+-            if state!="STOP":raise Blocked("Le contrôleur a changé.")
+-            token=synthetic_confirmation(self.e.gate.key,"REPRISE",epoch,{"restart_jobs":False})
+-            self.e.gate.resume(token)
++            if state!="STOP" or not p.get("arm"):raise Blocked("Le contrôleur a changé.")
++            token,attempt=p["arm"]
++            self.e.rearm(token,attempt)   # A1.1 M2 : autorisation « arm » consommée par le moteur
+             self.note("armed","Banc réarmé. Un démarrage manuel reste nécessaire.")
+             return
+         if state!="RUN" or self.e.gate.latched.is_set():raise Blocked("STOP latch")
+@@ -324,7 +341,11 @@ class Panel:
+     def apply(self, action, identifier=""):
+         try:
+             if action=="stop":self.stop()
+-            elif action in ("arm","start"):self.prepare(action)
++            elif action=="arm":
++                pin,identifier=identifier,""   # A1.1 M2 : le PIN ne sert qu'ici ; il n'apparaît dans aucun message
++                self.prepare("arm",pin)
++                pin=None
++            elif action=="start":self.prepare(action)
+             elif action=="confirm":self.confirm(identifier)
+             elif action=="pause":self.pause()
+             elif action=="cancel":

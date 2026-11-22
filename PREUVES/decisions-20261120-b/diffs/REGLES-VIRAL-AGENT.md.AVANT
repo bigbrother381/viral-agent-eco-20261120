@@ -1,0 +1,25 @@
+# VIRAL AGENT — Règles propres au projet (copie isolée)
+
+Décision de Billel, 20 novembre 2026. Ces règles complètent C:\dev\CLAUDE.md et C:\dev\AGENTS.md
+(règles communes) sans les modifier. Lors d'une future intégration, elles iront dans le fichier de
+règles propre à VIRAL AGENT, et non dans C:\dev\CLAUDE.md.
+
+## B1 — Contenu original (règle permanente)
+
+- VIRAL AGENT ne télécharge jamais et ne republie jamais de vidéos venant de YouTube, TikTok,
+  Instagram ou d'autres créateurs.
+- Un élément extérieur ne peut être envisagé qu'à titre exceptionnel, après la validation explicite
+  de Billel et la vérification de sa licence, de sa provenance et de ses conditions d'utilisation.
+- Toujours interdit :
+  - la réutilisation automatique de vidéos tierces ;
+  - l'utilisation non autorisée de musique, d'extraits, de logos ou de visuels protégés ;
+  - les fausses fuites, les fausses informations, la manipulation de vues ou d'abonnés.
+
+## Mode économique (provisoire)
+
+- Une vidéo à la fois, file séquentielle, aucun démarrage automatique.
+- Au moins 7 200 s entre deux tentatives admises (policy.json `min_start_interval_seconds`).
+  Cette valeur ne change qu'après des mesures réelles et une nouvelle autorisation de Billel.
+- Profil figé : 1080 × 1920, 30 i/s, 18 s, 540 images.
+- Sortie provisoire : C:\dev\viral-agent-eco-20261120\output (simulation uniquement).
+  Billel choisira le SSD et la destination des vraies vidéos.

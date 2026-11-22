@@ -1,0 +1,16 @@
+﻿DETECTEE   1/2  Indicateur jamais remis à false en fin d'essai
+DETECTEE   1/1  Indicateur mis à true AVANT la vérification du PIN
+invalid command name "2683144886080_tick"
+    while executing
+"2683144886080_tick"
+    ("after" script)
+DETECTEE   2/2  Fermeture sans remise à false ni ARRÊTER
+invalid command name "2683144774016_tick"
+    while executing
+"2683144774016_tick"
+    ("after" script)
+DETECTEE   2/2  Simple confirmation suffisante pour SUPPRIMER
+DETECTEE   1/1  Dossier de preuve d894548 supprimable
+DETECTEE   1/1  Suppression définitive (sans FOF_ALLOWUNDO)
+DETECTEE   1/1  PIN affiché en clair dans la fenêtre
+BILAN : 7/7 mutations détectées

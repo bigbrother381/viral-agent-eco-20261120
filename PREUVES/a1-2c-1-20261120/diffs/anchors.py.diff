@@ -1,0 +1,113 @@
+﻿diff --git "a/PREUVES\\a1-2c-1-20261120/avant/anchors.py" b/anchors.py
+index 88d9d73..0bedd80 100644
+--- "a/PREUVES\\a1-2c-1-20261120/avant/anchors.py"
++++ b/anchors.py
+@@ -22,6 +22,7 @@ import json
+ import os
+ from pathlib import Path
+ import secrets
++import time
+ 
+ from stop_lab import Blocked
+ import recovery_code
+@@ -33,7 +34,10 @@ CONFIG_DIR = HERE / "config"
+ 
+ BLOCKING = frozenset({"anchors not configured", "journal reset", "rollback", "divergence", "C unavailable",
+                       "B missing", "anchors lost", "mixed"})
+-RECOVERABLE = frozenset({None, "C unavailable", "rollback", "B missing"})
++# A1.2c-1 : la reprise normale exige le journal parmi les détenteurs ; « rollback » passe par rebuild (seule porte
++# sans journal fiable).
++RECOVERABLE = frozenset({None, "C unavailable", "B missing"})
++REBUILD_DOORS = frozenset({"journal reset", "rollback"})
+ 
+ SCHEMA = [
+     """CREATE TABLE IF NOT EXISTS security_install(id INTEGER PRIMARY KEY CHECK(id=1), install TEXT NOT NULL,
+@@ -77,9 +81,18 @@ class FileAnchorB:
+         """None si absente ; « corrupt » si illisible ; sinon le contenu."""
+         if not self.path.exists():
+             return None
+-        try:
+-            data = json.loads(self.path.read_text(encoding="utf-8"))
+-        except (OSError, ValueError):
++        data = None
++        for attempt in range(5):          # A1.2c-1 : verrou passager de Windows pendant un remplacement atomique
++            try:
++                data = json.loads(self.path.read_text(encoding="utf-8"))
++                break
++            except FileNotFoundError:
++                return None
++            except PermissionError:
++                time.sleep(0.02)
++            except (OSError, ValueError):
++                return "corrupt"
++        if data is None:
+             return "corrupt"
+         if not isinstance(data, dict) or data.get("version") != 1:
+             return "corrupt"
+@@ -92,6 +105,12 @@ class FileAnchorB:
+         tmp = self.path.with_name(self.path.name + "." + secrets.token_hex(4) + ".tmp")
+         with open(tmp, "x", encoding="utf-8") as f:
+             json.dump(data, f)
++        for attempt in range(50):         # A1.2c-1 : lecteur concurrent (verrou passager), jamais d'écriture partielle
++            try:
++                os.replace(tmp, self.path)
++                return
++            except PermissionError:
++                time.sleep(0.02)
+         os.replace(tmp, self.path)
+ 
+ # --- C : Journal d'événements (interface + faux en mémoire) -----------------------------------------------------
+@@ -201,6 +220,10 @@ def assess(engine, db):
+     if out["Bpending"] or out["Cpending"]:
+         out["status"] = "mixed"; out["detail"] = "pending change not reconciled"
+         return out
++    conflict_gen = immutable_conflict(db, out["B"], entries, install)
++    if conflict_gen is not None:
++        out["status"] = "divergence"; out["detail"] = f"recovery record of generation {conflict_gen} changed"
++        return out
+     present = {k: v for k, v in (("J", J), ("B", out["B"]), ("C", out["C"])) if v}
+     if not present:
+         out["status"] = "no install"
+@@ -233,6 +256,42 @@ def assess(engine, db):
+     out["status"] = status
+     return out
+ 
++def immutable_conflict(db, B, entries, install):
++    """A1.2c-1 : un enregistrement de code de secours CONFIRMÉ est immuable pour (installation, génération).
++    Sources : journal (recovery_registry, tous états), B (état courant), entrées « confirmed » de C.
++    Les attentes (pending) et les attentes ANNULÉES sont exclues : une coupure avant e) suivie d'un nouvel essai
++    avec un AUTRE enregistrement N+1 reste acceptée. Retourne la génération en conflit, ou None."""
++    seen = {}
++    def add(rec):
++        if not recovery_code.valid_record(rec):
++            return None
++        canon = json.dumps(rec, sort_keys=True)
++        g = rec["generation"]
++        if seen.setdefault(g, canon) != canon:
++            return g
++        return None
++    for row in db.execute("SELECT record FROM recovery_registry"):
++        g = add(json.loads(row["record"]))
++        if g is not None:
++            return g
++    if B is not None and (install is None or B["install"] == install):
++        g = add(B["recovery"])
++        if g is not None:
++            return g
++    for e in entries or []:
++        if (isinstance(e, dict) and e.get("status") == "confirmed" and valid_state(e)
++                and (install is None or e.get("install") == install)):
++            g = add(e["recovery"])
++            if g is not None:
++                return g
++    return None
++
++def require_ui(ui, *methods):
++    """A1.2c-1 : aucune création de code de secours sans interface explicite de remise (refus AVANT toute écriture).
++    Une interface fictive n'est admise que dans les tests isolés : règle de méthode, pas une garantie."""
++    if ui is None or not all(callable(getattr(ui, m, None)) for m in methods):
++        raise Blocked("recovery code delivery interface required: nothing written")
++
+ def status(engine, db):
+     return assess(engine, db)["status"]
+ 

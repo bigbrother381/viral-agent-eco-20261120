@@ -1,0 +1,24 @@
+﻿suite=01-pilotage exit=0 lances=18 echoues=0 ignores=0 RAM_libre_avant=412Mio RAM_libre_apres=417Mio debut=2026-11-20T18:40:57
+test_01_boot_stop_refusal_and_explicit_separate_rearm (__main__.PilotTests.test_01_boot_stop_refusal_and_explicit_separate_rearm) ... ok
+test_02_cancel_and_expire_without_start_or_cycle (__main__.PilotTests.test_02_cancel_and_expire_without_start_or_cycle) ... ok
+test_03_double_click_consumes_once_and_binds_exact_attempt (__main__.PilotTests.test_03_double_click_consumes_once_and_binds_exact_attempt) ... ok
+test_04_ram_drops_at_confirmation_no_permit_spent (__main__.PilotTests.test_04_ram_drops_at_confirmation_no_permit_spent) ... ok
+test_05_unavailable_stale_cpu_disk_and_other_encoder (__main__.PilotTests.test_05_unavailable_stale_cpu_disk_and_other_encoder) ... ok
+test_06_pause_requires_new_grant_same_task_no_double_count (__main__.PilotTests.test_06_pause_requires_new_grant_same_task_no_double_count) ... ok
+test_07_stop_invalidates_visible_confirmation (__main__.PilotTests.test_07_stop_invalidates_visible_confirmation) ... ok
+test_08_stop_during_work_and_reboot_remain_locked (__main__.PilotTests.test_08_stop_during_work_and_reboot_remain_locked) ... ok
+test_09_resource_pause_stable_recovery_no_automatic_task (__main__.PilotTests.test_09_resource_pause_stable_recovery_no_automatic_task) ... ok
+test_10_completed_simulation_enforces_cycle_cap (__main__.PilotTests.test_10_completed_simulation_enforces_cycle_cap) ... ok
+test_11_first_technical_failure_visible_and_rolls_off_at_24h (__main__.PilotTests.test_11_first_technical_failure_visible_and_rolls_off_at_24h) ... ok
+test_12_stop_latches_before_normal_queue_can_run (__main__.PilotTests.test_12_stop_latches_before_normal_queue_can_run) ... ok
+test_13_changed_confirmation_id_is_refused (__main__.PilotTests.test_13_changed_confirmation_id_is_refused) ... ok
+test_14_stale_stats_never_exposed_as_a_live_reading (__main__.PilotTests.test_14_stale_stats_never_exposed_as_a_live_reading) ... ok
+test_15_local_stop_precedes_open_start_confirmation (__main__.PilotTests.test_15_local_stop_precedes_open_start_confirmation) ... ok
+test_16_control_store_loss_fails_closed (__main__.PilotTests.test_16_control_store_loss_fails_closed) ... ok
+test_17_stop_arriving_during_rearm_cannot_clear_latch (__main__.PilotTests.test_17_stop_arriving_during_rearm_cannot_clear_latch) ... ok
+test_18_pose_check_refusal_shows_reason_and_preserves_cycle (__main__.PilotTests.test_18_pose_check_refusal_shows_reason_and_preserves_cycle) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 51.482s
+
+OK

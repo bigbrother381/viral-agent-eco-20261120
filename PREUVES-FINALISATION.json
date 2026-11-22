@@ -1,0 +1,613 @@
+{
+  "time": "2026-11-19T15:05:33.756533+01:00",
+  "original_and_archive_matches": 1018,
+  "ram_preflight_mio": [
+    656,
+    654,
+    654
+  ],
+  "workdir": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62",
+  "files": [
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\adaptive.py",
+      "sha256": "23f19a12097ebb2353a9177d083920af26ab04d5179637c2ebcd02cd41bd62ca",
+      "change": "modifié"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\13200ccc2a794844ab77908c1cd758cb\\simulation.sqlite",
+      "sha256": "2515542ab0c8e444f4b2a2534aec375e0ff22b50f2841daaaa7212f6c3d3bb5e",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\13200ccc2a794844ab77908c1cd758cb\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\253f2c839bed4bbca3bbcc1e902d6d97\\simulation.sqlite",
+      "sha256": "ef22b0c9104fd48f2dabcd47f7465fb9b61888a9dd6d342247b19622c80b9f3a",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\253f2c839bed4bbca3bbcc1e902d6d97\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\253f2c839bed4bbca3bbcc1e902d6d97\\temoin.bin",
+      "sha256": "f286215084f3e3ce70ecfc36f7591932faad15c18a7f2a3048660117512a0a57",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\324082c141a44576a92bb4fa7ac68226\\simulation.sqlite",
+      "sha256": "8897f073ee14f9b02ba30ae0777b3b4076bc6804139bc4e300b983bae9851826",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\324082c141a44576a92bb4fa7ac68226\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\49bdf174f56446ce93c07af05c4e230a\\simulation.sqlite",
+      "sha256": "b6dbdf0a3568484b4e4a563ea24cf70c0a1078bbd1cce1d93150f86df31a5957",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\49bdf174f56446ce93c07af05c4e230a\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\4c3a9a89a03d4fe0973988346b150da2\\simulation.sqlite",
+      "sha256": "ac52dc083261899eda741579e892a0a608a9ef68cee4bd097b474e72f9c87643",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\4c3a9a89a03d4fe0973988346b150da2\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\50a589d75a214d8198f46abea1aea649\\simulation.sqlite",
+      "sha256": "2265373c79848f300ba5ab1dc6f358cacd36916e6e660ffd748e9f8c9546bf53",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\50a589d75a214d8198f46abea1aea649\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\730086947a4e409a8bd7d50f18cb4db7\\simulation.sqlite",
+      "sha256": "3547c3d9d3339e5fd7ec8018cbee8c6aea2582a4653149749c2eafe9f1f5d945",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\730086947a4e409a8bd7d50f18cb4db7\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\819421dda2114b189972ae9ce1488248\\simulation.sqlite",
+      "sha256": "49b96b1ee812a19bcc4ca3e245845fbdf4918357ee45a0c11419e3140aa9e7c5",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\819421dda2114b189972ae9ce1488248\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\8a2c5c966a8442d39024b006a12df01b\\simulation.sqlite",
+      "sha256": "90be70a74a01815f2547eb852e9670e1c0bb37bbddb174e2bd03a4599ed1c684",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\8a2c5c966a8442d39024b006a12df01b\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\8cdceb3ffcec4a429ea8127ed4274665\\simulation.sqlite",
+      "sha256": "fdd2c7c32f8a072d6e3de9beeacd778762dcb6989c065ae49e056dc838ec30d4",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\8cdceb3ffcec4a429ea8127ed4274665\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\9424d1be41bf49de9e06fd9126e1473b\\simulation.sqlite",
+      "sha256": "6557778c4db3f4428ae82a08084aae844f74ef72d6605c5c5a644c95e7ef3a5e",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\9424d1be41bf49de9e06fd9126e1473b\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\951ac223f1784b4696d209fc8ffb8534\\simulation.sqlite",
+      "sha256": "277805840d3c978c3d5e12973fd1961ce54f08f8a76311356ea7551d574602ae",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\951ac223f1784b4696d209fc8ffb8534\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\992f1b364d5543d8ba51bedde3b0e9da\\simulation.sqlite",
+      "sha256": "a672960400cb917a7d06ec4bf1b65c7cebb743ea91944e024cdb512dc786fe5d",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\992f1b364d5543d8ba51bedde3b0e9da\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\b33daa9329064a9ca5456ea4ba770ff9\\simulation.sqlite",
+      "sha256": "cdaae576a22735f1888c610e75712d001309929392bbb49e853359356441945c",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\b33daa9329064a9ca5456ea4ba770ff9\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\console-locale\\simulation.sqlite",
+      "sha256": "cec8c37c58a084497a781ca3b4824cfe0c761adec37f42b3360d7994707b67a7",
+      "change": "modifié"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\d0d2d9eca5f645ec8ea26cec4c4c1d99\\simulation.sqlite",
+      "sha256": "07d7bf6751ce0a88ede3cdb3d70b6194f904a1de37e9de94dd850f842959b53b",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\d0d2d9eca5f645ec8ea26cec4c4c1d99\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\d3cb7dd966c44cb6a575adcb2d66f7b9\\simulation.sqlite",
+      "sha256": "04ae94469b991837a62c15c9793d752c84372d2dcd8d9fae1986284f598ba5f1",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\d3cb7dd966c44cb6a575adcb2d66f7b9\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\dd48d01f153b4eb48c83de9a9a5e7bc0\\simulation.sqlite",
+      "sha256": "532ebd1a3540c43da487e23b960eb27f299df2f0157df96ef2e1a4d7913f9b1a",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\dd48d01f153b4eb48c83de9a9a5e7bc0\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e42779167d71473ba3111e5584d0e3db\\simulation.sqlite",
+      "sha256": "05b16eb112bbfa368261aa856a2a59f0b5910e96c244aff8573f78c901bd5987",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e42779167d71473ba3111e5584d0e3db\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e4a5421ee88a478c97e2f8ea4f6e4a33\\simulation.sqlite",
+      "sha256": "e77abef5156428de0433b00e1fd12e253bb0c49349a03b3c08a861d974327a33",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e4a5421ee88a478c97e2f8ea4f6e4a33\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e4a5421ee88a478c97e2f8ea4f6e4a33\\temoin.bin",
+      "sha256": "f286215084f3e3ce70ecfc36f7591932faad15c18a7f2a3048660117512a0a57",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e5c0e121ae6046a28c9baae66572d92b\\simulation.sqlite",
+      "sha256": "74cd96b43c6844b89c9cd70476d1f80bb8664bfd74a75caf6e2988a326c90f81",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e5c0e121ae6046a28c9baae66572d92b\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\f2ad6f767f4a4c4e8d9609f3c0c11e09\\simulation.sqlite",
+      "sha256": "f01e757860d696ed80a3d1dd4cf185e7f7de27b6a2f80a2d81042a7eb0bca421",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\f2ad6f767f4a4c4e8d9609f3c0c11e09\\simulation.sqlite.owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\MESURE.json",
+      "sha256": "4628df984a4caf6181946cb0d2fb9e1356bf8062e578cf32d02d1c2026d4b4d3",
+      "change": "modifié"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\owner_auth.py",
+      "sha256": "0b1040960cf195ef3e3982b9421da9b3fa85819e3fee98a4318ad04e3985e4dd",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\pilot.py",
+      "sha256": "2d4d78593af5ada53159c5e974a55f3a3177c4ec33ab5394c932d5f804188504",
+      "change": "modifié"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\PILOTAGE-CONFIRMATION.png",
+      "sha256": "5a9ad8f4a42e5bfa49a36b0f858417cf688d543432dccb439c096d3ce29dc4ad",
+      "change": "modifié"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\PILOTAGE-REFUS.png",
+      "sha256": "8e450257c1889b48e56207dfc45197089d65e1f6a35a6c03eccb1c324fbd325f",
+      "change": "modifié"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\PILOTAGE-STOP.png",
+      "sha256": "72083425bbf501dd62cd398198f483bae2450da6e570ad860ccaff2408137cc5",
+      "change": "modifié"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\Pilotage.cs",
+      "sha256": "77fe373df0871816583076e762577a42204c3255f82b9fe28ce91cfb58754e8a",
+      "change": "modifié"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\Pilotage.exe",
+      "sha256": "3cca790089fd05c428b3b09c60bb8751adebc0a71c931d3be7b303eead839156",
+      "change": "modifié"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\preuve-boutons.txt",
+      "sha256": "7968da97ae16e9183d2e4c9779969d046f36c1243d4634b38a1e13c9342e5003",
+      "change": "modifié"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\production_failures.py",
+      "sha256": "a3a663bf9bf555b8ccf473a3531780b726b16dd2a46afd00bf6b94b35e11d600",
+      "change": "modifié"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\quiz_guards.py",
+      "sha256": "2e0aeaf026d0c951a65f1cfc861fb24f078097d2feec11644fc36f65087d60f4",
+      "change": "modifié"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\temoins\\corrompu-avc.bin",
+      "sha256": "f286215084f3e3ce70ecfc36f7591932faad15c18a7f2a3048660117512a0a57",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\test_finalisation.py",
+      "sha256": "e9d1671cc1a6b17b5cce0ae2f6fe83aa2fc8bb12fadbe96a9e7ce0a4813dcff3",
+      "change": "créé"
+    },
+    {
+      "path": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\TESTS-FINALISATION.txt",
+      "sha256": "d40638f5acc6eff9219c1d5bd244d1893ece2b5a05aad1137b842ab3f0c8c272",
+      "change": "créé"
+    }
+  ],
+  "control_states": {
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\13200ccc2a794844ab77908c1cd758cb\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\253f2c839bed4bbca3bbcc1e902d6d97\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\324082c141a44576a92bb4fa7ac68226\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\49bdf174f56446ce93c07af05c4e230a\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\4c3a9a89a03d4fe0973988346b150da2\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\50a589d75a214d8198f46abea1aea649\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\730086947a4e409a8bd7d50f18cb4db7\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\819421dda2114b189972ae9ce1488248\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\8a2c5c966a8442d39024b006a12df01b\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\8cdceb3ffcec4a429ea8127ed4274665\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\9424d1be41bf49de9e06fd9126e1473b\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\951ac223f1784b4696d209fc8ffb8534\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\992f1b364d5543d8ba51bedde3b0e9da\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\b33daa9329064a9ca5456ea4ba770ff9\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\console-locale\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\d0d2d9eca5f645ec8ea26cec4c4c1d99\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\d3cb7dd966c44cb6a575adcb2d66f7b9\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\dd48d01f153b4eb48c83de9a9a5e7bc0\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e42779167d71473ba3111e5584d0e3db\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e4a5421ee88a478c97e2f8ea4f6e4a33\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e5c0e121ae6046a28c9baae66572d92b\\simulation.sqlite": [
+      "STOP",
+      0
+    ],
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\f2ad6f767f4a4c4e8d9609f3c0c11e09\\simulation.sqlite": [
+      "STOP",
+      0
+    ]
+  },
+  "report": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\RAPPORT-FINALISATION.md",
+  "inventory": "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\PREUVES-FINALISATION.json",
+  "all_working_files": [
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\adaptive.py",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\diagnostic-ui.txt",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\0319feb375ba4307a18ecedaebd137b3\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\0319feb375ba4307a18ecedaebd137b3\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\0f4fcd5415ad47d88867048d2aff88ee\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\0f4fcd5415ad47d88867048d2aff88ee\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\13200ccc2a794844ab77908c1cd758cb\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\13200ccc2a794844ab77908c1cd758cb\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\14774672ce94486da322b6f20e27caeb\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\14774672ce94486da322b6f20e27caeb\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\15007ab60f364e749ddffc4ddbdc89de\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\15007ab60f364e749ddffc4ddbdc89de\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\253f2c839bed4bbca3bbcc1e902d6d97\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\253f2c839bed4bbca3bbcc1e902d6d97\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\253f2c839bed4bbca3bbcc1e902d6d97\\temoin.bin",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\2cc9ca1d0a404660b24fda136e54c7c8\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\2cc9ca1d0a404660b24fda136e54c7c8\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\324082c141a44576a92bb4fa7ac68226\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\324082c141a44576a92bb4fa7ac68226\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\362db97611b4488aaff9c70ede3f8258\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\362db97611b4488aaff9c70ede3f8258\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\36b0fb85b4ef433aa5af46279acbde2c\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\36b0fb85b4ef433aa5af46279acbde2c\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\3bf44d67ca1547d29aae2e9b81ef13f6\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\3bf44d67ca1547d29aae2e9b81ef13f6\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\3f75ce173d2a44598c85fec6fdd544ff\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\3f75ce173d2a44598c85fec6fdd544ff\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\47d3ddc273764be8adc30bdf4b1c4190\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\47d3ddc273764be8adc30bdf4b1c4190\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\49bdf174f56446ce93c07af05c4e230a\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\49bdf174f56446ce93c07af05c4e230a\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\4c3a9a89a03d4fe0973988346b150da2\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\4c3a9a89a03d4fe0973988346b150da2\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\4ed0a31096bc4ed9a57bfb2fe45a4f3a\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\4ed0a31096bc4ed9a57bfb2fe45a4f3a\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\50a589d75a214d8198f46abea1aea649\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\50a589d75a214d8198f46abea1aea649\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\50c016881da6413f86cb077d57f233fc\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\50c016881da6413f86cb077d57f233fc\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\58b951419cb74342ace2a299d39c2bfb\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\58b951419cb74342ace2a299d39c2bfb\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\5aa70f707de84e4e91cbf6c0b1de684f\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\5aa70f707de84e4e91cbf6c0b1de684f\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\5d03e044a281404bb986866b7999ea4d\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\5d03e044a281404bb986866b7999ea4d\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\5d48d90e7fe04e248bf63e7426d0611c\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\5d48d90e7fe04e248bf63e7426d0611c\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\62936392c5754549ae10792ec02fdba4\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\62936392c5754549ae10792ec02fdba4\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\63cae19d5e5b4b56a1a488ead500a48e\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\63cae19d5e5b4b56a1a488ead500a48e\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\6639858153aa49c1acbd14cd02fcb95f\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\6639858153aa49c1acbd14cd02fcb95f\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\730086947a4e409a8bd7d50f18cb4db7\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\730086947a4e409a8bd7d50f18cb4db7\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\734abcd3e752418dbb3d6ed2ddf2afde\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\734abcd3e752418dbb3d6ed2ddf2afde\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\7ca6a5be9424438990faa8147c5c4f43\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\7ca6a5be9424438990faa8147c5c4f43\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\819421dda2114b189972ae9ce1488248\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\819421dda2114b189972ae9ce1488248\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\8a2c5c966a8442d39024b006a12df01b\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\8a2c5c966a8442d39024b006a12df01b\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\8c82fd726df04836a08a028ffb55e005\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\8c82fd726df04836a08a028ffb55e005\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\8cccbe08bec84325a53e312f49fe4aab\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\8cccbe08bec84325a53e312f49fe4aab\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\8cdceb3ffcec4a429ea8127ed4274665\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\8cdceb3ffcec4a429ea8127ed4274665\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\8e8831e5dbb64099851b1dfc120e395f\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\8e8831e5dbb64099851b1dfc120e395f\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\90799c3eaf1b4473be53ce06005bced6\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\90799c3eaf1b4473be53ce06005bced6\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\9424d1be41bf49de9e06fd9126e1473b\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\9424d1be41bf49de9e06fd9126e1473b\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\951ac223f1784b4696d209fc8ffb8534\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\951ac223f1784b4696d209fc8ffb8534\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\95a9b28f4894438290764492461fb715\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\95a9b28f4894438290764492461fb715\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\992f1b364d5543d8ba51bedde3b0e9da\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\992f1b364d5543d8ba51bedde3b0e9da\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\997d6f26f4ed4c098558dc05a3b7c40e\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\997d6f26f4ed4c098558dc05a3b7c40e\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\9a4fe1e3366b4180ac34e70896b6c880\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\9a4fe1e3366b4180ac34e70896b6c880\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\9e5204722dac4118809b2b2ecab052e1\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\9e5204722dac4118809b2b2ecab052e1\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\a0a654b0ade64674973dba2c8d24524e\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\a0a654b0ade64674973dba2c8d24524e\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\a1330658cba0464ebc746b791edd8e53\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\a1330658cba0464ebc746b791edd8e53\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\a317531bddd04735bddc1fd314eeb37c\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\a317531bddd04735bddc1fd314eeb37c\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\a407616e13c74285bd193f3601060cab\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\a407616e13c74285bd193f3601060cab\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\a692a4b5210f4f619d199ef5cb3719be\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\a692a4b5210f4f619d199ef5cb3719be\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\a84448e71dce454c8bc43911f5bb5aef\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\a84448e71dce454c8bc43911f5bb5aef\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\a97191a2f92b4c118b72262490822e7d\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\a97191a2f92b4c118b72262490822e7d\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\aa614227aa4d471fa60a94940a762d92\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\aa614227aa4d471fa60a94940a762d92\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\ae01d6817af14f1baadf2cd1de47c0fd\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\ae01d6817af14f1baadf2cd1de47c0fd\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\ae15a04b86b444a697b11242c4a2d8a1\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\ae15a04b86b444a697b11242c4a2d8a1\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\b01f7b6fc0944c5393895779b792b1eb\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\b01f7b6fc0944c5393895779b792b1eb\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\b293edff98e04e4ebf652b4c85462457\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\b293edff98e04e4ebf652b4c85462457\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\b33daa9329064a9ca5456ea4ba770ff9\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\b33daa9329064a9ca5456ea4ba770ff9\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\b8515339408b4795ac1206db96db13d6\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\b8515339408b4795ac1206db96db13d6\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\bf18e0c9f8334110b2b3b1d60ab43331\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\bf18e0c9f8334110b2b3b1d60ab43331\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\c337536bc0854dc1a7ea800357a0329c\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\c337536bc0854dc1a7ea800357a0329c\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\c882378075ec4295930a7f854d9cc2c3\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\c882378075ec4295930a7f854d9cc2c3\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\cbef6e81d7924fdb9dc6063746bd05db\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\cbef6e81d7924fdb9dc6063746bd05db\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\cdbc78b7a53349c1961df0b324f74ee3\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\cdbc78b7a53349c1961df0b324f74ee3\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\console-locale\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\console-locale\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\d0d2d9eca5f645ec8ea26cec4c4c1d99\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\d0d2d9eca5f645ec8ea26cec4c4c1d99\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\d0d9e7634603422f867796c0382f3dc3\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\d0d9e7634603422f867796c0382f3dc3\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\d3cb7dd966c44cb6a575adcb2d66f7b9\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\d3cb7dd966c44cb6a575adcb2d66f7b9\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\d468e5e894be41f98c99e279dead05d9\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\d468e5e894be41f98c99e279dead05d9\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\d63e324b4d194bdba4414c9ed4b80c89\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\d63e324b4d194bdba4414c9ed4b80c89\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\d8433012393e4a4cb888143210a1c4a3\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\d8433012393e4a4cb888143210a1c4a3\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\dd48d01f153b4eb48c83de9a9a5e7bc0\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\dd48d01f153b4eb48c83de9a9a5e7bc0\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e3d194db89064513a9b2bf90f3734a20\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e3d194db89064513a9b2bf90f3734a20\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e42779167d71473ba3111e5584d0e3db\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e42779167d71473ba3111e5584d0e3db\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e47a2fc4043d43dd98033e5a804c5084\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e47a2fc4043d43dd98033e5a804c5084\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e4a5421ee88a478c97e2f8ea4f6e4a33\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e4a5421ee88a478c97e2f8ea4f6e4a33\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e4a5421ee88a478c97e2f8ea4f6e4a33\\temoin.bin",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e5c0e121ae6046a28c9baae66572d92b\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e5c0e121ae6046a28c9baae66572d92b\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e889994ea81b4ffb82ce0c45564ddeed\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\e889994ea81b4ffb82ce0c45564ddeed\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\eda8a732c17e43aeb8d05a2e5b9e608b\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\eda8a732c17e43aeb8d05a2e5b9e608b\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\f2ad6f767f4a4c4e8d9609f3c0c11e09\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\f2ad6f767f4a4c4e8d9609f3c0c11e09\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\f7fb0a6406dc401ebae792fa103c62ba\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\f7fb0a6406dc401ebae792fa103c62ba\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\fcc14a60c1554805944a3b09cf4f578d\\simulation.sqlite",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\essais\\fcc14a60c1554805944a3b09cf4f578d\\simulation.sqlite.owner.lock",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\h264_native.py",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\MESURE.json",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\mf_decode.py",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\owner_auth.py",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\pilot.py",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\PILOTAGE-CONFIRMATION.png",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\PILOTAGE-REFUS.png",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\PILOTAGE-STOP.png",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\Pilotage.cs",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\Pilotage.exe",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\pipe_controller.py",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\policy.json",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\preuve-boutons.txt",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\preuve-mesure.txt",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\PREUVES-FINALISATION.json",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\production_failures.py",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\quiz_guards.py",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\rest_state.py",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\stop_lab.py",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\temoins\\corrompu-avc.bin",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\temoins\\manifest.json",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\temoins\\poses\\frame-000.png",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\temoins\\poses\\frame-003.png",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\temoins\\poses\\frame-006.png",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\temoins\\poses\\frame-009.png",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\temoins\\poses\\frame-090.png",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\temoins\\poses\\frame-093.png",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\temoins\\poses\\frame-096.png",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\temoins\\poses\\frame-099.png",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\temoins\\poses\\frame-270.png",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\temoins\\poses\\frame-273.png",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\temoins\\poses\\frame-276.png",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\temoins\\poses\\frame-279.png",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\temoins\\poses\\frame-390.png",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\temoins\\poses\\frame-393.png",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\temoins\\poses\\frame-396.png",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\temoins\\poses\\frame-399.png",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\test_finalisation.py",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\test_pilot.py",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\TESTS-FINALISATION.txt",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\TESTS-PILOTAGE.txt",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\windows_meter.py",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\worker_tree.py",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\RAPPORT-FINALISATION.md",
+    "C:\\Users\\FATEN\\AppData\\Local\\Temp\\Viral-Agent-finalisation-cd689d62\\FINALISATION-ISOLEE.zip"
+  ]
+}

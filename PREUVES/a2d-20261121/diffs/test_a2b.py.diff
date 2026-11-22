@@ -1,0 +1,22 @@
+﻿diff --git a/C:/dev/viral-agent-eco-20261120/PREUVES/a2d-20261121/avant-correction-3-tests/test_a2b.py "b/C:\\dev\\viral-agent-eco-20261120\\test_a2b.py"
+index 2425e3a..6f57917 100644
+--- a/C:/dev/viral-agent-eco-20261120/PREUVES/a2d-20261121/avant-correction-3-tests/test_a2b.py
++++ "b/C:\\dev\\viral-agent-eco-20261120\\test_a2b.py"
+@@ -152,6 +152,8 @@ class Status(AB):
+             self.assertEqual(SS.main(argv, root=self.root, out=out.append), 2); self.assertIn("Usage", out[0])
+ 
+     def test_s09_readonly_anchor_b(self):
++        etat = lambda p: (p.exists(), len(list(p.rglob("*"))) if p.is_dir() else None, sorted(x.stat().st_mtime_ns for x in [p, *p.rglob("*")]) if p.exists() else None)   # A2d : existence, nombre d'éléments, dates (aucun contenu lu)
++        reel_avant = etat(anchors.REAL_B_DIR)
+         b = anchors.ReadOnlyAnchorB(self.Bpath)
+         with self.assertRaisesRegex(Blocked, "read-only"): b.write({"x": 1})
+         self.assertFalse(self.Bpath.exists())
+@@ -159,7 +161,7 @@ class Status(AB):
+         self.assertFalse(anchors.real_anchors_armed())
+         with self.assertRaisesRegex(Blocked, "read-only"): real.write({"x": 1})
+         with self.assertRaisesRegex(Blocked, "config"): anchors.ReadOnlyAnchorB(HERE / "config" / "b.json")
+-        self.assertFalse(anchors.REAL_B_DIR.exists())
++        self.assertEqual(etat(anchors.REAL_B_DIR), reel_avant)                                  # état inchangé
+         with self.assertRaises(Blocked): anchors.Anchors(b, self.C).b.write({})
+ 
+     def test_s10_tool_never_uses_engine_or_writers(self):

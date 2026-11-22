@@ -1,0 +1,21 @@
+﻿diff --git a/quiz_guards.py "b/C:\\dev\\viral-agent-eco-20261120\\quiz_guards.py"
+index 9c1b705..d89248d 100644
+--- a/quiz_guards.py
++++ "b/C:\\dev\\viral-agent-eco-20261120\\quiz_guards.py"
+@@ -92,11 +92,11 @@ def consume_once(engine,cid,attempt,manifest_hash,token,read,*,fixture=False):
+         verify=engine.gate.consume
+         action=FIXTURE_ACTION
+     else:
+-        from h264_native import require_render_authorization
+-        # The real adapter must verify an authenticated owner and consume its nonce
+-        # in the same transaction. There is deliberately no default issuer.
+-        require_render_authorization()
+-        from owner_auth import consume_real as verify
++        # A1 (B2) : real_render_enabled=false -> refus, même avec un PIN valide. Sinon, l'autorisation par PIN
++        # est vérifiée et consommée par le moteur dans CETTE transaction (nonce persistant, cadence, RAM, STOP).
++        engine.require_real_render()
++        def verify(db,token,action,epoch,body):
++            return engine.consume_render_grant(db,token,body,purpose="render",epoch=epoch)
+         action="ADMIT_REAL_GTA_TRIAL"
+     with engine.safety_tx() as db:
+         window,_=engine._window(db,cid)

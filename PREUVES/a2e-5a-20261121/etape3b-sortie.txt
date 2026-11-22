@@ -1,0 +1,6 @@
+﻿  image 0 : SHA-256 de la surface recadrée e4a9c20a9bbab847d82ab71612f35009a0f0c80f416d3b7e2f0024f7ef2c2e7b
+  image 270 : SHA-256 de la surface recadrée 9e0f7e90e3790178ec112120be249a2ddb9251f075004cc68fbf65a90fd866dd
+  image 539 : SHA-256 de la surface recadrée a3e5d0ac1e3d366c8fac55a24477d8269bb7902f3fb55209a93113d2b21381c1
+Surface décodée : 1088x1920, stride 4352 ; recadrée à 1080x1920 (ouverture géométrique)
+TOTAL : 540 images ; visuellement différentes après recadrage : 0 []
+Tuiles identiques à l'octet près sur les 16 images de pose (sur 785) : 0:0, 3:0, 6:0, 9:0, 90:0, 93:0, 96:0, 99:0, 270:0, 273:0, 276:0, 279:0, 390:0, 393:0, 396:0, 399:0

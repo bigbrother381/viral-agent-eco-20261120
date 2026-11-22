@@ -1,0 +1,11 @@
+﻿suite=08-E1-pause exit=0 lances=5 echoues=0 ignores=0 RAM_libre_avant=1220Mio RAM_libre_apres=1228Mio debut=2026-11-20T19:34:21
+test_p1_manual_pause_waits_as_retry_then_same_video_resumes (__main__.PauseDuringInterval.test_p1_manual_pause_waits_as_retry_then_same_video_resumes) ... ok
+test_p2_pause_outliving_6h_cycle_window_video_deferred_new_video_created (__main__.PauseDuringInterval.test_p2_pause_outliving_6h_cycle_window_video_deferred_new_video_created) ... ok
+test_p3_stop_during_interval_video_interrupted_for_good (__main__.PauseDuringInterval.test_p3_stop_during_interval_video_interrupted_for_good) ... ok
+test_p4_reboot_during_interval_same_as_stop (__main__.PauseDuringInterval.test_p4_reboot_during_interval_same_as_stop) ... ok
+test_p5_resource_pause_recovers_but_still_waits_2h (__main__.PauseDuringInterval.test_p5_resource_pause_recovers_but_still_waits_2h) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 28.131s
+
+OK

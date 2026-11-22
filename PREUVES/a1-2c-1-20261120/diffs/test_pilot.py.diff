@@ -1,0 +1,26 @@
+﻿diff --git "a/PREUVES\\a1-2c-1-20261120/avant/test_pilot.py" b/test_pilot.py
+index 176d5c9..165dfd4 100644
+--- "a/PREUVES\\a1-2c-1-20261120/avant/test_pilot.py"
++++ b/test_pilot.py
+@@ -25,6 +25,12 @@ class Meter:
+         if self.missing:return None
+         return Reading(self.clock.t+self.offset,self.ram,self.cpu,self.busy,self.free,self.others)
+ 
++class TestCodeUI:
++    """A1.2c-1 : interface de TEST de remise du code de secours (tests isolés uniquement)."""
++    def show_code(self,code,generation,install):
++        import recovery_code;g=recovery_code.groups(code);return g[2],g[5]
++    def info(self,text):pass
++
+ class PilotTests(unittest.TestCase):
+     def setUp(self):
+         self.root=HERE/"essais"/uuid.uuid4().hex;self.root.mkdir(parents=True)
+@@ -35,7 +41,7 @@ class PilotTests(unittest.TestCase):
+     def boot(self,create):
+         self.e=Engine(self.root,self.key,initialize=create,clock=self.clock.wall,monotonic=self.clock.tick,
+                       pin_store=self.root/"pin-de-test.json")
+-        if create:self.e.configure_owner_pin(self.pin)
++        if create:self.e.configure_owner_pin(self.pin,TestCodeUI())
+         self.p=Panel(self.e,self.m,True)
+     def tearDown(self):
+         try:self.p.stop("test-close")

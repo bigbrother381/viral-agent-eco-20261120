@@ -1,0 +1,8 @@
+﻿DETECTEE   2/2  Vérification de continuité supprimée
+DETECTEE   1/1  Recul du plus ancien ignoré
+DETECTEE   1/2  Effacement ignoré (journal vide, plus récent qui recule)
+DETECTEE   2/2  Entrées disparues conservées
+DETECTEE   1/1  Nouvel essai supprimé
+DETECTEE   2/2  Cache non vidé après erreur
+DETECTEE   2/2  Ancien cache renvoyé après échec
+BILAN : 7/7 mutations détectées

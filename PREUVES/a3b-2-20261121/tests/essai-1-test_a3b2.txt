@@ -1,0 +1,75 @@
+﻿test_t01_deleted_trigger_plus_inserted_row_refused (__main__.Declencheurs.test_t01_deleted_trigger_plus_inserted_row_refused) ... ok
+test_t02_direct_writes_refused_by_triggers (__main__.Declencheurs.test_t02_direct_writes_refused_by_triggers) ... 
+  test_t02_direct_writes_refused_by_triggers (__main__.Declencheurs.test_t02_direct_writes_refused_by_triggers) [UPDATE lot_authorization SET revoked=0] ... FAIL
+  test_t02_direct_writes_refused_by_triggers (__main__.Declencheurs.test_t02_direct_writes_refused_by_triggers) [DELETE FROM studio_fault] ... FAIL
+test_t03_row_without_anchored_event_detected (__main__.Declencheurs.test_t03_row_without_anchored_event_detected) ... ok
+test_t04_formats_pinned (__main__.Declencheurs.test_t04_formats_pinned) ... ok
+test_l01_authorized_lot_anchored_with_reserved_scenarios (__main__.Lots.test_l01_authorized_lot_anchored_with_reserved_scenarios) ... ok
+test_l02_expired_too_many_duplicate_quarantine_outside (__main__.Lots.test_l02_expired_too_many_duplicate_quarantine_outside) ... ok
+test_l03_each_place_once_and_no_41st (__main__.Lots.test_l03_each_place_once_and_no_41st) ... ok
+test_l04_repeated_and_outside_episode (__main__.Lots.test_l04_repeated_and_outside_episode) ... ok
+test_l05_stop_revokes_and_anchors (__main__.Lots.test_l05_stop_revokes_and_anchors) ... ok
+test_l06_expired_at_consumption_and_kit_unknown (__main__.Lots.test_l06_expired_at_consumption_and_kit_unknown) ... ok
+test_l07_idempotence (__main__.Lots.test_l07_idempotence) ... ok
+test_p01_kit_approved_journaled_and_anchored (__main__.Pin.test_p01_kit_approved_journaled_and_anchored) ... ok
+test_p02_pin_absent_or_wrong (__main__.Pin.test_p02_pin_absent_or_wrong) ... ok
+test_p03_expired_after_120_s (__main__.Pin.test_p03_expired_after_120_s) ... ok
+test_p04_replayed (__main__.Pin.test_p04_replayed) ... ok
+test_p05_modified_kit (__main__.Pin.test_p05_modified_kit) ... ok
+test_p06_wrong_purpose (__main__.Pin.test_p06_wrong_purpose) ... ok
+test_p07_lot_binding_covers_max_videos (__main__.Pin.test_p07_lot_binding_covers_max_videos) ... ok
+test_u01_explicit_confirmation_per_platform (__main__.Publication.test_u01_explicit_confirmation_per_platform) ... ok
+test_u02_reserved_is_not_produced (__main__.Publication.test_u02_reserved_is_not_produced) ... ok
+test_r01_rewritten_file_refused (__main__.Repertoire.test_r01_rewritten_file_refused) ... <frozen linecache>:311: DeprecationWarning: Module globals is missing a __spec__.loader
+ERROR
+test_r02_interruption_between_file_and_journal (__main__.Repertoire.test_r02_interruption_between_file_and_journal) ... ok
+test_r03_interruption_before_writing (__main__.Repertoire.test_r03_interruption_before_writing) ... ok
+test_r04_falsified_statuses (__main__.Repertoire.test_r04_falsified_statuses) ... ok
+test_r05_dates_from_engine_clock (__main__.Repertoire.test_r05_dates_from_engine_clock) ... ok
+test_r06_clock_moved_back_refused (__main__.Repertoire.test_r06_clock_moved_back_refused) ... ok
+
+======================================================================
+ERROR: test_r01_rewritten_file_refused (__main__.Repertoire.test_r01_rewritten_file_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a3b2.py", line 167, in test_r01_rewritten_file_refused
+    with self.assertRaisesRegex(Blocked, "rewritten|blocked"): self.e.add_scenarios(REP_LINES[1:2])
+                                                               ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\adaptive.py", line 411, in add_scenarios
+    return real_auth.add_scenarios(self, lines)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\real_auth.py", line 857, in add_scenarios
+    raw, _ = _repertoire_lines(engine)
+             ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\real_auth.py", line 799, in _repertoire_lines
+    return raw, F.lire_repertoire(raw)
+                ~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\dev\viral-agent-eco-20261120\studio\formats.py", line 441, in lire_repertoire
+    return [verifier_ligne_repertoire(l) for l in bytes(octets).split(b"\n")[:-1]]
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\dev\viral-agent-eco-20261120\studio\formats.py", line 420, in verifier_ligne_repertoire
+    raise Refus("famille, statut ou auteur invalide")
+studio_formats_a3b2.Refus: famille, statut ou auteur invalide
+
+======================================================================
+FAIL: test_t02_direct_writes_refused_by_triggers (__main__.Declencheurs.test_t02_direct_writes_refused_by_triggers) [UPDATE lot_authorization SET revoked=0]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a3b2.py", line 219, in test_t02_direct_writes_refused_by_triggers
+    with self.subTest(sql), self.assertRaises(sqlite3.IntegrityError): db.execute(sql)
+                            ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: IntegrityError not raised
+
+======================================================================
+FAIL: test_t02_direct_writes_refused_by_triggers (__main__.Declencheurs.test_t02_direct_writes_refused_by_triggers) [DELETE FROM studio_fault]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a3b2.py", line 219, in test_t02_direct_writes_refused_by_triggers
+    with self.subTest(sql), self.assertRaises(sqlite3.IntegrityError): db.execute(sql)
+                            ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: IntegrityError not raised
+
+----------------------------------------------------------------------
+Ran 26 tests in 48.965s
+
+FAILED (failures=2, errors=1)

@@ -1,0 +1,1 @@
+Timeout: pending=arm; STOP verrouillé; STOP GLOBAL est verrouillé. Le réarmement doit être confirmé séparément.

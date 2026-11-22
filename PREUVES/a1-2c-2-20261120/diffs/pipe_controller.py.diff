@@ -1,0 +1,18 @@
+﻿diff --git "a/PREUVES\\a1-2c-2-20261120/avant/pipe_controller.py" b/pipe_controller.py
+index 9aaa36c..9d8cba8 100644
+--- "a/PREUVES\\a1-2c-2-20261120/avant/pipe_controller.py"
++++ b/pipe_controller.py
+@@ -76,7 +76,12 @@ def main():
+     for file in root.glob("simulation.sqlite*"):
+         check_path(file)
+         if file.stat().st_nlink!=1:raise RuntimeError("unexpected journal identity")
+-    engine=Engine(root,secrets.token_bytes(32),initialize=not (root/"simulation.sqlite").exists())
++    real=None   # A1.2c-2 : mode --ui-fixture -> jamais d'ancres réelles
++    if not test:
++        import anchors
++        anchors.arm_real_anchors()          # armement explicite, mode réel uniquement
++        real=anchors.real_anchors(root.name)
++    engine=Engine(root,secrets.token_bytes(32),initialize=not (root/"simulation.sqlite").exists(),anchors=real)
+     meter=FixtureMeter() if test else WindowsMeter()
+     panel=Panel(engine,meter,test)
+     bus=Commands(engine.gate)

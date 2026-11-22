@@ -1,0 +1,5 @@
+﻿eco_config.json real_render_enabled = False
+eco_config.json diagnostic_h264_enabled = False
+eco_mode.load_flags() = {'real_render_enabled': False, 'diagnostic_h264_enabled': False}
+require_render_authorization() -> PermissionError : Real render locked
+PIN personnel configuré (config/owner_pin.json) : False

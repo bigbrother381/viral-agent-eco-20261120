@@ -1,0 +1,20 @@
+﻿suite=03-echecs exit=0 lances=14 echoues=0 ignores=0 RAM_libre_avant=1183Mio RAM_libre_apres=1192Mio debut=2026-11-20T19:30:40
+test_01_terminal_rejection_at_review_queue_and_send (__main__.ProductionFailures.test_01_terminal_rejection_at_review_queue_and_send) ... ok
+test_02_next_distinct_video_only_after_stable_resources (__main__.ProductionFailures.test_02_next_distinct_video_only_after_stable_resources) ... ok
+test_03_ram_pause_in_flight_is_not_a_failure (__main__.ProductionFailures.test_03_ram_pause_in_flight_is_not_a_failure) ... ok
+test_04_cross_20_close_diagnose_preserve_then_next_authorized_cycle (__main__.ProductionFailures.test_04_cross_20_close_diagnose_preserve_then_next_authorized_cycle) ... ok
+test_05_thirtieth_is_global_durable_even_after_window_expires (__main__.ProductionFailures.test_05_thirtieth_is_global_durable_even_after_window_expires) ... ok
+test_06_security_fault_immediate_without_spending_technical_budget (__main__.ProductionFailures.test_06_security_fault_immediate_without_spending_technical_budget) ... ok
+test_07_duplicate_events_in_parallel_before_and_after_reboot (__main__.ProductionFailures.test_07_duplicate_events_in_parallel_before_and_after_reboot) ... ok
+test_08_rolling_day_excludes_exact_boundary_then_recross_20 (__main__.ProductionFailures.test_08_rolling_day_excludes_exact_boundary_then_recross_20) ... ok
+test_09_crash_after_transaction_before_ack_and_replay (__main__.ProductionFailures.test_09_crash_after_transaction_before_ack_and_replay) ... ok
+test_10_no_extra_video_after_20_in_cycle_or_80_in_24h (__main__.ProductionFailures.test_10_no_extra_video_after_20_in_cycle_or_80_in_24h) ... ok
+test_11_failed_journal_commit_fails_closed_instead_of_advancing (__main__.ProductionFailures.test_11_failed_journal_commit_fails_closed_instead_of_advancing) ... ok
+test_12_multiple_symptoms_one_count_late_security_alert_locks_once (__main__.ProductionFailures.test_12_multiple_symptoms_one_count_late_security_alert_locks_once) ... ok
+test_13_critical_alert_with_live_tree_drains_owned_processes (__main__.ProductionFailures.test_13_critical_alert_with_live_tree_drains_owned_processes) ... ok
+test_14_untrustworthy_clock_blocks_new_cycle_immediately (__main__.ProductionFailures.test_14_untrustworthy_clock_blocks_new_cycle_immediately) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 69.714s
+
+OK

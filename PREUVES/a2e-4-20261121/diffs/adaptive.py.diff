@@ -1,0 +1,27 @@
+﻿diff --git a/PREUVES/a2e-4-20261121/avant/adaptive.py b/adaptive.py
+index 27d70b6..48c8dfd 100644
+--- a/PREUVES/a2e-4-20261121/avant/adaptive.py
++++ b/adaptive.py
+@@ -50,8 +50,8 @@ def policy(path=POLICY):
+     def integer(key, low, high):
+         if type(p.get(key)) is not int or not low <= p[key] <= high:
+             raise ValueError(key)
+-    for k, lo, hi in (("cycle_max",1,20),("day_max",1,80),("hours_between_cycles",6,24),
+-                      ("cycles_per_day",1,4),("queue_limit",1,100),("max_storage_bytes",1,10**10),
++    for k, lo, hi in (("cycle_max",1,20),("day_max",1,80),("hours_between_cycles",0,24),
++                      ("cycles_per_day",1,12),("queue_limit",1,100),("max_storage_bytes",1,10**10),   # A2e-4 : cadence = volume (Billel)
+                       ("ram_floor_bytes",768*MIB,2**60),("free_disk_floor_bytes",GIB,2**60),
+                       ("cpu_limit",1,95),("sample_max_age_seconds",1,2),
+                       ("forecast_bytes_per_video",1,2**40),("temporary_peak_bytes",1,2**40)):
+@@ -274,6 +274,11 @@ class Engine:
+         recent,last = db.execute("SELECT COUNT(*),MAX(start) FROM cycle WHERE start>?",(now-DAY,)).fetchone()
+         if recent >= self.p["cycles_per_day"] or (last is not None and now-last < self.p["hours_between_cycles"]*3600):
+             raise Blocked("cycle cadence")
++        # A2e-4 (Billel) : la cadence est un volume (0 h), MAIS une série de 20 échecs techniques (END_CYCLE) impose
++        # toujours une pause FIXE de 6 h avant tout nouveau cycle. Lecture seule ; non réglable par policy.json.
++        ended = db.execute("SELECT MAX(observed) FROM production_failure WHERE action='END_CYCLE'").fetchone()[0]
++        if ended is not None and now-ended < SIX_HOURS:
++            raise Blocked("cycle cadence after END_CYCLE: 6 h pause after 20 technical failures")
+         if db.execute("SELECT 1 FROM video WHERE task_state='RUNNING' LIMIT 1").fetchone():
+             raise Blocked("preceding worker has not drained")
+         db.execute("UPDATE video SET task_state='DEFERRED' WHERE task_state='RETRY' AND done IS NULL")

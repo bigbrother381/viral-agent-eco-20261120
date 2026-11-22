@@ -1,0 +1,13 @@
+﻿diff --git "a/PREUVES\\a1-2b-20261120/avant/test_pilot.py" b/test_pilot.py
+index f30387e..7ad8785 100644
+--- "a/PREUVES\\a1-2b-20261120/avant/test_pilot.py"
++++ b/test_pilot.py
+@@ -30,7 +30,7 @@ class PilotTests(unittest.TestCase):
+         self.root=HERE/"essais"/uuid.uuid4().hex;self.root.mkdir(parents=True)
+         self.clock=Clock();self.m=Meter(self.clock);self.key=secrets.token_bytes(32)
+         # A1.1 M2 : le réarmement exige le PIN ; PIN de TEST aléatoire, dans le dossier temporaire du test.
+-        self.pin="".join(secrets.choice("0123456789") for _ in range(8))
++        self.pin="".join(secrets.choice("0123456789") for _ in range(10))
+         self.boot(True)
+     def boot(self,create):
+         self.e=Engine(self.root,self.key,initialize=create,clock=self.clock.wall,monotonic=self.clock.tick,

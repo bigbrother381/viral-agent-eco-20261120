@@ -1,0 +1,2 @@
+﻿synthetic_worker.py 44aa9e99433da34d2fcbfb9f26f3570822bae38c47f733643f6d5ac9b9da8d7e | inventaire: [('Viral-Agent-adaptatif-mwmxorn0\\synthetic_worker.py', False), ('Viral-Agent-echecs-mwn9up7w\\synthetic_worker.py', True), ('Viral-Agent-H264-mwmyb44t\\synthetic_worker.py', False), ('Viral-Agent-repos-mwmytgag\\synthetic_worker.py', False), ('Viral-Agent-verrous-byq4a9q2\\synthetic_worker.py', True)]
+fixture_decoder_worker.py acfd47c44eb2e236a23bdcb8a61da32a3f4830e6ed4dbf392824b0db6d612219 | inventaire: [('Viral-Agent-verrous-byq4a9q2\\fixture_decoder_worker.py', True)]

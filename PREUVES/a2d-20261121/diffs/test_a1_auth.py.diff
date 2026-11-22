@@ -1,0 +1,32 @@
+﻿diff --git a/C:/dev/viral-agent-eco-20261120/PREUVES/a2d-20261121/avant-correction-3-tests/test_a1_auth.py "b/C:\\dev\\viral-agent-eco-20261120\\test_a1_auth.py"
+index e33040c..faf1423 100644
+--- a/C:/dev/viral-agent-eco-20261120/PREUVES/a2d-20261121/avant-correction-3-tests/test_a1_auth.py
++++ "b/C:\\dev\\viral-agent-eco-20261120\\test_a1_auth.py"
+@@ -116,7 +116,10 @@ class PinAndController(Base):
+ 
+     def test_t04_injected_stdin_commands_without_pin_script_launched_controller(self):
+         """Contrôleur lancé directement par un script, commandes injectées sur l'entrée : aucune autorisation."""
+-        self.assertFalse(owner_pin.DEFAULT_STORE.exists())          # aucun PIN personnel n'est configuré
++        # A2d : une configuration réelle peut exister ; son état (existence, nombre d'éléments, dates) doit rester
++        # INCHANGÉ pendant le test, sans lecture de contenu. Le contrôleur reste en mode --ui-fixture.
++        etat = lambda p: (p.exists(), len(list(p.rglob("*"))) if p.is_dir() else None, sorted(x.stat().st_mtime_ns for x in [p, *p.rglob("*")]) if p.exists() else None)
++        config_avant = etat(owner_pin.DEFAULT_STORE.parent)
+         py = sys.executable
+         proc = subprocess.Popen([py, "-IBS", "-X", "utf8", str(HERE / "pipe_controller.py"), "--ui-fixture"],
+                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+@@ -140,13 +143,14 @@ class PinAndController(Base):
+             send("authorize")                                       # sans PIN
+             send("arm")                                             # A1.1 M2 : réarmement sans PIN
+             send("arm " + WRONG)                                    # réarmement avec un PIN, aucun PIN configuré
+-            v = view(lambda v: "Aucun PIN" in v["reason"])
++            v = view(lambda v: "Aucun PIN" in v["reason"] or "fichier du PIN non enregistré" in v["reason"])
+             send("confirm " + "0" * 32)                             # confirmation inventée
+             time.sleep(1.5)
+             v = view(lambda v: True)
+             self.assertEqual(v["status"], "STOP verrouillé"); self.assertFalse(v["real_authorization"])
+             self.assertEqual(v["pending"], "")
+             send("close"); proc.wait(15)
++            self.assertEqual(etat(owner_pin.DEFAULT_STORE.parent), config_avant)   # config\ inchangé
+         finally:
+             if proc.poll() is None: proc.kill()
+             for s in (proc.stdin, proc.stdout):

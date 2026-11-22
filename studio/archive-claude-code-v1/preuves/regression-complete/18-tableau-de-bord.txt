@@ -1,0 +1,37 @@
+﻿suite=18-tableau-de-bord exit=0 lances=19 echoues=0 ignores=0 duree=17s RAM_libre_avant=473Mio RAM_libre_apres=445Mio debut=2026-11-21T13:12:04
+test_u01_open_buttons_tooltips_params_close (__main__.Interface.test_u01_open_buttons_tooltips_params_close) ... ok
+test_u02_pin_dialog_masked_never_shown (__main__.Interface.test_u02_pin_dialog_masked_never_shown) ... invalid command name "1732911819712_tick"
+    while executing
+"1732911819712_tick"
+    ("after" script)
+ok
+test_u03_responsive_during_simulated_render_and_close_resets_flag (__main__.Interface.test_u03_responsive_during_simulated_render_and_close_resets_flag) ... invalid command name "1732911957056_tick"
+    while executing
+"1732911957056_tick"
+    ("after" script)
+ok
+test_u04_library_buttons_delete_with_double_confirmation (__main__.Interface.test_u04_library_buttons_delete_with_double_confirmation) ... invalid command name "1732912022976_tick"
+    while executing
+"1732912022976_tick"
+    ("after" script)
+ok
+test_l01_approve_reject_preview_never_touch_security_journal (__main__.Library.test_l01_approve_reject_preview_never_touch_security_journal) ... ok
+test_l02_delete_double_confirmation_recycle_bin_only (__main__.Library.test_l02_delete_double_confirmation_recycle_bin_only) ... ok
+test_l03_delete_refused_on_protected_paths (__main__.Library.test_l03_delete_refused_on_protected_paths) ... ok
+test_l04_recycle_uses_shfileoperation_allowundo (__main__.Library.test_l04_recycle_uses_shfileoperation_allowundo) ... ok
+test_k01_refused_if_journal_already_owned (__main__.Lock.test_k01_refused_if_journal_already_owned) ... ok
+test_p01_progress_read_from_progress_json (__main__.Progress.test_p01_progress_read_from_progress_json) ... ok
+test_p02_encoder_writes_progress_every_10_frames (__main__.Progress.test_p02_encoder_writes_progress_every_10_frames) ... ok
+test_p03_checkpoint_counts_match_h264_native (__main__.Progress.test_p03_checkpoint_counts_match_h264_native) ... ok
+test_t01_full_path_flag_true_only_during_render_then_false (__main__.Start.test_t01_full_path_flag_true_only_during_render_then_false) ... ok
+test_t02_wrong_rearm_pin_flag_never_true (__main__.Start.test_t02_wrong_rearm_pin_flag_never_true) ... ok
+test_t03_precheck_refusal_before_any_pin (__main__.Start.test_t03_precheck_refusal_before_any_pin) ... ok
+test_t04_only_one_render_at_a_time (__main__.Start.test_t04_only_one_render_at_a_time) ... ok
+test_x01_no_suite_calls_dashboard_main_and_no_network (__main__.Static.test_x01_no_suite_calls_dashboard_main_and_no_network) ... ok
+test_s01_stop_at_each_step (__main__.Stop.test_s01_stop_at_each_step) ... ok
+test_s02_stop_always_available_when_idle (__main__.Stop.test_s02_stop_always_available_when_idle) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 16.342s
+
+OK

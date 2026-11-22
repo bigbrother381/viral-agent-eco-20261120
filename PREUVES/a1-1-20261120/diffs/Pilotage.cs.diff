@@ -1,0 +1,50 @@
+﻿diff --git a/Pilotage.cs "b/C:\\dev\\viral-agent-eco-20261120\\Pilotage.cs"
+index 12097ee..3696201 100644
+--- a/Pilotage.cs
++++ "b/C:\\dev\\viral-agent-eco-20261120\\Pilotage.cs"
+@@ -26,7 +26,7 @@ sealed class Dashboard : Form {
+     readonly string folder=AppDomain.CurrentDomain.BaseDirectory;
+     readonly JavaScriptSerializer json=new JavaScriptSerializer();
+     readonly Panel banner=new Panel(),statusBox=new Panel(),actions=new Panel(),detail=new Panel(),confirmBar=new Panel();
+-    readonly Label state,reason,ram,source,cycle,done,errors,ask,confirmLabel;
++    readonly Label state,reason,ram,source,cycle,done,errors,ask,confirmLabel,secLabel;
+     readonly CommandButton start,pause,stop,arm,yes,no,authorize;
+     readonly TextBox pinBox=new TextBox();   // A1 : saisie masquée du PIN, jamais affichée ni conservée par l'interface
+     readonly System.Windows.Forms.Timer watchdog=new System.Windows.Forms.Timer();
+@@ -43,6 +43,10 @@ sealed class Dashboard : Form {
+         banner.BackColor=Dark; Place(this,banner,0,0,774,82,true);
+         Label title=TextBox("Pilotage local",23,White,true); Place(banner,title,24,6,365,43,false);
+         Place(banner,TextBox("VIRAL AGENT",9,Color.FromArgb(181,210,197),true),27,51,175,18,false);
++        // A1.1 H1 d : « PIN configuré le … ; rendu réel … » et incidents du fichier du PIN (aucune valeur secrète).
++        secLabel=TextBox("Sécurité : lecture…",8,Color.FromArgb(181,210,197),false);
++        secLabel.TextAlign=ContentAlignment.MiddleRight;Place(banner,secLabel,250,56,500,20,false);
++        secLabel.Anchor=AnchorStyles.Top|AnchorStyles.Right;secLabel.AccessibleName="État de sécurité";
+         Label sim=TextBox("Contrôleur fictif",11,White,false);
+         sim.TextAlign=ContentAlignment.MiddleRight; Place(banner,sim,530,22,216,32,false); sim.Anchor=AnchorStyles.Top|AnchorStyles.Right;
+ 
+@@ -82,7 +86,10 @@ sealed class Dashboard : Form {
+         yes=new CommandButton("Confirmer",Green,White);Place(confirmBar,yes,460,18,128,40,false);
+         no=new CommandButton("Annuler",White,Ink);Place(confirmBar,no,596,18,116,40,false);
+         yes.Anchor=no.Anchor=AnchorStyles.Top|AnchorStyles.Right;confirmBar.Visible=false;
+-        start.Click+=(s,e)=>Send("start");pause.Click+=(s,e)=>Send("pause");arm.Click+=(s,e)=>Send("arm");
++        start.Click+=(s,e)=>Send("start");pause.Click+=(s,e)=>Send("pause");
++        arm.Click+=(s,e)=>{string v=pinBox.Text;pinBox.Clear();   // A1.1 M2 : réarmement avec PIN, vérifié par le moteur
++            if(!ValidPin(v)){reason.Text="Réarmement : saisissez le PIN (6 à 12 chiffres). Rien n’a été envoyé.";v=null;return;}
++            Send("arm "+v);v=null;};
+         no.Click+=(s,e)=>{confirmBar.Hide();Send("cancel");};
+         yes.Click+=(s,e)=>{string id=challenge;challenge="";yes.Enabled=false;if(id!="")Send("confirm "+id);};
+         authorize.Click+=(s,e)=>{string v=pinBox.Text;pinBox.Clear();
+@@ -168,7 +175,12 @@ sealed class Dashboard : Form {
+             start.BackColor=start.Enabled?Green:Pale;
+             if(!start.Enabled && kind=="" && Get(r,"admission_reason")!="")reason.Text=Get(r,"admission_reason");
+             pause.Enabled=status=="Simulation en cours";yes.Enabled=kind!="";confirmBar.Visible=kind!="";
+-            authorize.Enabled=pinBox.Enabled=kind=="" && status!="STOP verrouillé" && status!="Indisponible";
++            pinBox.Enabled=kind=="" && status!="Indisponible";
++            authorize.Enabled=pinBox.Enabled && status!="STOP verrouillé";
++            if(r.ContainsKey("security")){secLabel.Text=Get(r,"security");
++                bool inc=r.ContainsKey("security_incident") && r["security_incident"] is bool && (bool)r["security_incident"];
++                secLabel.ForeColor=inc?Color.FromArgb(255,190,180):Color.FromArgb(181,210,197);
++                if(inc)reason.Text="INCIDENT DE SÉCURITÉ : "+Get(r,"security");}
+             ask.Text=kind=="arm"?"Réarmer le contrôleur fictif ?":"Démarrer une simulation ?";
+             confirmLabel.Text=kind=="arm"?"Le démarrage restera manuel.":("Une tentative · "+Get(r,"seconds")+" s pour confirmer");
+         }catch(Exception){Lost("État du contrôleur illisible. Le démarrage est bloqué.");Send("stop");}

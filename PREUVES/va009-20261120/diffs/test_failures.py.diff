@@ -1,0 +1,27 @@
+﻿diff --git a/test_failures.py.AVANT "b/C:\\dev\\viral-agent-eco-20261120\\test_failures.py"
+index cb8f66d..6e19a1a 100644
+--- a/test_failures.py.AVANT
++++ "b/C:\\dev\\viral-agent-eco-20261120\\test_failures.py"
+@@ -105,8 +105,20 @@ class ProductionFailures(unittest.TestCase):
+             waits.append(sec);self.clock.t+=sec;self.ram=2*GIB
+         with patch.object(adaptive,"FixtureTree",side_effect=choose):
+             cid,done=self.e.run_cycle(read_sensor,wait_next=wait_ready)
+-        self.assertEqual((done,len(launches),sum(waits),self.count()),(2,3,120,1))
+-        self.assertEqual([r["task_state"] for r in self.rows("SELECT task_state FROM video WHERE cycle=? ORDER BY id",(cid,))],
++        # VA-009 (decision Billel) : la tentative admise puis echouee consomme l'intervalle de 2 h ;
++        # run_cycle attend toujours des ressources stables (120 s) puis s'arrete au lieu d'enchainer.
++        self.assertEqual((done,len(launches),sum(waits),self.count()),(0,1,120,1))
++        self.assertEqual(self.one("SELECT closed FROM cycle WHERE id=?",(cid,)),1)
++        first=self.one("SELECT folder FROM render_attempt")
++        self.assertEqual(self.one("SELECT attempt FROM start_cadence"),first)
++        # Les videos distinctes suivantes : nouveau cycle (6 h), puis 2 h entre deux admissions.
++        self.clock.t+=SIX_HOURS;cid2=self.e.new_cycle()
++        with patch.object(adaptive,"FixtureTree",side_effect=choose):
++            self.e.run_one(cid2,self.sample,"short")
++            with self.assertRaisesRegex(Blocked,"start cadence"):self.e.run_one(cid2,self.sample,"short")
++            self.clock.t+=7200
++            self.e.run_one(cid2,self.sample,"short")
++        self.assertEqual([r["task_state"] for r in self.rows("SELECT task_state FROM video WHERE cycle IN (?,?) ORDER BY id",(cid,cid2))],
+                          ["FAILED_TECHNICAL","SIMULATED_COMPLETE","SIMULATED_COMPLETE"])
+         self.assertEqual(self.one("SELECT COUNT(DISTINCT task) FROM render_attempt"),3)
+ 

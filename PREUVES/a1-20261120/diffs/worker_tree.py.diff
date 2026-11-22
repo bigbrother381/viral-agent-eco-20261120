@@ -1,0 +1,76 @@
+﻿diff --git a/worker_tree.py "b/C:\\dev\\viral-agent-eco-20261120\\worker_tree.py"
+index b095b8e..4a3fa60 100644
+--- a/worker_tree.py
++++ "b/C:\\dev\\viral-agent-eco-20261120\\worker_tree.py"
+@@ -88,10 +88,70 @@ def study_activity():
+         finally:
+             close(token)
+ 
++# --- VA-014 : tickets de lancement (phase A1) -------------------------------------------------------------
++# FixtureTree ne lance plus rien sans un ticket à usage unique, lié au dossier et au mode, valable peu de temps.
++# Modes RÉELS (lancent encode-block-puzzle.py) : ticket « engine » délivré par le moteur pendant une admission.
++# Ticket « test » : strictement limité aux modes fictifs. Protège contre les erreurs, pas contre un attaquant
++# (tout code Python du même processus peut appeler engine_ticket).
++import re as _re
++import secrets as _secrets
++import threading as _threading
++REAL_MODES = frozenset({"h264-render-once", "h264-validate-output", "h264-check", "h264-stubborn-child"})
++TICKET_TTL_SECONDS = 30.0
++SINGLE_USE = True
++_tickets = {}
++_tickets_lock = _threading.Lock()
++_now = time.monotonic
++
++class LaunchTicket:
++    __slots__ = ("id",)
++    def __init__(self, ticket_id):
++        self.id = ticket_id
++    def __repr__(self):
++        return "LaunchTicket(<masqué>)"
++
++def _issue(folder, mode, scope, reference):
++    tid = _secrets.token_hex(16)
++    with _tickets_lock:
++        _tickets[tid] = dict(folder=str(Path(folder).resolve()), mode=mode, scope=scope, ref=reference,
++                             until=_now() + TICKET_TTL_SECONDS)
++    return LaunchTicket(tid)
++
++def engine_ticket(folder, mode, attempt):
++    """Délivré par adaptive.Engine pendant une admission (tentative déjà enregistrée)."""
++    if not isinstance(attempt, str) or not _re.fullmatch(r"[0-9a-f]{32}", attempt):
++        raise ValueError("attempt identity required")
++    return _issue(folder, mode, "engine", attempt)
++
++def test_ticket(folder, mode):
++    """Pour les tests : modes fictifs uniquement."""
++    if mode in REAL_MODES:
++        raise ValueError("test ticket refused for a real mode")
++    return _issue(folder, mode, "test", "test")
++
++def _rec_ok(r): return r is not None
++TICKET_CHECKS = [
++    ("issued", lambda r, folder, mode: _rec_ok(r)),
++    ("folder", lambda r, folder, mode: _rec_ok(r) and r["folder"] == str(Path(folder).resolve())),
++    ("mode",   lambda r, folder, mode: _rec_ok(r) and r["mode"] == mode),
++    ("fresh",  lambda r, folder, mode: _rec_ok(r) and _now() < r["until"]),
++    ("scope",  lambda r, folder, mode: _rec_ok(r) and (mode not in REAL_MODES or r["scope"] == "engine")),
++]
++
++def redeem(ticket, folder, mode):
++    if not isinstance(ticket, LaunchTicket):
++        raise PermissionError("launch ticket required")
++    with _tickets_lock:
++        rec = _tickets.pop(ticket.id, None) if SINGLE_USE else _tickets.get(ticket.id)
++    for name, check in TICKET_CHECKS:
++        if not check(rec, folder, mode):
++            raise PermissionError("launch ticket refused: " + name)
++
+ class FixtureTree:
+-    def __init__(self, folder, mode):
++    def __init__(self, folder, mode, ticket=None):
+         if mode not in ("cooperative", "unresponsive", "short", "fault-exit", "fault-incomplete", "fault-security", "h264-render-once", "h264-validate-output", "h264-check-decode-fixture", "h264-check", "h264-stubborn-child"):
+             raise ValueError("Unknown fixture")
++        redeem(ticket, folder, mode)   # VA-014 : avant toute création de job ou de processus
+         self.folder = folder
+         self.process = None
+         self.job = ok(new_job(None, None))

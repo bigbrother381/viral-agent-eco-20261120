@@ -1,0 +1,18 @@
+﻿diff --git "a/C:\\dev\\Viral-Agent-finalisation-cd689d62\\pilot.py" "b/C:\\dev\\viral-agent-eco-20261120\\pilot.py"
+index 0066a81..62f1374 100644
+--- "a/C:\\dev\\Viral-Agent-finalisation-cd689d62\\pilot.py"
++++ "b/C:\\dev\\viral-agent-eco-20261120\\pilot.py"
+@@ -94,9 +94,12 @@ class Panel:
+                 self.e.permit(db)
+                 db.execute("SAVEPOINT preview")
+                 try:
+-                    row=db.execute("SELECT id,start FROM cycle WHERE closed=0 ORDER BY id DESC LIMIT 1").fetchone()
++                    row=db.execute("SELECT id,start,cap FROM cycle WHERE closed=0 ORDER BY id DESC LIMIT 1").fetchone()
+                     if row and self.e.now(db)<row["start"]+21600:
+                         cid=row["id"]
++                        # Same cap rule as prepare() and Engine.observe(), evaluated before the budget preview.
++                        if db.execute("SELECT COUNT(*) FROM video WHERE cycle=? AND done IS NOT NULL",(cid,)).fetchone()[0]>=row["cap"]:
++                            raise Blocked("cycle cap reached")
+                         phase=db.execute("SELECT phase FROM resource_state WHERE cycle=?",(cid,)).fetchone()
+                         if not phase or phase[0] not in ("READY","REPRISE"):
+                             raise Blocked("awaiting stable resources")

@@ -1,0 +1,14 @@
+﻿diff --git a/pilot.py.AVANT "b/C:\\dev\\viral-agent-eco-20261120\\pilot.py"
+index 5248ee0..67e16dd 100644
+--- a/pilot.py.AVANT
++++ "b/C:\\dev\\viral-agent-eco-20261120\\pilot.py"
+@@ -46,7 +46,8 @@ REASONS = {
+     "expired or malformed authorization": "L’autorisation est périmée ou invalide.",
+     "Real render locked": "Le rendu réel est verrouillé.",
+     "start cadence": "Mode économique : deux heures minimum entre deux démarrages admis.",
+-    "start cadence timestamp inconsistent": "Horodatage de cadence incohérent. Démarrage bloqué jusqu’à vérification."
++    "start cadence timestamp inconsistent": "Horodatage de cadence incohérent. Démarrage bloqué jusqu’à vérification.",
++    "start cadence awaiting verification": "Incident d’horloge ou de cadence : démarrage bloqué jusqu’à vérification explicite du propriétaire."
+ }
+ 
+ class Panel:

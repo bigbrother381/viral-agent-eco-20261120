@@ -1,0 +1,105 @@
+﻿diff --git a/adaptive.py.AVANT "b/C:\\dev\\viral-agent-eco-20261120\\adaptive.py"
+index ed0e589..10638ac 100644
+--- a/adaptive.py.AVANT
++++ "b/C:\\dev\\viral-agent-eco-20261120\\adaptive.py"
+@@ -18,6 +18,8 @@ import eco_mode as eco
+ 
+ CADENCE_DDL = """CREATE TABLE IF NOT EXISTS start_cadence(
+     id INTEGER PRIMARY KEY CHECK(id=1), last_start INTEGER NOT NULL, attempt TEXT NOT NULL)"""
++CADENCE_FAULT_DDL = """CREATE TABLE IF NOT EXISTS cadence_fault(
++    id INTEGER PRIMARY KEY, at INTEGER, reason TEXT NOT NULL, cleared INTEGER NOT NULL DEFAULT 0)"""
+ 
+ GIB = 1024**3
+ DAY = 86400
+@@ -97,6 +99,7 @@ class Engine:
+         self.p = policy(config)
+         self.clock = clock
+         self.tick = monotonic
++        self._cadence_fault = None
+         self.root = Path(root).resolve(strict=True)
+         if self.root.parent != Path(__file__).resolve().parent/"essais":
+             raise ValueError("Isolated study directory required")
+@@ -112,6 +115,7 @@ class Engine:
+                 quiz.install_completion_guards(db)
+                 eco.initialize(db)
+                 db.execute(CADENCE_DDL)
++                db.execute(CADENCE_FAULT_DDL)
+                 rest.interrupt_all(db,"controller startup")
+                 # At most one live render attempt in the whole store (one video at a time).
+                 db.execute("CREATE UNIQUE INDEX IF NOT EXISTS one_running_attempt ON render_attempt(state) WHERE state='RUNNING'")
+@@ -155,6 +159,7 @@ class Engine:
+             raise rest.Critical("clock unknown")
+         now = int(v)
+         if now < db.execute("SELECT last FROM clock_guard").fetchone()[0]:
++            self._cadence_fault = "clock moved back"   # persisted by lock_incident, cleared only by verify_cadence
+             raise rest.Critical("clock moved back")
+         db.execute("UPDATE clock_guard SET last=?",(now,))
+         return now
+@@ -162,22 +167,43 @@ class Engine:
+     def cadence_check(self, db, now):
+         """Refuse a new admission less than min_start_interval_seconds after the last admitted one.
+         A stored start later than the trusted clock is an inconsistency: critical, no start until verified."""
++        if db.execute("SELECT 1 FROM cadence_fault WHERE cleared=0 LIMIT 1").fetchone():
++            raise Blocked("start cadence awaiting verification")
+         row = db.execute("SELECT last_start FROM start_cadence WHERE id=1").fetchone()
+         if row is None:
+             return
+         last = row[0]
+         if type(last) is not int or last <= 0 or last > now:
++            self._cadence_fault = "start cadence timestamp inconsistent"
+             raise rest.Critical("start cadence timestamp inconsistent")
+         if now - last < self.p["min_start_interval_seconds"]:
+             raise Blocked("start cadence")
+ 
+     def cadence_admit(self, db, attempt):
+-        """Called inside the admission transaction: an admitted attempt counts, a refused one never does."""
++        """Central admission control, called inside the admission transaction of EVERY start path
++        (panel/consume_once, real route/consume_once, run_one/run_cycle/_run_one). STOP, trusted clock,
++        consistent cadence stamp. An admitted attempt counts; a refused one rolls back and never counts."""
++        self.permit(db)
+         now = self.now(db)
+         self.cadence_check(db, now)
+         db.execute("INSERT OR REPLACE INTO start_cadence(id,last_start,attempt) VALUES(1,?,?)", (now, attempt))
+         self.gate.log(db, "eco-cadence", self.gate.state(db)[1], "START_ADMITTED", detail=attempt)
+ 
++    def verify_cadence(self, token):
++        """Explicit owner verification after a clock or cadence-stamp incident. Only while STOPped.
++        Clears the durable fault and restarts the 2 h interval from now (conservative)."""
++        with self.gate.tx() as db:
++            state, epoch = self.gate.state(db)
++            if state != "STOP":
++                raise Blocked("cadence verification requires STOP")
++            if not db.execute("SELECT 1 FROM cadence_fault WHERE cleared=0").fetchone():
++                raise Blocked("no cadence fault to verify")
++            owner = self.gate.consume(db, token, "VERIFY_CADENCE", epoch, {"restart_jobs": False})
++            now = self.now(db)
++            db.execute("UPDATE cadence_fault SET cleared=1 WHERE cleared=0")
++            db.execute("INSERT OR REPLACE INTO start_cadence(id,last_start,attempt) VALUES(1,?,'verification')", (now,))
++            self.gate.log(db, owner, epoch, "CADENCE_VERIFIED")
++
+     @contextmanager
+     def safety_tx(self):
+         try:
+@@ -437,6 +463,11 @@ class Engine:
+             self.gate.stop("incident")
+             with self.gate.tx() as db:
+                 rest.interrupt_all(db,reason)
++                if self._cadence_fault:
++                    # Durable: survives reboot and the passing of time; only verify_cadence clears it.
++                    db.execute("INSERT INTO cadence_fault(at,reason) VALUES((SELECT last FROM clock_guard),?)",
++                               (self._cadence_fault,))
++                    self._cadence_fault = None
+         except Blocked:
+             # If the store is unreadable, the local latch stays set and boot always requires STOP.
+             pass
+@@ -464,6 +495,10 @@ class Engine:
+                 quiz.consume_once(self,cid,attempt,quiz.MANIFEST_SHA,token,reading)
+             # Commit the attempt identity before any OS process can exist.
+             with self.gate.tx() as db:
++                if not real:
++                    # VA-009: synthetic starts pass the same central admission (the real route already did,
++                    # in consume_once). Before reserve(): any refusal rolls back the whole transaction.
++                    self.cadence_admit(db,folder.name)
+                 ticket=self.reserve(db,cid,self.sample(reading))
+                 failures.link_item(db,ticket)
+                 db.execute("INSERT INTO render_attempt(task,folder,state,reason) VALUES(?,?,'RUNNING','')",(ticket,folder.name))

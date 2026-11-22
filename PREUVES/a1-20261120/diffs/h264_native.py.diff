@@ -1,0 +1,20 @@
+﻿diff --git a/h264_native.py "b/C:\\dev\\viral-agent-eco-20261120\\h264_native.py"
+index cc847e7..14845c8 100644
+--- a/h264_native.py
++++ "b/C:\\dev\\viral-agent-eco-20261120\\h264_native.py"
+@@ -117,9 +117,12 @@ def inspect_pipeline(stack,allow_negotiation,checkpoint):
+     stack.enter_context(sink_writer("memory-only.mp4",byte_stream,outtype,intype,checkpoint))
+     return native_subtype,count,True
+ 
+-def require_render_authorization():
+-    # No issuer of a real, single-use Billel approval is installed in this study.
+-    raise PermissionError("Real render locked")
++def require_render_authorization(settings=None):
++    """A1 : refuse tant que real_render_enabled est false (valeur par défaut), même avec un PIN valide.
++    Même si l'indicateur devenait vrai, l'autorisation par PIN reste vérifiée par le moteur (real_auth.consume)."""
++    import eco_mode
++    if not eco_mode.load_flags(settings)["real_render_enabled"]:
++        raise PermissionError("Real render locked")
+ 
+ def encode_original_frames(frames,output,checkpoint):
+     """Dormant real pipeline; production cannot be reached in this study."""

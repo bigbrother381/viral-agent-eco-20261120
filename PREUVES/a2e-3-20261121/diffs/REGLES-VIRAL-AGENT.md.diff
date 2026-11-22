@@ -1,0 +1,20 @@
+﻿diff --git "a/PREUVES\\a2e-3-20261121/avant/REGLES-VIRAL-AGENT.md" b/REGLES-VIRAL-AGENT.md
+index 9e25abe..ba3d607 100644
+--- "a/PREUVES\\a2e-3-20261121/avant/REGLES-VIRAL-AGENT.md"
++++ b/REGLES-VIRAL-AGENT.md
+@@ -23,8 +23,13 @@ règles propre à VIRAL AGENT, et non dans C:\dev\CLAUDE.md.
+ ## Mode économique (provisoire)
+ 
+ - Une vidéo à la fois, file séquentielle, aucun démarrage automatique.
+-- Au moins 7 200 s entre deux tentatives admises (policy.json `min_start_interval_seconds`).
+-  Cette valeur ne change qu'après des mesures réelles et une nouvelle autorisation de Billel.
++- Au moins 300 s entre deux tentatives admises (policy.json `min_start_interval_seconds`), décision de Billel du
++  21/11/2026 (A2e-3, auparavant 7 200 s). L'anti-rejeu ne dépend pas de ce délai : il repose sur les autorisations à
++  usage unique (PIN, 120 s). Cette valeur ne change qu'avec une nouvelle autorisation de Billel.
++- Ressources (A2e-3, décision de Billel du 21/11/2026) : avant lancement, refus si RAM < 768 Mio, CPU >= 95 % sur une
++  fenêtre stable, espace libre < 1 Gio + prévision + pic temporaire, ou autre encodeur actif ; pendant l'encodage,
++  aucun arrêt pour la charge CPU ni l'activité disque, arrêt propre si RAM < 300 Mio (seuil PROVISOIRE), réserve
++  disque entamée, erreur d'écriture, autre encodeur, STOP. L'activité disque n'est jamais un motif de refus.
+ - Profil figé : 1080 × 1920, 30 i/s, 18 s, 540 images.
+ - Sortie provisoire : C:\dev\viral-agent-eco-20261120\output (simulation uniquement).
+   Billel choisira le SSD et la destination des vraies vidéos.

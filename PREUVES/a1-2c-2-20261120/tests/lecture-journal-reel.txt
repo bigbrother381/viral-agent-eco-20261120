@@ -1,0 +1,10 @@
+﻿date: 2026-11-20T23:20:14
+wevtutil gli (avant) : numberOfLogRecords: 41883
+lecture reussie : True
+enregistrements analyses : 41883
+entrees ViralAgent trouvees : 0
+duree : 2.59 s
+memoire du processus : 18 Mio avant, 22 Mio apres, pic 39 Mio
+arme apres lecture : False
+RAM libre systeme : 501 Mio avant, 490 Mio apres
+wevtutil gli (apres) : numberOfLogRecords: 41883

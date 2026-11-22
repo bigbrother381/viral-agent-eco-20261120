@@ -1,0 +1,26 @@
+﻿suite=17-A2e3-eco-performance exit=0 lances=20 echoues=0 ignores=0 duree=9.3s RAM_libre_avant=476Mio RAM_libre_apres=473Mio debut=2026-11-21T13:11:55
+test_c01_cpu (__main__.Checked.test_c01_cpu) ... ok
+test_c02_cpu_stable_window_not_an_isolated_peak (__main__.Checked.test_c02_cpu_stable_window_not_an_isolated_peak) ... ok
+test_c03_disk_activity_never_refused (__main__.Checked.test_c03_disk_activity_never_refused) ... ok
+test_c04_ram (__main__.Checked.test_c04_ram) ... ok
+test_c05_disk_space_reserve (__main__.Checked.test_c05_disk_space_reserve) ... ok
+test_c06_other_encoder_and_telemetry_unchanged (__main__.Checked.test_c06_other_encoder_and_telemetry_unchanged) ... ok
+test_n01_checkpoint_encoding_phase (__main__.Encoder.test_n01_checkpoint_encoding_phase) ... ok
+test_n02_checkpoint_disk_reserve_and_stop_signal (__main__.Encoder.test_n02_checkpoint_disk_reserve_and_stop_signal) ... ok
+test_n03_allocation_failure_clean_stop (__main__.Encoder.test_n03_allocation_failure_clean_stop) ... ok
+test_n04_write_error_still_stops_same_classification (__main__.Encoder.test_n04_write_error_still_stops_same_classification) ... ok
+test_n05_engine_classifies_resource_exit_as_technical (__main__.Encoder.test_n05_engine_classifies_resource_exit_as_technical) ... ok
+test_e01_cpu_disk_and_ram_400_continue_ram_250_stops_cleanly (__main__.Encoding.test_e01_cpu_disk_and_ram_400_continue_ram_250_stops_cleanly) ... ok
+test_e02_disk_reserve_threatened_during_encoding_stops (__main__.Encoding.test_e02_disk_reserve_threatened_during_encoding_stops) ... ok
+test_e03_min_ram_recorded_on_success (__main__.Encoding.test_e03_min_ram_recorded_on_success) ... ok
+test_e04_interval_300s_and_clock_back (__main__.Encoding.test_e04_interval_300s_and_clock_back) ... ok
+test_l01_allocation_cause_displayed_flag_reset (__main__.LauncherCauses.test_l01_allocation_cause_displayed_flag_reset) ... ok
+test_l02_success_shows_min_ram (__main__.LauncherCauses.test_l02_success_shows_min_ram) ... ok
+test_l03_engine_cause_displayed (__main__.LauncherCauses.test_l03_engine_cause_displayed) ... ok
+test_k01_new_values_and_validator (__main__.Policy.test_k01_new_values_and_validator) ... ok
+test_a01_replayed_token_refused_even_after_5_minutes (__main__.Replay.test_a01_replayed_token_refused_even_after_5_minutes) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 8.581s
+
+OK

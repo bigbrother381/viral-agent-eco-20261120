@@ -1,0 +1,6 @@
+﻿console-locale SHA : 0dd44fe60b1459ba7788a2b9d706063104f051a91291be3a8a76103bbc5b04f7
+console-locale contenu (noms) : approved-frames, simulation.sqlite, simulation.sqlite.owner.lock
+approved-frames : 16 fichiers ; SHA combine : 90b75141b770f586acc6f77407e8b8844dbf114d8d105c01146634a6df91240b
+MANIFESTE.json : 3ac1d901329ed9c2b2ed9f8845d1f484023232fe243673f74829ad0b4924aada
+config\ : 1 element(s) ; cree 2026-11-21T01:44:22 ; modifie 2026-11-21T01:44:22
+LOCALAPPDATA\ViralAgent : 2 element(s) ; cree 2026-11-21T01:44:22 ; modifie 2026-11-21T01:44:22

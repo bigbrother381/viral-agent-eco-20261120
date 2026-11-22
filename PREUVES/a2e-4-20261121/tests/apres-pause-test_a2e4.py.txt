@@ -1,0 +1,24 @@
+﻿test_c01_two_cycles_back_to_back_without_waiting (__main__.Cadence.test_c01_two_cycles_back_to_back_without_waiting) ... ok
+test_c02_twelve_per_day_then_thirteenth_refused (__main__.Cadence.test_c02_twelve_per_day_then_thirteenth_refused) ... ok
+test_c03_hour_gap_rule_still_in_code (__main__.Cadence.test_c03_hour_gap_rule_still_in_code) ... ok
+test_c04_quotas_unchanged (__main__.Cadence.test_c04_quotas_unchanged) ... ok
+test_h01_two_trials_five_minutes_apart (__main__.Chained.test_h01_two_trials_five_minutes_apart) ... ok
+test_r01_previous_epoch_cycle_unusable_after_stop_and_rearm (__main__.CycleReuse.test_r01_previous_epoch_cycle_unusable_after_stop_and_rearm) ... ok
+test_r02_interrupted_cycle_closed_by_stop_and_counted_in_cycles_per_day (__main__.CycleReuse.test_r02_interrupted_cycle_closed_by_stop_and_counted_in_cycles_per_day) ... ok
+test_r03_render_once_unchanged (__main__.CycleReuse.test_r03_render_once_unchanged) ... ok
+test_r04_epoch_alone_still_refuses_a_reopened_old_cycle (__main__.CycleReuse.test_r04_epoch_alone_still_refuses_a_reopened_old_cycle) ... ok
+test_e01_six_hour_pause_after_end_cycle (__main__.EndCyclePause.test_e01_six_hour_pause_after_end_cycle) ... ok
+test_e02_fewer_failures_no_pause (__main__.EndCyclePause.test_e02_fewer_failures_no_pause) ... ok
+test_e03_pause_not_configurable (__main__.EndCyclePause.test_e03_pause_not_configurable) ... ok
+test_i01_true_and_lock_free_becomes_false (__main__.StartupFlag.test_i01_true_and_lock_free_becomes_false) ... ok
+test_i02_true_and_lock_taken_untouched (__main__.StartupFlag.test_i02_true_and_lock_taken_untouched) ... ok
+test_i03_false_untouched (__main__.StartupFlag.test_i03_false_untouched) ... ok
+test_i04_main_uses_it_and_shows_message (__main__.StartupFlag.test_i04_main_uses_it_and_shows_message) ... ok
+test_v01_bounds (__main__.Validator.test_v01_bounds) ... ok
+test_v02_other_limits_still_refused (__main__.Validator.test_v02_other_limits_still_refused) ... ok
+test_v03_policy_file_values (__main__.Validator.test_v03_policy_file_values) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 5.694s
+
+OK

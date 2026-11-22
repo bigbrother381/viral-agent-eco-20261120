@@ -1,0 +1,21 @@
+﻿diff --git a/C:/dev/viral-agent-eco-20261120/PREUVES/a2d-20261121/avant-correction-3-tests/test_a1_2c2.py "b/C:\\dev\\viral-agent-eco-20261120\\test_a1_2c2.py"
+index 1b0cb24..d6c0556 100644
+--- a/C:/dev/viral-agent-eco-20261120/PREUVES/a2d-20261121/avant-correction-3-tests/test_a1_2c2.py
++++ "b/C:\\dev\\viral-agent-eco-20261120\\test_a1_2c2.py"
+@@ -188,13 +188,14 @@ class RealAnchors(unittest.TestCase):
+             with patch.object(anchors, "REAL_B_AUTHORIZED", False):
+                 with self.assertRaisesRegex(Blocked, "REAL_B_AUTHORIZED"): anchors.real_anchors("console-locale")
+     def test_r02_same_real_anchors_no_write(self):
+-        before = anchors.REAL_B_DIR.exists()
++        etat = lambda p: (p.exists(), len(list(p.rglob("*"))) if p.is_dir() else None, sorted(x.stat().st_mtime_ns for x in [p, *p.rglob("*")]) if p.exists() else None)   # A2d : existence, nombre d'éléments, dates (aucun contenu lu)
++        before = etat(anchors.REAL_B_DIR)
+         with Armed():
+             a1, a2 = anchors.real_anchors("console-locale"), anchors.real_anchors("console-locale")
+         expected = Path(os.environ["LOCALAPPDATA"]) / "ViralAgent" / "console-locale" / "anchor-b.json"
+         self.assertEqual(a1.b.path, expected.resolve()); self.assertEqual(a1.b.path, a2.b.path)
+         self.assertIsInstance(a1.c, EL.WindowsEventLog); self.assertIsInstance(a2.c, EL.WindowsEventLog)
+-        self.assertEqual(anchors.REAL_B_DIR.exists(), before); self.assertFalse(before)       # rien créé
++        self.assertEqual(etat(anchors.REAL_B_DIR), before)                                     # état inchangé
+         self.assertFalse(anchors.real_anchors_armed())
+     def test_r03_main_functions_wired_statically(self):
+         cp = (HERE / "configure_pin.py").read_text(encoding="utf-8")

@@ -1,0 +1,13 @@
+﻿diff --git a/rest_state.py.AVANT "b/C:\\dev\\viral-agent-eco-20261120\\rest_state.py"
+index 012d380..26527d6 100644
+--- a/rest_state.py.AVANT
++++ "b/C:\\dev\\viral-agent-eco-20261120\\rest_state.py"
+@@ -28,6 +28,8 @@ def interrupt_all(db, reason):
+     db.execute("UPDATE video SET task_state='INTERRUPTED' WHERE done IS NULL AND task_state IN ('RUNNING','RETRY','QUEUED')")
+     db.execute("UPDATE resource_state SET phase='STOP',reason=? WHERE phase IN ('READY','PAUSE','REPRISE')",(reason,))
+     db.execute("UPDATE cycle SET closed=1 WHERE closed=0")
++    import eco_mode
++    eco_mode.requeue_running(db)
+ 
+ class ResourcePause(Blocked):
+     """Recoverable after stable measurements in the same authorized cycle."""

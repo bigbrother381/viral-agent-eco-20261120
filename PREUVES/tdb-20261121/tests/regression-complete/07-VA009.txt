@@ -1,0 +1,18 @@
+﻿suite=07-VA009 exit=0 lances=12 echoues=0 ignores=0 duree=5.8s RAM_libre_avant=590Mio RAM_libre_apres=596Mio debut=2026-11-21T06:01:03
+test_v00_fake_worker_only_no_real_process (__main__.EnginePaths.test_v00_fake_worker_only_no_real_process) ... ok
+test_v01_run_one_admission_consumes_interval (__main__.EnginePaths.test_v01_run_one_admission_consumes_interval) ... ok
+test_v02_admitted_then_failed_consumes_interval (__main__.EnginePaths.test_v02_admitted_then_failed_consumes_interval) ... ok
+test_v03_refusals_before_admission_do_not_consume (__main__.EnginePaths.test_v03_refusals_before_admission_do_not_consume) ... ok
+test_v04_run_cycle_no_chained_starts (__main__.EnginePaths.test_v04_run_cycle_no_chained_starts) ... ok
+test_v05_failure_in_run_cycle_no_chained_retry (__main__.EnginePaths.test_v05_failure_in_run_cycle_no_chained_retry) ... ok
+test_v06_no_parallel_production (__main__.EnginePaths.test_v06_no_parallel_production) ... ok
+test_v07_lock_persists_after_interruption_and_reboot (__main__.EnginePaths.test_v07_lock_persists_after_interruption_and_reboot) ... ok
+test_v08_clock_back_blocks_until_verified (__main__.EnginePaths.test_v08_clock_back_blocks_until_verified) ... ok
+test_v09_inconsistent_cadence_timestamp_blocks_until_verified (__main__.EnginePaths.test_v09_inconsistent_cadence_timestamp_blocks_until_verified) ... ok
+test_v10_real_route_stays_locked_and_untouched (__main__.EnginePaths.test_v10_real_route_stays_locked_and_untouched) ... ok
+test_v11_verification_restarts_interval (__main__.EnginePaths.test_v11_verification_restarts_interval) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 4.616s
+
+OK

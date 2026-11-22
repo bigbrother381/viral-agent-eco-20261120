@@ -1,0 +1,44 @@
+﻿diff --git "a/PREUVES\\a2e-3-20261121/avant/tests/test_e1_pause.py" b/test_e1_pause.py
+index 9aa65ae..4d61727 100644
+--- "a/PREUVES\\a2e-3-20261121/avant/tests/test_e1_pause.py"
++++ b/test_e1_pause.py
+@@ -9,7 +9,7 @@ import test_pilot as fixture
+ import eco_mode as eco
+ 
+ GIB=fixture.GIB
+-H2=7200
++H2=300   # A2e-3 : délai entre tentatives admises (décision de Billel du 21/11/2026)
+ 
+ class PauseDuringInterval(unittest.TestCase):
+     def setUp(self):
+@@ -29,10 +29,10 @@ class PauseDuringInterval(unittest.TestCase):
+         self.assertEqual(c.n("SELECT state FROM render_attempt WHERE folder=?",(first,)),"INTERRUPTED")
+         self.assertEqual([q[2] for q in self.queue()],["QUEUED"])          # remise en tête de file
+         self.assertEqual(c.p.snapshot()["status"],"En pause")
+-        for _ in range(11):c.clock.t+=600;c.command("tick")                 # 1 h 50 : rien ne repart seul
++        for _ in range(5):c.clock.t+=50;c.command("tick")                  # 250 s (< H2) : rien ne repart seul
+         self.assertIsNone(c.p.active);self.assertEqual(self.video(task)[1],"RETRY")
+         self.assertIn("deux heures",c.command("start")["reason"])
+-        c.clock.t+=H2-6600
++        c.clock.t+=H2-250
+         view=c.confirm("start")
+         self.assertEqual(view["status"],"Simulation en cours")
+         self.assertEqual(c.p.active[1],task)                                # MÊME vidéo (même ligne video)
+@@ -42,7 +42,7 @@ class PauseDuringInterval(unittest.TestCase):
+ 
+     def test_p2_pause_outliving_6h_cycle_window_video_deferred_new_video_created(self):
+         c=self.c;c.running();cid,task,_,_=c.p.active
+-        c.m.ram=GIB-1;self.assertEqual(c.command("tick")["status"],"En pause")   # pause ressources
++        c.m.ram=250*2**20;self.assertEqual(c.command("tick")["status"],"En pause")   # pause ressources (A2e-3 : < 300 Mio)
+         for _ in range(70):c.clock.t+=300;c.command("tick")                     # RAM basse pendant ~5 h 50
+         self.assertEqual(self.video(task)[1],"RETRY")
+         c.m.ram=2*GIB;c.clock.t+=600;c.command("tick")                         # fenêtre de 6 h dépassée
+@@ -73,7 +73,7 @@ class PauseDuringInterval(unittest.TestCase):
+ 
+     def test_p5_resource_pause_recovers_but_still_waits_2h(self):
+         c=self.c;c.running();cid,task,_,_=c.p.active
+-        c.m.ram=GIB-1;c.command("tick")
++        c.m.ram=250*2**20;c.command("tick")   # A2e-3 : < 300 Mio pendant l'encodage
+         c.m.ram=2*GIB
+         for _ in range(30):c.clock.t+=5;c.command("tick")                  # ressources stables, phase REPRISE
+         self.assertEqual(c.n("SELECT phase FROM resource_state WHERE cycle=?",(cid,)),"REPRISE")

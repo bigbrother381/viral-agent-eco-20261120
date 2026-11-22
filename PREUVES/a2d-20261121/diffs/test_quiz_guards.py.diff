@@ -1,0 +1,20 @@
+﻿diff --git "a/PREUVES\\a2d-20261121/avant/test_quiz_guards.py" b/test_quiz_guards.py
+index 265d1d0..74121a2 100644
+--- "a/PREUVES\\a2d-20261121/avant/test_quiz_guards.py"
++++ b/test_quiz_guards.py
+@@ -312,10 +312,14 @@ class Admission(unittest.TestCase):
+             tree.close()
+ 
+     def test_25_production_decoder_worker_rejects_unapproved_inputs(self):
++        import worker_tree
+         from worker_tree import FixtureTree
+         folder=self.root/uuid.uuid4().hex;folder.mkdir()
+         (folder/"one-shot-trial").touch()
+-        tree=FixtureTree(folder,"h264-validate-output")
++        # A2d (plan A1.2a § 8) : garanties VA-014 conservées, puis ticket « engine » lié au dossier unique du test.
++        with self.assertRaises(ValueError):worker_tree.test_ticket(folder,"h264-validate-output")
++        with self.assertRaisesRegex(PermissionError,"required"):FixtureTree(folder,"h264-validate-output")
++        tree=FixtureTree(folder,"h264-validate-output",ticket=worker_tree.engine_ticket(folder,"h264-validate-output",folder.name))
+         try:
+             deadline=time.monotonic()+8
+             while tree.count() and time.monotonic()<deadline:time.sleep(.02)

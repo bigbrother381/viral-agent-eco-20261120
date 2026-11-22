@@ -1,0 +1,26 @@
+﻿DETECTEE   2/2  Contrôle nommé « anchors » retiré de CHECKS (consommation)
+DETECTEE   1/1  « anchors » retiré de verify_owner_pin
+DETECTEE   1/1  « anchors » retiré de real_auth.issue
+DETECTEE   1/1  « anchors » retiré de rearm
+DETECTEE   1/1  « anchors » retiré de inspect_h264
+DETECTEE   1/1  « anchors » retiré de reset-lock
+DETECTEE   1/1  « anchors » retiré de cadence_admit
+DETECTEE   1/1  « anchors » retiré du démarrage du moteur
+DETECTEE   3/3  « anchors » retiré de _check_set_allowed (R3)
+DETECTEE   2/1  Ordre inversé : journal avant l'attente dans B et C
+DETECTEE   2/1  Ordre inversé : confirmation B et C avant le journal
+DETECTEE   5/2  Réconciliation au démarrage retirée
+DETECTEE   2/2  Comparaison de génération de l'acquittement retirée
+DETECTEE   1/1  Retour en arrière non détecté
+DETECTEE   1/1  Référence à deux sources retirée (fausse entrée C suffit)
+DETECTEE   1/1  Essai de reprise non réservé avant scrypt
+DETECTEE   1/1  Délais progressifs supprimés (toujours 15 min)
+DETECTEE   1/1  Délai de 900 s entre start et finish retiré
+DETECTEE   1/1  Expiration de la demande retirée
+DETECTEE   2/2  Liaison de la demande (rejeu, étrangère) retirée
+DETECTEE   1/1  Action intermédiaire sans annulation
+DETECTEE   1/1  Indicateurs non remis à false après reprise
+DETECTEE   1/1  PIN de 6 chiffres accepté à la création
+DETECTEE   1/1  Faute de frappe comptée (contrôle retiré)
+DETECTEE   1/1  Recopie des groupes 3 et 6 non vérifiée
+BILAN : 25/25 mutations détectées

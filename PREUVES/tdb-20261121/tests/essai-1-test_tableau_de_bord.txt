@@ -1,0 +1,119 @@
+﻿test_u01_open_buttons_tooltips_params_close (__main__.Interface.test_u01_open_buttons_tooltips_params_close) ... ok
+test_u02_pin_dialog_masked_never_shown (__main__.Interface.test_u02_pin_dialog_masked_never_shown) ... invalid command name "2568887418304_tick"
+    while executing
+"2568887418304_tick"
+    ("after" script)
+FAIL
+test_u03_responsive_during_simulated_render_and_close_resets_flag (__main__.Interface.test_u03_responsive_during_simulated_render_and_close_resets_flag) ... Exception in thread Thread-8 (_run):
+Traceback (most recent call last):
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\threading.py", line 1219, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\threading.py", line 1161, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\tableau_de_bord.py", line 172, in _run
+    on_done(code)
+    ~~~~~~~^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\tableau_de_bord.py", line 510, in <lambda>
+    if self.centre.start(self.ask_pin, on_done=lambda code: self.root.after(0, self.refresh_tables)):
+                                                            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\tkinter\__init__.py", line 906, in after
+    name = self._register(callit)
+  File "C:\Users\FATEN\AppData\Local\Python\pythoncore-3.15-64\Lib\tkinter\__init__.py", line 1757, in _register
+    self.tk.createcommand(name, f)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+RuntimeError: main thread is not in main loop
+ok
+test_u04_library_buttons_delete_with_double_confirmation (__main__.Interface.test_u04_library_buttons_delete_with_double_confirmation) ... invalid command name "2568893933952_tick"
+    while executing
+"2568893933952_tick"
+    ("after" script)
+FAIL
+test_u04_library_buttons_delete_with_double_confirmation (__main__.Interface.test_u04_library_buttons_delete_with_double_confirmation) ... FAIL
+test_l01_approve_reject_preview_never_touch_security_journal (__main__.Library.test_l01_approve_reject_preview_never_touch_security_journal) ... FAIL
+test_l02_delete_double_confirmation_recycle_bin_only (__main__.Library.test_l02_delete_double_confirmation_recycle_bin_only) ... FAIL
+test_l03_delete_refused_on_protected_paths (__main__.Library.test_l03_delete_refused_on_protected_paths) ... FAIL
+test_l04_recycle_uses_shfileoperation_allowundo (__main__.Library.test_l04_recycle_uses_shfileoperation_allowundo) ... ok
+test_k01_refused_if_journal_already_owned (__main__.Lock.test_k01_refused_if_journal_already_owned) ... ok
+test_p01_progress_read_from_progress_json (__main__.Progress.test_p01_progress_read_from_progress_json) ... ok
+test_p02_encoder_writes_progress_every_10_frames (__main__.Progress.test_p02_encoder_writes_progress_every_10_frames) ... ok
+test_p03_checkpoint_counts_match_h264_native (__main__.Progress.test_p03_checkpoint_counts_match_h264_native) ... ok
+test_t01_full_path_flag_true_only_during_render_then_false (__main__.Start.test_t01_full_path_flag_true_only_during_render_then_false) ... ok
+test_t02_wrong_rearm_pin_flag_never_true (__main__.Start.test_t02_wrong_rearm_pin_flag_never_true) ... ok
+test_t03_precheck_refusal_before_any_pin (__main__.Start.test_t03_precheck_refusal_before_any_pin) ... ok
+test_t04_only_one_render_at_a_time (__main__.Start.test_t04_only_one_render_at_a_time) ... ok
+test_x01_no_suite_calls_dashboard_main_and_no_network (__main__.Static.test_x01_no_suite_calls_dashboard_main_and_no_network) ... ok
+test_s01_stop_at_each_step (__main__.Stop.test_s01_stop_at_each_step) ... ok
+test_s02_stop_always_available_when_idle (__main__.Stop.test_s02_stop_always_available_when_idle) ... ok
+
+======================================================================
+FAIL: test_u02_pin_dialog_masked_never_shown (__main__.Interface.test_u02_pin_dialog_masked_never_shown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_tableau_de_bord.py", line 211, in test_u02_pin_dialog_masked_never_shown
+    self.assertEqual(slot["pin"], TEST_PIN); self.assertTrue(slot["done"].is_set())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != '8288961024'
+
+======================================================================
+FAIL: test_u04_library_buttons_delete_with_double_confirmation (__main__.Interface.test_u04_library_buttons_delete_with_double_confirmation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_tableau_de_bord.py", line 240, in test_u04_library_buttons_delete_with_double_confirmation
+    self.assertEqual(self.recycled, []); self.assertIn("PermissionError", self.texts())
+                                         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'PermissionError' not found in "Sélectionnez d'abord une vidéo de la bibliothèque."
+
+======================================================================
+FAIL: test_u04_library_buttons_delete_with_double_confirmation (__main__.Interface.test_u04_library_buttons_delete_with_double_confirmation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a1_2b.py", line 80, in tearDown
+    try: super().tearDown()
+         ~~~~~~~~~~~~~~~~^^
+  File "C:\dev\viral-agent-eco-20261120\test_a1_auth.py", line 60, in tearDown
+    self.assertFalse(list(self.root.rglob("*.mp4")))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [WindowsPath('C:/dev/viral-agent-eco-20261120/essais/c64c73730494493f8c02f8584ac832e4/540c20079a1c49898a102f9301761b04/trial.mp4')] is not false
+
+======================================================================
+FAIL: test_l01_approve_reject_preview_never_touch_security_journal (__main__.Library.test_l01_approve_reject_preview_never_touch_security_journal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a1_2b.py", line 80, in tearDown
+    try: super().tearDown()
+         ~~~~~~~~~~~~~~~~^^
+  File "C:\dev\viral-agent-eco-20261120\test_a1_auth.py", line 60, in tearDown
+    self.assertFalse(list(self.root.rglob("*.mp4")))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [WindowsPath('C:/dev/viral-agent-eco-20261120/essais/e0d227135cca481a9aa6efe7caefaeee/b9713b303a8f449c8e2e05ce15061223/trial.mp4')] is not false
+
+======================================================================
+FAIL: test_l02_delete_double_confirmation_recycle_bin_only (__main__.Library.test_l02_delete_double_confirmation_recycle_bin_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a1_2b.py", line 80, in tearDown
+    try: super().tearDown()
+         ~~~~~~~~~~~~~~~~^^
+  File "C:\dev\viral-agent-eco-20261120\test_a1_auth.py", line 60, in tearDown
+    self.assertFalse(list(self.root.rglob("*.mp4")))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [WindowsPath('C:/dev/viral-agent-eco-20261120/essais/4a145952779b412f8f54d5043875b2be/98f77be432a246f4beb53026cc99491f/trial.mp4')] is not false
+
+======================================================================
+FAIL: test_l03_delete_refused_on_protected_paths (__main__.Library.test_l03_delete_refused_on_protected_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_a1_2b.py", line 80, in tearDown
+    try: super().tearDown()
+         ~~~~~~~~~~~~~~~~^^
+  File "C:\dev\viral-agent-eco-20261120\test_a1_auth.py", line 60, in tearDown
+    self.assertFalse(list(self.root.rglob("*.mp4")))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [WindowsPath('C:/dev/viral-agent-eco-20261120/essais/cf7a2344f22b4aeb92392c73b5a681c0/d894548ba66a43dba76027caabf70fdf/trial.mp4')] is not false
+
+----------------------------------------------------------------------
+Ran 19 tests in 18.395s
+
+FAILED (failures=6)

@@ -1,0 +1,15 @@
+﻿suite=01-pilotage exit=0 lances=18 echoues=0 ignores=0 duree=14.5s RAM_libre_avant=623Mio RAM_libre_apres=561Mio debut=2026-11-21T00:32:01
+suite=02-finalisation exit=0 lances=11 echoues=0 ignores=0 duree=8.5s RAM_libre_avant=561Mio RAM_libre_apres=597Mio debut=2026-11-21T00:32:15
+suite=03-echecs exit=0 lances=14 echoues=0 ignores=0 duree=11.1s RAM_libre_avant=598Mio RAM_libre_apres=588Mio debut=2026-11-21T00:32:24
+suite=04-verrous-sans-test25 exit=0 lances=25 echoues=0 ignores=0 duree=5.5s RAM_libre_avant=588Mio RAM_libre_apres=576Mio debut=2026-11-21T00:32:35
+suite=05-correction-VA001 exit=0 lances=2 echoues=0 ignores=0 duree=2.4s RAM_libre_avant=574Mio RAM_libre_apres=586Mio debut=2026-11-21T00:32:41
+suite=06-mode-economique exit=0 lances=20 echoues=0 ignores=0 duree=19.2s RAM_libre_avant=586Mio RAM_libre_apres=592Mio debut=2026-11-21T00:32:43
+suite=07-VA009 exit=0 lances=12 echoues=0 ignores=0 duree=5.2s RAM_libre_avant=593Mio RAM_libre_apres=587Mio debut=2026-11-21T00:33:02
+suite=08-E1-pause exit=0 lances=5 echoues=0 ignores=0 duree=7.1s RAM_libre_avant=587Mio RAM_libre_apres=579Mio debut=2026-11-21T00:33:08
+suite=09-A1-autorisation exit=0 lances=24 echoues=0 ignores=0 duree=20.1s RAM_libre_avant=581Mio RAM_libre_apres=585Mio debut=2026-11-21T00:33:15
+suite=10-A1-1-durcissement exit=0 lances=13 echoues=0 ignores=0 duree=10.1s RAM_libre_avant=585Mio RAM_libre_apres=591Mio debut=2026-11-21T00:33:35
+suite=11-A1-2b-reprise exit=0 lances=47 echoues=0 ignores=0 duree=46.1s RAM_libre_avant=591Mio RAM_libre_apres=593Mio debut=2026-11-21T00:33:45
+suite=12-A1-2c1-corrections exit=0 lances=19 echoues=0 ignores=0 duree=38.6s RAM_libre_avant=593Mio RAM_libre_apres=583Mio debut=2026-11-21T00:34:31
+suite=13-A1-2c2-ancres-reelles exit=0 lances=14 echoues=0 ignores=0 duree=2.8s RAM_libre_avant=584Mio RAM_libre_apres=577Mio debut=2026-11-21T00:35:10
+suite=14-A1-2c3-cache-ancre-C exit=0 lances=17 echoues=0 ignores=0 duree=4.9s RAM_libre_avant=579Mio RAM_libre_apres=586Mio debut=2026-11-21T00:35:13
+suite=15-A2b-security-status exit=0 lances=10 echoues=0 ignores=0 duree=4.7s RAM_libre_avant=571Mio RAM_libre_apres=576Mio debut=2026-11-21T00:35:18

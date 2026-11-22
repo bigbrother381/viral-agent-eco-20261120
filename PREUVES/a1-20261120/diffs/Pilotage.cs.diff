@@ -1,0 +1,70 @@
+﻿diff --git a/Pilotage.cs "b/C:\\dev\\viral-agent-eco-20261120\\Pilotage.cs"
+index c52b610..12097ee 100644
+--- a/Pilotage.cs
++++ "b/C:\\dev\\viral-agent-eco-20261120\\Pilotage.cs"
+@@ -27,7 +27,8 @@ sealed class Dashboard : Form {
+     readonly JavaScriptSerializer json=new JavaScriptSerializer();
+     readonly Panel banner=new Panel(),statusBox=new Panel(),actions=new Panel(),detail=new Panel(),confirmBar=new Panel();
+     readonly Label state,reason,ram,source,cycle,done,errors,ask,confirmLabel;
+-    readonly CommandButton start,pause,stop,arm,yes,no;
++    readonly CommandButton start,pause,stop,arm,yes,no,authorize;
++    readonly TextBox pinBox=new TextBox();   // A1 : saisie masquée du PIN, jamais affichée ni conservée par l'interface
+     readonly System.Windows.Forms.Timer watchdog=new System.Windows.Forms.Timer();
+     Process backend;
+     DateTime last=DateTime.MinValue;
+@@ -69,6 +70,12 @@ sealed class Dashboard : Form {
+         pause=new CommandButton("PAUSE",Pale,Ink);Place(actions,pause,222,0,139,44,false);
+         stop=new CommandButton("STOP GLOBAL",Red,White);Place(actions,stop,522,0,204,44,false);
+         stop.Anchor=AnchorStyles.Top|AnchorStyles.Right;
++        // A1 (B2) : le moteur vérifie le PIN ; l'interface n'est jamais une preuve d'identité.
++        pinBox.UseSystemPasswordChar=true;pinBox.MaxLength=12;pinBox.ShortcutsEnabled=false;
++        pinBox.AccessibleName="PIN propriétaire";pinBox.Font=new Font("Segoe UI",12);
++        Place(actions,pinBox,370,8,72,30,false);
++        authorize=new CommandButton("Autoriser",Pale,Ink);Place(actions,authorize,448,0,68,44,false);
++        authorize.Font=new Font("Segoe UI",8,FontStyle.Bold);
+         confirmBar.BackColor=Color.FromArgb(227,237,232);Place(this,confirmBar,24,433,726,76,true);
+         ask=TextBox("",11,Ink,true);Place(confirmBar,ask,13,6,380,27,false);
+         confirmLabel=TextBox("",9,Muted,false);Place(confirmBar,confirmLabel,14,34,380,30,false);
+@@ -78,16 +85,25 @@ sealed class Dashboard : Form {
+         start.Click+=(s,e)=>Send("start");pause.Click+=(s,e)=>Send("pause");arm.Click+=(s,e)=>Send("arm");
+         no.Click+=(s,e)=>{confirmBar.Hide();Send("cancel");};
+         yes.Click+=(s,e)=>{string id=challenge;challenge="";yes.Enabled=false;if(id!="")Send("confirm "+id);};
++        authorize.Click+=(s,e)=>{string v=pinBox.Text;pinBox.Clear();
++            if(!ValidPin(v)){reason.Text="PIN : 6 à 12 chiffres. Rien n’a été envoyé.";v=null;return;}
++            Send("authorize "+v);v=null;};   // un seul envoi, par le tube anonyme ; jamais en argument de commande
+         stop.Click+=(s,e)=>{stopInTransit=true;challenge="";confirmBar.Hide();start.Enabled=arm.Enabled=yes.Enabled=false;
++                             pinBox.Clear();authorize.Enabled=pinBox.Enabled=false;
+                              state.Text="Arrêt demandé";reason.Text="Vérification du verrou persistant…";Send("stop");};
+         KeyPreview=true;
+         KeyDown+=(s,e)=>{if(e.KeyCode==Keys.Escape && challenge!=""){Send("cancel");e.Handled=true;}};
+-        start.Enabled=pause.Enabled=arm.Enabled=false;
++        start.Enabled=pause.Enabled=arm.Enabled=authorize.Enabled=pinBox.Enabled=false;
+         CreateControl();var forceHandle=Handle;
+         watchdog.Interval=1000;watchdog.Tick+=(s,e)=>{if(!closing && last!=DateTime.MinValue && (DateTime.UtcNow-last).TotalSeconds>5 && !disconnected){
+             Lost("Le contrôleur ne répond plus. Un STOP a été demandé.");Send("stop");}};
+         Launch(fixture);watchdog.Start();
+     }
++    static bool ValidPin(string v){
++        if(v==null || v.Length<6 || v.Length>12)return false;
++        foreach(char ch in v)if(ch<'0' || ch>'9')return false;
++        return true;
++    }
+     static Label TextBox(string text,float pt,Color color,bool bold){
+         return new Label{Text=text,Font=new Font("Segoe UI",pt,bold?FontStyle.Bold:FontStyle.Regular),ForeColor=color,
+             AutoSize=false,TextAlign=ContentAlignment.MiddleLeft,UseMnemonic=false,BackColor=Color.Transparent};
+@@ -121,6 +137,7 @@ sealed class Dashboard : Form {
+     void Lost(string message){
+         disconnected=true;challenge="";confirmBar.Hide();
+         start.Enabled=pause.Enabled=arm.Enabled=yes.Enabled=false;
++        pinBox.Clear();authorize.Enabled=pinBox.Enabled=false;
+         state.Text="Indisponible";state.ForeColor=Red;reason.Text=message;
+         ram.Text=cycle.Text=errors.Text="—";done.Text="État inconnu";source.Text="Mesure indisponible";
+     }
+@@ -151,6 +168,7 @@ sealed class Dashboard : Form {
+             start.BackColor=start.Enabled?Green:Pale;
+             if(!start.Enabled && kind=="" && Get(r,"admission_reason")!="")reason.Text=Get(r,"admission_reason");
+             pause.Enabled=status=="Simulation en cours";yes.Enabled=kind!="";confirmBar.Visible=kind!="";
++            authorize.Enabled=pinBox.Enabled=kind=="" && status!="STOP verrouillé" && status!="Indisponible";
+             ask.Text=kind=="arm"?"Réarmer le contrôleur fictif ?":"Démarrer une simulation ?";
+             confirmLabel.Text=kind=="arm"?"Le démarrage restera manuel.":("Une tentative · "+Get(r,"seconds")+" s pour confirmer");
+         }catch(Exception){Lost("État du contrôleur illisible. Le démarrage est bloqué.");Send("stop");}

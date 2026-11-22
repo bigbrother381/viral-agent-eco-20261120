@@ -1,0 +1,82 @@
+﻿diff --git a/pilot.py "b/C:\\dev\\viral-agent-eco-20261120\\pilot.py"
+index 67e16dd..6b60841 100644
+--- a/pilot.py
++++ "b/C:\\dev\\viral-agent-eco-20261120\\pilot.py"
+@@ -47,7 +47,11 @@ REASONS = {
+     "Real render locked": "Le rendu réel est verrouillé.",
+     "start cadence": "Mode économique : deux heures minimum entre deux démarrages admis.",
+     "start cadence timestamp inconsistent": "Horodatage de cadence incohérent. Démarrage bloqué jusqu’à vérification.",
+-    "start cadence awaiting verification": "Incident d’horloge ou de cadence : démarrage bloqué jusqu’à vérification explicite du propriétaire."
++    "start cadence awaiting verification": "Incident d’horloge ou de cadence : démarrage bloqué jusqu’à vérification explicite du propriétaire.",
++    "owner PIN not configured": "Aucun PIN propriétaire configuré. Autorisation refusée.",
++    "owner PIN invalid": "PIN incorrect. Autorisation refusée.",
++    "owner PIN locked": "PIN bloqué après 3 erreurs. Réarmement uniquement par Billel avec l’outil local, après un délai.",
++    "no open cycle for authorization": "Aucun cycle ouvert : l’autorisation doit viser une tentative précise."
+ }
+ 
+ class Panel:
+@@ -56,6 +60,7 @@ class Panel:
+         self.simulated_metrics = simulated_metrics
+         self.pending = self.active = self.slot = None
+         self.manual_pause = False
++        self.real_grant = None   # A1 : (tentative, jeton) en mémoire uniquement ; jamais affiché ni journalisé
+         self.reason = "Le banc s’ouvre en STOP. Réarmez-le pour préparer une simulation."
+         self.reason_id = "boot"
+         self.serial = 0
+@@ -151,7 +156,8 @@ class Panel:
+                     source=("RAM simulée" if self.simulated_metrics else "Mesure Windows"),
+                     pending=(challenge["kind"] if challenge else ""),challenge=(challenge["id"] if challenge else ""),
+                     seconds=(max(0,math.ceil(challenge["until"]-self.e.tick())) if challenge else 0),
+-                    progress=(min(100,int(100*(self.e.tick()-self.active[3])/18)) if self.active else 0))
++                    progress=(min(100,int(100*(self.e.tick()-self.active[3])/18)) if self.active else 0),
++                    real_authorization=(self.real_grant is not None))
+ 
+     def release(self):
+         if self.slot:
+@@ -159,9 +165,27 @@ class Panel:
+             lock.__exit__(None,None,None)
+         self.active=None
+ 
++    def authorize(self, pin):
++        """A1 : un PIN pour UNE autorisation, vérifiée par le moteur. Le rendu réel reste refusé (real_render_enabled)."""
++        self.real_grant=None
++        state,epoch,cid,*_=self.state()
++        if state!="RUN" or self.e.gate.latched.is_set():raise Blocked("STOP latch")
++        if cid is None:raise Blocked("no open cycle for authorization")
++        token,attempt=self.e.issue_render_grant(pin,cid=cid,manifest=quiz.MANIFEST_SHA)
++        pin=None
++        self.real_grant=(attempt,token)
++        enabled=False
++        try:
++            self.e.require_real_render();enabled=True
++        except PermissionError:
++            pass
++        self.note("authorized","Autorisation propriétaire accordée pour une tentative (usage unique, quelques minutes)."
++                  +("" if enabled else " Rendu réel désactivé : elle ne pourra pas servir."))
++
+     def stop(self, actor="operator-fixture"):
+         self.e.gate.latched.set()
+         self.pending=None
++        self.real_grant=None
+         self.release()
+         self.e.stop(actor)
+         self.manual_pause=False
+@@ -169,6 +193,7 @@ class Panel:
+ 
+     def incident(self):
+         self.pending=None
++        self.real_grant=None
+         self.release()
+         self.e.lock_incident("pilotage: état incertain")
+         self.note("incident","État du contrôleur ou du journal incertain. Le démarrage est bloqué.")
+@@ -306,6 +331,10 @@ class Panel:
+                 self.pending=None
+                 self.note("cancel","Confirmation annulée.")
+             elif action=="tick":self.tick()
++            elif action=="authorize":
++                pin,identifier=identifier,""   # le PIN ne sert qu'ici ; il n'apparaît dans aucun message
++                self.authorize(pin)
++                pin=None
+             else:raise Blocked("Commande inconnue.")
+         except rest.Critical:
+             self.incident()

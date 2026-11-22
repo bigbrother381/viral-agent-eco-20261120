@@ -1,0 +1,116 @@
+﻿suite=06-mode-economique exit=1 lances=20 echoues=9 ignores=0 duree=17.8s RAM_libre_avant=373Mio RAM_libre_apres=371Mio debut=2026-11-21T05:25:57
+test_c01_repeated_start_clicks_one_admission (__main__.Cadence.test_c01_repeated_start_clicks_one_admission) ... ok
+test_c02_simulated_restart_no_auto_start_state_kept (__main__.Cadence.test_c02_simulated_restart_no_auto_start_state_kept) ... ok
+test_c03_clock_moving_back_blocks_and_locks (__main__.Cadence.test_c03_clock_moving_back_blocks_and_locks) ... ok
+test_c04_inconsistent_timestamp_blocks_until_verified (__main__.Cadence.test_c04_inconsistent_timestamp_blocks_until_verified) ... ok
+test_c05_interval_not_elapsed_refused (__main__.Cadence.test_c05_interval_not_elapsed_refused) ... FAIL
+test_c06_interval_elapsed_allowed_only_if_other_conditions (__main__.Cadence.test_c06_interval_elapsed_allowed_only_if_other_conditions) ... FAIL
+test_c07_admitted_then_failed_counts (__main__.Cadence.test_c07_admitted_then_failed_counts) ... FAIL
+test_c08_refused_before_admission_does_not_count (__main__.Cadence.test_c08_refused_before_admission_does_not_count) ... FAIL
+test_c09_no_parallel_production (__main__.Cadence.test_c09_no_parallel_production) ... ok
+test_c10_lock_persists_after_interruption (__main__.Cadence.test_c10_lock_persists_after_interruption) ... FAIL
+test_c11_policy_cannot_lower_interval (__main__.Cadence.test_c11_policy_cannot_lower_interval) ... FAIL
+test_f01_simulation_never_complete_and_fake_complete_refused (__main__.FakeComplete.test_f01_simulation_never_complete_and_fake_complete_refused) ... ok
+test_f02_fake_file_is_not_a_valid_mp4 (__main__.FakeComplete.test_f02_fake_file_is_not_a_valid_mp4) ... ok
+test_r01_ram_floor_boundary (__main__.RamAndRearm.test_r01_ram_floor_boundary) ... FAIL
+test_r02_rearm_needs_125_gib_stable_60s_and_120s_after_pause (__main__.RamAndRearm.test_r02_rearm_needs_125_gib_stable_60s_and_120s_after_pause) ... FAIL
+test_r03_stable_early_still_waits_120s (__main__.RamAndRearm.test_r03_stable_early_still_waits_120s) ... FAIL
+test_s01_fifo_one_at_a_time_no_auto_start_no_file (__main__.Sequential.test_s01_fifo_one_at_a_time_no_auto_start_no_file) ... ok
+test_s02_failure_marks_item_no_chained_launch (__main__.Sequential.test_s02_failure_marks_item_no_chained_launch) ... ok
+test_s03_stop_and_pause_requeue_head_without_restart (__main__.Sequential.test_s03_stop_and_pause_requeue_head_without_restart) ... ok
+test_s04_config_profile_and_output (__main__.Sequential.test_s04_config_profile_and_output) ... ok
+
+======================================================================
+FAIL: test_c05_interval_not_elapsed_refused (__main__.Cadence.test_c05_interval_not_elapsed_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_mode_eco.py", line 105, in test_c05_interval_not_elapsed_refused
+    self.assertEqual(view["code"],"refused");self.assertIn("deux heures",c.p.reason)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'confirm' != 'refused'
+- confirm
++ refused
+
+
+======================================================================
+FAIL: test_c06_interval_elapsed_allowed_only_if_other_conditions (__main__.Cadence.test_c06_interval_elapsed_allowed_only_if_other_conditions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_mode_eco.py", line 112, in test_c06_interval_elapsed_allowed_only_if_other_conditions
+    self.assertIn("1 024",c.command("start")["reason"]);self.assertEqual(self.admissions(),1)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '1 024' not found in 'Confirmez une seule tentative de simulation. L’autorisation expire dans 45 s.'
+
+======================================================================
+FAIL: test_c07_admitted_then_failed_counts (__main__.Cadence.test_c07_admitted_then_failed_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_mode_eco.py", line 123, in test_c07_admitted_then_failed_counts
+    self.assertIn("deux heures",c.command("start")["reason"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'deux heures' not found in 'Confirmez une seule tentative de simulation. L’autorisation expire dans 45 s.'
+
+======================================================================
+FAIL: test_c08_refused_before_admission_does_not_count (__main__.Cadence.test_c08_refused_before_admission_does_not_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_mode_eco.py", line 130, in test_c08_refused_before_admission_does_not_count
+    self.assertIn("1 024",c.command("start")["reason"])     # refus à la préparation
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '1 024' not found in 'Confirmez une seule tentative de simulation. L’autorisation expire dans 45 s.'
+
+======================================================================
+FAIL: test_c10_lock_persists_after_interruption (__main__.Cadence.test_c10_lock_persists_after_interruption)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_mode_eco.py", line 163, in test_c10_lock_persists_after_interruption
+    self.assertIn("deux heures",c.command("start")["reason"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'deux heures' not found in 'Confirmez une seule tentative de simulation. L’autorisation expire dans 45 s.'
+
+======================================================================
+FAIL: test_c11_policy_cannot_lower_interval (__main__.Cadence.test_c11_policy_cannot_lower_interval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_mode_eco.py", line 170, in test_c11_policy_cannot_lower_interval
+    self.assertEqual(p["min_start_interval_seconds"],7200)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 300 != 7200
+
+======================================================================
+FAIL: test_r01_ram_floor_boundary (__main__.RamAndRearm.test_r01_ram_floor_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_mode_eco.py", line 254, in test_r01_ram_floor_boundary
+    self.assertFalse(c.p.snapshot()["can_start"]);self.assertIn("1 024",c.command("start")["reason"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_r02_rearm_needs_125_gib_stable_60s_and_120s_after_pause (__main__.RamAndRearm.test_r02_rearm_needs_125_gib_stable_60s_and_120s_after_pause)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_mode_eco.py", line 262, in test_r02_rearm_needs_125_gib_stable_60s_and_120s_after_pause
+    c.m.ram=GIB-1;self.assertEqual(c.command("tick")["status"],"En pause");paused=c.clock.t
+                  ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Simulation en cours' != 'En pause'
+- Simulation en cours
++ En pause
+
+
+======================================================================
+FAIL: test_r03_stable_early_still_waits_120s (__main__.RamAndRearm.test_r03_stable_early_still_waits_120s)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\test_mode_eco.py", line 280, in test_r03_stable_early_still_waits_120s
+    self.assertEqual(self.phase(),"PAUSE")               # stable depuis >60 s mais <120 s
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'READY' != 'PAUSE'
+- READY
++ PAUSE
+
+
+----------------------------------------------------------------------
+Ran 20 tests in 16.892s
+
+FAILED (failures=9)

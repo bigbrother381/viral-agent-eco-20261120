@@ -1,0 +1,14 @@
+﻿diff --git "a/PREUVES\\a1-2c-2-20261120/avant/configure_pin.py" b/configure_pin.py
+index ae3364f..74d5808 100644
+--- "a/PREUVES\\a1-2c-2-20261120/avant/configure_pin.py"
++++ b/configure_pin.py
+@@ -131,7 +131,8 @@ def main(argv):
+     if len(argv) != 2 or argv[0] not in COMMANDS:
+         raise SystemExit(__doc__)
+     import anchors
+-    real = anchors.default_anchors()       # A1.2b : refusé (ancres réelles non autorisées par Billel)
++    anchors.arm_real_anchors()             # A1.2c-2 : armement explicite, juste avant la création des ancres
++    real = anchors.real_anchors(argv[1])   # refusé pour tout autre essai que console-locale
+     run(argv, anchors=real, io=ConsoleIO())
+ 
+ if __name__ == "__main__":

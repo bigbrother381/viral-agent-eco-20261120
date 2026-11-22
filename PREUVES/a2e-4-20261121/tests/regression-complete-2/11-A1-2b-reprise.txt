@@ -1,0 +1,53 @@
+﻿suite=11-A1-2b-reprise exit=0 lances=47 echoues=0 ignores=0 duree=46.8s RAM_libre_avant=730Mio RAM_libre_apres=737Mio debut=2026-11-21T10:38:52
+test_a01_sequence_rollback_detected_never_acknowledged (__main__.Anchoring.test_a01_sequence_rollback_detected_never_acknowledged) ... ok
+test_a02_generation_rollback_old_code_refused (__main__.Anchoring.test_a02_generation_rollback_old_code_refused) ... ok
+test_a03_C_unavailable_blocks_everything_including_issued_grant (__main__.Anchoring.test_a03_C_unavailable_blocks_everything_including_issued_grant) ... ok
+test_a04_acknowledge_rules (__main__.Anchoring.test_a04_acknowledge_rules) ... ok
+test_a05_restored_old_B_journal_pin_after_flood_caught_by_paper_generation (__main__.Anchoring.test_a05_restored_old_B_journal_pin_after_flood_caught_by_paper_generation) ... ok
+test_a06_fake_C_entries_denial_of_service_never_bypass (__main__.Anchoring.test_a06_fake_C_entries_denial_of_service_never_bypass) ... ok
+test_a07_divergence_between_B_and_C_refused (__main__.Anchoring.test_a07_divergence_between_B_and_C_refused) ... ok
+test_a08_B_missing_blocks_recovery_restores_it (__main__.Anchoring.test_a08_B_missing_blocks_recovery_restores_it) ... ok
+test_a09_rebuild_requires_B_and_C_concordant (__main__.Anchoring.test_a09_rebuild_requires_B_and_C_concordant) ... ok
+test_a10_anomaly_copied_to_B_and_C_until_treated (__main__.Anchoring.test_a10_anomaly_copied_to_B_and_C_until_treated) ... ok
+test_a11_unanchored_engine_on_anchored_journal_refused (__main__.Anchoring.test_a11_unanchored_engine_on_anchored_journal_refused) ... ok
+test_a12_never_lower_trigger (__main__.Anchoring.test_a12_never_lower_trigger) ... ok
+test_c01_generation_format_and_typo_detection (__main__.Code.test_c01_generation_format_and_typo_detection) ... ok
+test_c02_typo_refused_without_counting_or_scrypt (__main__.Code.test_c02_typo_refused_without_counting_or_scrypt) ... ok
+test_c03_full_scrypt_record_in_journal_B_and_C_never_the_code (__main__.Code.test_c03_full_scrypt_record_in_journal_B_and_C_never_the_code) ... ok
+test_p01_verify (__main__.ControlPoints.test_p01_verify) ... ok
+test_p02_issue (__main__.ControlPoints.test_p02_issue) ... ok
+test_p03_consume_check (__main__.ControlPoints.test_p03_consume_check) ... ok
+test_p04_rearm (__main__.ControlPoints.test_p04_rearm) ... ok
+test_p05_cadence_admit (__main__.ControlPoints.test_p05_cadence_admit) ... ok
+test_p06_inspect_h264 (__main__.ControlPoints.test_p06_inspect_h264) ... ok
+test_p07_check_set_allowed (__main__.ControlPoints.test_p07_check_set_allowed) ... ok
+test_p08_engine_startup (__main__.ControlPoints.test_p08_engine_startup) ... ok
+test_p09_reset_lock (__main__.ControlPoints.test_p09_reset_lock) ... ok
+test_s01_first_install_generation_1_sequence_1 (__main__.Install.test_s01_first_install_generation_1_sequence_1) ... ok
+test_s02_copy_not_confirmed_nothing_written (__main__.Install.test_s02_copy_not_confirmed_nothing_written) ... ok
+test_s03_fresh_journal_with_existing_anchor_is_never_a_first_install (__main__.Install.test_s03_fresh_journal_with_existing_anchor_is_never_a_first_install) ... ok
+test_s04_journal_deleted_pin_store_present_never_first_install (__main__.Install.test_s04_journal_deleted_pin_store_present_never_first_install) ... ok
+test_s05_pin_shorter_than_10_refused_at_creation (__main__.Install.test_s05_pin_shorter_than_10_refused_at_creation) ... ok
+test_s06_declared_reinstall (__main__.Install.test_s06_declared_reinstall) ... ok
+test_s07_declared_reinstall_refused_when_an_anchor_exists (__main__.Install.test_s07_declared_reinstall_refused_when_an_anchor_exists) ... ok
+test_x01_cut_before_journal_old_code_stays_valid (__main__.Interruptions.test_x01_cut_before_journal_old_code_stays_valid) ... ok
+test_x02_cut_after_journal_new_code_valid_anchors_finished (__main__.Interruptions.test_x02_cut_after_journal_new_code_valid_anchors_finished) ... ok
+test_x03_recovery_still_works_after_cuts (__main__.Interruptions.test_x03_recovery_still_works_after_cuts) ... ok
+test_x04_any_other_mixture_stop_incident_no_automatic_action (__main__.Interruptions.test_x04_any_other_mixture_stop_incident_no_automatic_action) ... ok
+test_i01_real_anchor_locations_refused (__main__.Isolation.test_i01_real_anchor_locations_refused) ... ok
+test_i02_no_real_event_log_writer (__main__.Isolation.test_i02_no_real_event_log_writer) ... ok
+test_r01_full_recovery_effects (__main__.Recovery.test_r01_full_recovery_effects) ... ok
+test_r02_single_use_and_replay (__main__.Recovery.test_r02_single_use_and_replay) ... ok
+test_r03_foreign_unknown_expired_requests_refused (__main__.Recovery.test_r03_foreign_unknown_expired_requests_refused) ... ok
+test_r04_intermediate_action_cancels_request_visible_incident (__main__.Recovery.test_r04_intermediate_action_cancels_request_visible_incident) ... ok
+test_r05_progressive_delays_15min_1h_4h_and_decay (__main__.Recovery.test_r05_progressive_delays_15min_1h_4h_and_decay) ... ok
+test_r06_ten_simultaneous_wrong_codes_at_most_three_scrypt (__main__.Recovery.test_r06_ten_simultaneous_wrong_codes_at_most_three_scrypt) ... ok
+test_r07_controller_open_refuses_tool_two_processes (__main__.Recovery.test_r07_controller_open_refuses_tool_two_processes) ... ok
+test_r08_clock_moved_back_during_recovery (__main__.Recovery.test_r08_clock_moved_back_during_recovery) ... ok
+test_r09_tool_end_to_end_with_test_anchors (__main__.Recovery.test_r09_tool_end_to_end_with_test_anchors) ... ok
+test_g01_sequence_increments_on_security_changes (__main__.Regression.test_g01_sequence_increments_on_security_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 45.910s
+
+OK

@@ -1,0 +1,34 @@
+﻿=== Tests A3b-1 ===
+.............................................
+----------------------------------------------------------------------
+Ran 45 tests in 0.219s
+
+OK
+=== Mutations (le temoin doit etre OK, puis toutes DETECTEES) ===
+TÉMOIN OK   copie non mutée : tests verts
+DÉTECTÉE   canonicite non verifiee
+DÉTECTÉE   liste blanche des gestes ignoree
+DÉTECTÉE   bornes ignorees
+DÉTECTÉE   banque de phrases ignoree
+DÉTECTÉE   paires interdites ignorees
+DÉTECTÉE   acteur a l'ecran ignore
+DÉTECTÉE   expiration ignoree
+DÉTECTÉE   liste fermee ignoree
+DÉTECTÉE   doublons acceptes
+DÉTECTÉE   ok par defaut
+DÉTECTÉE   kit_sha ignore
+DÉTECTÉE   taille max ignoree
+DÉTECTÉE   seuil Jaccard ignore
+DÉTECTÉE   fenetre 60 jours ignoree
+DÉTECTÉE   reecriture du repertoire acceptee
+DÉTECTÉE   chevauchement de bulles ignore
+DÉTECTÉE   resultat ok non exige avant rendu
+DÉTECTÉE   identifiant deja utilise accepte
+DÉTECTÉE   champs figes ignores au changement de statut
+DÉTECTÉE   transitions de statut ignorees
+DÉTECTÉE   duree 5-60 s ignoree
+
+Mutations détectées : 21/21
+
+TOUT EST VERT.
+Appuyez sur une touche pour continuer... 

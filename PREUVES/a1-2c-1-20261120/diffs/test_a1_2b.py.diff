@@ -1,0 +1,117 @@
+﻿diff --git "a/PREUVES\\a1-2c-1-20261120/avant/test_a1_2b.py" b/test_a1_2b.py
+index a0905c2..6a58eff 100644
+--- "a/PREUVES\\a1-2c-1-20261120/avant/test_a1_2b.py"
++++ b/test_a1_2b.py
+@@ -38,10 +38,14 @@ PRE_EXISTING = (REAL_CONFIG.exists(), REAL_B_DIR.exists())
+ class Cut(BaseException):
+     """Coupure simulée (arrêt brutal) : aucune clause « except Exception » ne la rattrape."""
+ 
++CURRENT = [None]   # cas de test en cours (génération du papier par défaut = génération valide)
++
+ class UI:
+-    """Billel simulé : recopie les groupes 3 et 6 du code affiché, saisit le nouveau PIN."""
+-    def __init__(self, pin=NEW_PIN, copy_ok=True):
+-        self.pin, self.copy_ok, self.codes, self.msgs = pin, copy_ok, [], []
++    """Billel simulé : recopie les groupes 3 et 6 du code affiché, saisit le nouveau PIN et la génération du papier."""
++    def __init__(self, pin=NEW_PIN, copy_ok=True, paper=None):
++        self.pin, self.copy_ok, self.codes, self.msgs, self.paper = pin, copy_ok, [], [], paper
++    def paper_generation(self):
++        return self.paper if self.paper is not None else CURRENT[0].paper()
+     def show_code(self, code, generation, install_prefix):
+         self.codes.append(code); self.generation = generation
+         g = recovery_code.groups(code)
+@@ -65,6 +69,7 @@ class Probe:
+ class AB(base.Base):
+     """Moteur AVEC ancres de test : B dans le dossier temporaire du test, C en mémoire."""
+     def boot(self, create):
++        CURRENT[0] = self
+         if not hasattr(self, "C"):
+             self.C = anchors.MemoryEventLog(); self.Bpath = self.root / "ancre-b-de-test" / "anchor.json"
+         self.e = Engine(self.root, self.key, initialize=create, clock=self.clock.wall, monotonic=self.clock.tick,
+@@ -88,6 +93,10 @@ class AB(base.Base):
+     def valid(self, code):
+         """Le code est-il valide pour l'état actuel du journal ? (vérification directe, sans compter d'essai)"""
+         J = self.J(); return J is not None and recovery_code.verify(J["recovery"], recovery_code.parse(code))
++    def paper(self): return self.info()["top"]["generation"]
++    def rebuild(self, code, ui=None):
++        rid = self.e.rebuild_start(); self.clock.t += 901
++        ui = ui or UI(); self.e.rebuild_finish(rid, code, ui); return ui
+     def recover(self, code, ui=None):
+         rid = self.e.recover_start(); self.clock.t += 901
+         ui = ui or UI(); self.e.recover_finish(rid, code, ui); return ui
+@@ -172,12 +181,12 @@ class Install(AB):
+         code = self.install(); self.e.close()
+         self.journal().unlink(); self.pin_store.unlink(); self.boot(True)                     # journal neuf, ancres présentes
+         self.assertEqual(self.status(), "journal reset")
+-        with self.assertRaisesRegex(Blocked, "installation exists"): self.e.configure_owner_pin(OTHER_PIN)
++        with self.assertRaisesRegex(Blocked, "installation exists"): self.e.configure_owner_pin(OTHER_PIN, UI())
+         with self.assertRaises(Blocked): self.e.issue_arm_grant(TEST_PIN)
+         self.assertGreaterEqual(self.incidents("journal reset"), 1)
+         with self.assertRaisesRegex(Blocked, "journal installation"): self.e.recover_start()       # rebuild seule voie
+-        with self.assertRaisesRegex(Blocked, "recovery code invalid"): self.e.rebuild_journal(recovery_code.generate(), UI())
+-        ui = UI(); self.e.rebuild_journal(code, ui)                                              # avec le code
++        with self.assertRaisesRegex(Blocked, "recovery code invalid"): self.rebuild(recovery_code.generate())
++        ui = self.rebuild(code)                                                                  # avec le code
+         J = self.J(); self.assertEqual(J["generation"], 2); self.assertIsNone(self.status())
+         self.assertFalse(self.valid(code)); self.assertTrue(self.valid(ui.codes[0]))
+         self.assertEqual(self.incidents("JOURNAL_REBUILT"), 1)
+@@ -185,7 +194,7 @@ class Install(AB):
+         self.install(); self.e.close(); self.journal().unlink(); self.boot(True)
+         self.assertEqual(self.status(), "journal reset")
+         with self.assertRaisesRegex(Blocked, "unregistered PIN store present|installation exists"):
+-            self.e.configure_owner_pin(TEST_PIN)
++            self.e.configure_owner_pin(TEST_PIN, UI())
+     def test_s05_pin_shorter_than_10_refused_at_creation(self):
+         nine = "".join(secrets.choice("0123456789") for _ in range(9))
+         with self.assertRaisesRegex(ValueError, "10 à 12"): owner_pin.make_record(nine)
+@@ -348,7 +357,7 @@ class Recovery(AB):
+             self.assertTrue(any(code1 in line for line in io.out)); self.assertNotIn(TEST_PIN, "\n".join(io.out))
+             configure_pin.run(["recover-start", self.root.name], anchors=anchors_obj, io=IO([]), pin_store=self.pin_store, settings=self.settings, clock=self.clock.wall, monotonic=self.clock.tick)
+             self.clock.t += 901
+-            io = IO([code1, "", NEW_PIN, NEW_PIN])
++            io = IO([code1, "1", "", NEW_PIN, NEW_PIN])                      # code, génération du papier, Entrée, PIN x2
+             configure_pin.run(["recover-finish", self.root.name], anchors=anchors_obj, io=io, pin_store=self.pin_store, settings=self.settings, clock=self.clock.wall, monotonic=self.clock.tick)
+         self.assertTrue(any("REPRISE TERMINÉE" in line for line in io.out))
+         self.boot(False); self.assertEqual(self.J()["generation"], 2); self.assertTrue(self.valid(shown["code"]))
+@@ -418,17 +427,18 @@ class Anchoring(AB):
+         with self.assertRaisesRegex(Blocked, "acknowledge refused: anchors rollback"):
+             self.e.acknowledge_anchor_c(TEST_PIN, 1)
+         top = self.c_top(); self.assertEqual((top["generation"], top["sequence"]), (1, 2))   # C jamais baissée
+-        self.recover(code)                                                                    # sortie : code courant
++        with self.assertRaisesRegex(Blocked, "anchors rollback"): self.e.recover_start()        # A1.2c-1 : pas de reprise
++        self.rebuild(code)                                                                    # sortie : rebuild + code courant
+         self.assertIsNone(self.status()); self.assertEqual((self.J()["generation"], self.J()["sequence"]), (2, 3))
++        self.assertEqual(self.incidents("JOURNAL_REBUILT"), 1)
+     def test_a02_generation_rollback_old_code_refused(self):
+         code1 = self.install()
+         self.e.close(); bk = self.backup(self.journal(), self.pin_store); self.boot(False)
+         code2 = self.recover(code1).codes[0]
+         self.e.close(); self.restore(bk, self.journal(), self.pin_store); self.boot(False)
+         self.assertEqual(self.status(), "rollback")
+-        rid = self.e.recover_start(); self.clock.t += 901
+-        with self.assertRaisesRegex(Blocked, "invalid"): self.e.recover_finish(rid, code1, UI())   # ancien code refusé
+-        self.e.recover_finish(rid, code2, UI()); self.assertEqual(self.J()["generation"], 3)
++        with self.assertRaisesRegex(Blocked, "invalid"): self.rebuild(code1)                      # ancien code refusé
++        self.rebuild(code2); self.assertEqual(self.J()["generation"], 3)
+     def test_a03_C_unavailable_blocks_everything_including_issued_grant(self):
+         self.install()
+         token, attempt = self.e.issue_arm_grant(TEST_PIN)                                    # délivrée AVANT
+@@ -474,7 +484,8 @@ class Anchoring(AB):
+         self.C.inject(fake)
+         self.assertEqual(self.status(), "rollback")
+         with self.assertRaises(Blocked): self.e.issue_arm_grant(TEST_PIN)
+-        with self.assertRaisesRegex(Blocked, "fewer than two sources"): self.e.recover_start()   # jamais contournement
++        with self.assertRaisesRegex(Blocked, "anchors rollback"): self.e.recover_start()        # jamais contournement
++        with self.assertRaisesRegex(Blocked, "B and C must both"): self.e.rebuild_start()
+         self.C.entries.remove(fake)
+         low = dict(fake, generation=1, sequence=1, recovery=recovery_code.make_record(attacker, 1))
+         self.C.inject(low)
+@@ -497,7 +508,7 @@ class Anchoring(AB):
+     def test_a09_rebuild_requires_B_and_C_concordant(self):
+         code = self.install(); self.e.close(); self.journal().unlink(); self.C.flood(); self.boot(True)
+         self.assertEqual(self.status(), "journal reset")
+-        with self.assertRaisesRegex(Blocked, "B and C must both"): self.e.rebuild_journal(code, UI())
++        with self.assertRaisesRegex(Blocked, "B and C must both"): self.e.rebuild_start()
+     def test_a10_anomaly_copied_to_B_and_C_until_treated(self):
+         self.install(); self.e.recover_start(); self.e.issue_arm_grant(TEST_PIN)            # annulation -> incident
+         self.e.replace_owner_pin(TEST_PIN, OTHER_PIN)

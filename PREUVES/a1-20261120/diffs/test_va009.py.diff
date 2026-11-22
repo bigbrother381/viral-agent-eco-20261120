@@ -1,0 +1,37 @@
+﻿diff --git a/test_va009.py "b/C:\\dev\\viral-agent-eco-20261120\\test_va009.py"
+index 530000e..9b2b44e 100644
+--- a/test_va009.py
++++ "b/C:\\dev\\viral-agent-eco-20261120\\test_va009.py"
+@@ -30,9 +30,10 @@ class FakeTree:
+     short : se termine après deux observations ; cooperative : tourne jusqu'à stop.signal ;
+     fault-exit : code 70 ; fault-incomplete : code 0 sans marqueurs (sortie incomplète)."""
+     instances=[]
+-    def __init__(self,folder,mode):
++    def __init__(self,folder,mode,ticket=None):
+         if mode not in ("short","cooperative","fault-exit","fault-incomplete"):
+             raise ValueError("Unknown fake fixture")
++        worker_tree.redeem(ticket,folder,mode)   # A1 (VA-014) : même exigence de ticket que FixtureTree
+         self.folder,self.mode,self.pid,self.closed=folder,mode,0,False
+         self.calls,self.code,self.alive=0,None,True
+         if mode in ("short","cooperative"):
+@@ -98,7 +99,8 @@ class EnginePaths(unittest.TestCase):
+ 
+     # --- garde-fou ---
+     def test_v00_fake_worker_only_no_real_process(self):
+-        with self.assertRaises(AssertionError):worker_tree.FixtureTree(self.root,"short")   # le vrai chemin est bloqué
++        with self.assertRaises(AssertionError):   # ticket valide -> le vrai chemin atteint la création, bloquée par le garde-fou
++            worker_tree.FixtureTree(self.root,"short",ticket=worker_tree.test_ticket(self.root,"short"))
+         cid=self.e.new_cycle();self.e.run_one(cid,self.sample,"short")
+         self.assertEqual(len(FakeTree.instances),1)
+         self.assertEqual(self.one("SELECT task_state FROM video WHERE cycle=?",(cid,)),"SIMULATED_COMPLETE")
+@@ -146,7 +148,9 @@ class EnginePaths(unittest.TestCase):
+ 
+     def test_v05_failure_in_run_cycle_no_chained_retry(self):
+         real_init=FakeTree.__init__
+-        def first_fails(tree,folder,mode):real_init(tree,folder,"fault-exit")
++        def first_fails(tree,folder,mode,ticket=None):
++            worker_tree.redeem(ticket,folder,mode)
++            real_init(tree,folder,"fault-exit",ticket=worker_tree.test_ticket(folder,"fault-exit"))
+         with patch.object(FakeTree,"__init__",first_fails):
+             cid,done=self.e.run_cycle(self.sample,wait_next=lambda stop,sec:None)
+         self.assertEqual((done,len(FakeTree.instances)),(0,1))

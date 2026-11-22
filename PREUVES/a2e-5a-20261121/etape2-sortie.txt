@@ -1,0 +1,22 @@
+﻿EXCEPTION : mf_decode.InvalidMedia: decoder reported a discontinuity or changed type
+(validation_entry : (OSError, ValueError, KeyError) -> SystemExit(71) = OUTPUT_NOT_VALIDATED)
+Traceback (most recent call last):
+  File "C:\dev\viral-agent-eco-20261120\PREUVES\a2e-5a-20261121\etape2_validate_copie.py", line 20, in <module>
+    proof = quiz.validate_mp4(target, opened, poses, checkpoint)
+  File "C:\dev\viral-agent-eco-20261120\quiz_guards.py", line 256, in validate_mp4
+    return audit_file(path,opened,(b"avc1",b"avc3"),evaluate,checkpoint)
+  File "C:\dev\viral-agent-eco-20261120\quiz_guards.py", line 225, in audit_file
+    proof=evaluate(fmt,frames)
+  File "C:\dev\viral-agent-eco-20261120\quiz_guards.py", line 253, in evaluate
+    return validate_sequence(fmt,decoded(),reference,checkpoint)
+  File "C:\dev\viral-agent-eco-20261120\quiz_guards.py", line 218, in validate_sequence
+    return _check_sequence(fmt,rows,reference,checkpoint,H264,(WIDTH,HEIGHT))
+  File "C:\dev\viral-agent-eco-20261120\quiz_guards.py", line 202, in _check_sequence
+    for i,(stamp,duration,visual) in enumerate(rows):
+                                     ~~~~~~~~~^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\quiz_guards.py", line 248, in decoded
+    for stamp,duration,data,stride in frames:
+                                      ^^^^^^
+  File "C:\dev\viral-agent-eco-20261120\mf_decode.py", line 95, in samples
+    raise InvalidMedia("decoder reported a discontinuity or changed type")
+mf_decode.InvalidMedia: decoder reported a discontinuity or changed type

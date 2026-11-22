@@ -1,0 +1,41 @@
+﻿diff --git a/PREUVES/a3b-2-20261121/avant/adaptive.py b/adaptive.py
+index 48c8dfd..ff7729c 100644
+--- a/PREUVES/a3b-2-20261121/avant/adaptive.py
++++ b/adaptive.py
+@@ -163,6 +163,7 @@ class Engine:
+         try:
+             real_auth.watch_settings(self)   # A1.1 : tout changement de real_render_enabled est journalisé
+             anchor_check.startup(self)       # A1.2b : réconciliation, renouvellement de C, incident si bloquant
++            real_auth.studio_startup(self)   # A3b-2 : reprise du répertoire, révocations ancrées, concordance
+         except Exception:
+             self.gate.close()
+             raise
+@@ -394,6 +395,28 @@ class Engine:
+         self.slot.release()
+         with self.gate.tx() as db:
+             rest.interrupt_all(db,"global STOP")
++        try:
++            real_auth.anchor_revocations(self)   # A3b-2 : révocation déjà effective ; ancrage B/C
++        except Exception:
++            pass                                  # retenté avant toute opération du studio
++
++    # --- A3b-2 : studio (kit approuvé et lots autorisés par PIN ; AUCUN rendu, AUCUNE publication) ---------------
++    def issue_studio_grant(self, pin, *, purpose, subject, binding):
++        return real_auth.issue_studio(self, pin, purpose=purpose, subject=subject, binding=binding)
++    def approve_kit(self, token, kit_bytes):
++        return real_auth.approve_kit(self, token, kit_bytes)
++    def authorize_lot(self, token, lot_bytes, episodes, scenarios, kit_bytes):
++        return real_auth.authorize_lot(self, token, lot_bytes, episodes, scenarios, kit_bytes)
++    def add_scenarios(self, lines):
++        return real_auth.add_scenarios(self, lines)
++    def reject_scenario(self, scenario_id):
++        return real_auth.reject_scenario(self, scenario_id)
++    def consume_lot_place(self, lot_sha, episode_sha):
++        """Préparé pour la future admission (A3b-5) : consomme UNE place, sans lancer de rendu."""
++        with self.safety_tx() as db:
++            return real_auth.consume_lot_place(self, db, lot_sha, episode_sha)
++    def confirm_publication(self, scenario_id, episode_sha, plateforme, confirmation):
++        return real_auth.confirm_publication(self, scenario_id, episode_sha, plateforme, confirmation)
+ 
+     # --- A1 : autorisation sécurisée (B2) ---------------------------------------------------------------------
+     def issue_render_grant(self, pin, *, cid=None, manifest=None, purpose="render"):

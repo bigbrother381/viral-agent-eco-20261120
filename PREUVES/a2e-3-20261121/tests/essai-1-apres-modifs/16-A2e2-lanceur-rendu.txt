@@ -1,0 +1,21 @@
+﻿suite=16-A2e2-lanceur-rendu exit=0 lances=15 echoues=0 ignores=0 duree=12s RAM_libre_avant=368Mio RAM_libre_apres=373Mio debut=2026-11-21T05:28:35
+test_f01_reset_in_every_outcome (__main__.Flags.test_f01_reset_in_every_outcome) ... ok
+test_f02_tool_never_writes_true (__main__.Flags.test_f02_tool_never_writes_true) ... ok
+test_i01_ctrl_c_at_each_step (__main__.Interrupts.test_i01_ctrl_c_at_each_step) ... ok
+test_a01_full_path_exact_order_one_render (__main__.Order.test_a01_full_path_exact_order_one_render) ... ok
+test_k01_wrong_pin_at_rearm (__main__.Pins.test_k01_wrong_pin_at_rearm) ... ok
+test_k02_wrong_pin_at_authorization (__main__.Pins.test_k02_wrong_pin_at_authorization) ... ok
+test_p01_flag_false (__main__.Preflight.test_p01_flag_false) ... ok
+test_p02_anchors_not_conform (__main__.Preflight.test_p02_anchors_not_conform) ... ok
+test_p03_pin_store_not_conform (__main__.Preflight.test_p03_pin_store_not_conform) ... ok
+test_p04_manifest_wrong (__main__.Preflight.test_p04_manifest_wrong) ... ok
+test_p05_image_missing (__main__.Preflight.test_p05_image_missing) ... ok
+test_p06_other_essai (__main__.Preflight.test_p06_other_essai) ... ok
+test_r01_ram_too_low_for_10_minutes (__main__.Resources.test_r01_ram_too_low_for_10_minutes) ... ok
+test_s01_no_suite_calls_render_once_main (__main__.Static.test_s01_no_suite_calls_render_once_main) ... ok
+test_s02_main_wiring (__main__.Static.test_s02_main_wiring) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 11.030s
+
+OK

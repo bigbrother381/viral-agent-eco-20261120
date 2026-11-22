@@ -1,0 +1,12 @@
+﻿diff --git a/PREUVES/a3b-2-20261121/avant/rest_state.py b/rest_state.py
+index 00e4434..d63455b 100644
+--- a/PREUVES/a3b-2-20261121/avant/rest_state.py
++++ b/rest_state.py
+@@ -32,6 +32,7 @@ def interrupt_all(db, reason):
+     eco_mode.requeue_running(db)
+     import real_auth   # A1 : STOP GLOBAL, incident, démarrage -> autorisations non consommées annulées
+     real_auth.cancel_all(db, reason)
++    real_auth.revoke_lots(db, reason)   # A3b-2 : tout STOP révoque les lots du studio
+ 
+ class ResourcePause(Blocked):
+     """Recoverable after stable measurements in the same authorized cycle."""

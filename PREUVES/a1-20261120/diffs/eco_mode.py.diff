@@ -1,0 +1,25 @@
+﻿diff --git a/eco_mode.py "b/C:\\dev\\viral-agent-eco-20261120\\eco_mode.py"
+index 430209b..b0b35f0 100644
+--- a/eco_mode.py
++++ "b/C:\\dev\\viral-agent-eco-20261120\\eco_mode.py"
+@@ -41,8 +41,20 @@ def load_config(path=CONFIG):
+         raise ValueError("output_dir in Temp/OneDrive")
+     if c.get("parallel_renders") != 1:
+         raise ValueError("parallel_renders")
++    if any(type(c.get(k)) is not bool for k in FLAGS):
++        raise ValueError("security flags must be booleans")
+     return c
+ 
++FLAGS = ("real_render_enabled", "diagnostic_h264_enabled")
++
++def load_flags(path=None):
++    """A1 : indicateurs de sécurité. Fichier absent, illisible, clé absente ou valeur non booléenne -> False (refus)."""
++    try:
++        c = json.loads(Path(path or CONFIG).read_text(encoding="utf-8"))
++    except (OSError, ValueError):
++        return {k: False for k in FLAGS}
++    return {k: (c.get(k) is True) for k in FLAGS}
++
+ def initialize(db):
+     for sql in SCHEMA.split(";"):
+         if sql.strip():

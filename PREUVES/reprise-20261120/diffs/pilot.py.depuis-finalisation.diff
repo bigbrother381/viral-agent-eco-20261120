@@ -1,0 +1,78 @@
+﻿diff --git "a/C:\\dev\\Viral-Agent-finalisation-cd689d62\\pilot.py" "b/C:\\dev\\viral-agent-eco-20261120\\pilot.py"
+index 0066a81..5248ee0 100644
+--- "a/C:\\dev\\Viral-Agent-finalisation-cd689d62\\pilot.py"
++++ "b/C:\\dev\\viral-agent-eco-20261120\\pilot.py"
+@@ -16,6 +16,7 @@ from stop_lab import Blocked, synthetic_confirmation
+ import rest_state as rest
+ import quiz_guards as quiz
+ import production_failures as faults
++import eco_mode as eco
+ from windows_meter import WindowsMeter
+ 
+ ASSETS = HERE / "temoins"
+@@ -43,7 +44,9 @@ REASONS = {
+     "another Windows controller is active": "Un autre contrôleur occupe le créneau Windows.",
+     "local STOP requested": "Un STOP local a été demandé.",
+     "expired or malformed authorization": "L’autorisation est périmée ou invalide.",
+-    "Real render locked": "Le rendu réel est verrouillé."
++    "Real render locked": "Le rendu réel est verrouillé.",
++    "start cadence": "Mode économique : deux heures minimum entre deux démarrages admis.",
++    "start cadence timestamp inconsistent": "Horodatage de cadence incohérent. Démarrage bloqué jusqu’à vérification."
+ }
+ 
+ class Panel:
+@@ -94,15 +97,20 @@ class Panel:
+                 self.e.permit(db)
+                 db.execute("SAVEPOINT preview")
+                 try:
+-                    row=db.execute("SELECT id,start FROM cycle WHERE closed=0 ORDER BY id DESC LIMIT 1").fetchone()
++                    row=db.execute("SELECT id,start,cap FROM cycle WHERE closed=0 ORDER BY id DESC LIMIT 1").fetchone()
+                     if row and self.e.now(db)<row["start"]+21600:
+                         cid=row["id"]
++                        # Same cap rule as prepare() and Engine.observe(), evaluated before the budget preview.
++                        if db.execute("SELECT COUNT(*) FROM video WHERE cycle=? AND done IS NOT NULL",(cid,)).fetchone()[0]>=row["cap"]:
++                            raise Blocked("cycle cap reached")
+                         phase=db.execute("SELECT phase FROM resource_state WHERE cycle=?",(cid,)).fetchone()
+                         if not phase or phase[0] not in ("READY","REPRISE"):
+                             raise Blocked("awaiting stable resources")
+                     else:
+                         cid=self.e.new_cycle_in_db(db)
+                     self.e.reserve(db,cid,sample)
++                    # Economy cadence last, so cap/budget/resource reasons keep priority (VA-001).
++                    self.e.cadence_check(db,self.e.now(db))
+                 finally:
+                     db.execute("ROLLBACK TO preview")
+                     db.execute("RELEASE preview")
+@@ -217,6 +225,7 @@ class Panel:
+                     task=self.e.reserve(db,cid,self.read())
+                     faults.link_item(db,task)
+                     db.execute("INSERT INTO render_attempt(task,folder,state,reason) VALUES(?,?,'RUNNING','simulation interface')",(task,attempt))
++                    eco.bind_head(db,task,attempt)
+                     self.e.gate.log(db,"operator-fixture",epoch,"PANEL_SIMULATION_START",detail=attempt)
+             self.slot=lock
+             self.active=(cid,task,attempt,self.e.tick())
+@@ -237,6 +246,7 @@ class Panel:
+                            ("ressources" if resources else "pause manuelle",attempt))
+                 db.execute("UPDATE video SET task_state='RETRY' WHERE id=? AND task_state='RUNNING' AND done IS NULL",(task,))
+                 if resources:self.e._park(db,cid,str(resources))
++                eco.requeue_running(db)
+                 self.e.gate.log(db,"operator-fixture",self.e.gate.state(db)[1],"PANEL_PAUSE",detail=attempt)
+         finally:self.release()
+         self.manual_pause=not resources
+@@ -260,6 +270,8 @@ class Panel:
+         with self.e.gate.connection() as db:
+             failure=db.execute("SELECT action FROM production_failure WHERE task=?",(task,)).fetchone()
+         if failure:
++            with self.e.gate.tx() as db:
++                eco.finish(db,attempt,"FAILED")
+             self.release()
+             self.note("failed","Simulation non validée après erreur technique. " +
+                       ("Le cycle est clos." if failure[0]=="END_CYCLE" else "Le compteur sur 24 h est actualisé."))
+@@ -278,6 +290,7 @@ class Panel:
+                                    (now,self.e.tick()-start,task))
+                 if updated.rowcount!=1:raise rest.Critical("unexpected task state")
+                 db.execute("UPDATE render_attempt SET state='SIMULATED_COMPLETE' WHERE folder=? AND state='RUNNING'",(attempt,))
++                eco.finish(db,attempt,"SIMULATED_DONE")
+                 self.e.gate.log(db,"simulator",row["epoch"],"PANEL_SIMULATION_END",detail=attempt)
+         self.release()
+         self.note("finished","Simulation terminée. Aucun fichier vidéo produit.")

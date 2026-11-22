@@ -1,0 +1,58 @@
+﻿diff --git "a/PREUVES\\a2e-3-20261121/avant/render_once.py" b/render_once.py
+index 1c7673a..4b124b9 100644
+--- "a/PREUVES\\a2e-3-20261121/avant/render_once.py"
++++ b/render_once.py
+@@ -19,6 +19,7 @@ Python ne garantit pas l'effacement en mémoire).
+ """
+ from getpass import getpass
+ import hashlib
++import json
+ from pathlib import Path
+ import secrets
+ import sys
+@@ -79,6 +80,17 @@ def wait_resources(engine, cid, meter, ui, clock, sleep):
+             return False
+         sleep(SAMPLE_EVERY)
+ 
++def stop_cause(engine, attempt):
++    """A2e-3 : cause précise d'un arrêt écrite par l'encodeur (resource-stop.json), sans secret ; None si absente."""
++    if not attempt:
++        return None
++    path = Path(engine.root) / attempt / "resource-stop.json"
++    try:
++        doc = json.loads(path.read_text(encoding="utf-8"))
++        return f"{doc['cause']} : {doc['detail']}"
++    except (OSError, ValueError, KeyError, TypeError):
++        return None
++
+ def video_sha(path):
+     """SHA-256 du MP4 produit (lecture seule)."""
+     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+@@ -95,6 +107,7 @@ def run(argv, *, engine_factory, ui, meter, clock=time.monotonic, sleep=time.sle
+     import quiz_guards as quiz
+     engine = engine_factory()
+     code = 1
++    attempt = None
+     try:
+         try:
+             preflight(engine)                                                        # 1)
+@@ -115,6 +128,9 @@ def run(argv, *, engine_factory, ui, meter, clock=time.monotonic, sleep=time.sle
+             token = None
+             mp4 = engine.root / attempt / "trial.mp4"                                # 7)
+             ui.print("RENDU TERMINÉ : vidéo de test produite (rien n'est copié ni publié).")
++            low = getattr(engine, "encoding_min_ram", None)
++            if low is not None:
++                ui.print(f"RAM minimale mesurée pendant l'encodage : {low / 2**20:.0f} Mio")
+             ui.print(f"Fichier : {mp4}")
+             ui.print(f"SHA-256 : {video_sha(mp4)}")
+             code = 0
+@@ -130,6 +146,9 @@ def run(argv, *, engine_factory, ui, meter, clock=time.monotonic, sleep=time.sle
+         except Exception as error:
+             pin = token = None
+             ui.print(f"REFUS : {type(error).__name__} : {error}")
++            cause = stop_cause(engine, attempt)
++            if cause:
++                ui.print("Cause précise (encodeur) : " + cause)
+     finally:
+         try:
+             reset_flags(engine)

@@ -1,0 +1,2 @@
+﻿Mauvaise référence : 100/100 images détectées comme différentes
+Mauvais recadrage (décalage de 8 pixels) : 100/100 images détectées comme différentes

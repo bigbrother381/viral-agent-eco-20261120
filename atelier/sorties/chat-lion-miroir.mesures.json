@@ -1,0 +1,20 @@
+{
+  "fichier": "C:\\dev\\viral-agent-eco-20261120\\atelier\\sorties\\chat-lion-miroir.mp4",
+  "largeur": 1080,
+  "hauteur": 1920,
+  "images": 420,
+  "fps": 30,
+  "duree_s": 14.0,
+  "audio": {
+    "frequence": 44100,
+    "canaux": 1,
+    "aac_octets_par_s": 16000,
+    "gain_normalisation": 0.6121,
+    "pic_avant_normalisation": 1.3886,
+    "synthese_s": 3.3
+  },
+  "temps_rendu_s": 24.6,
+  "ram_max_processus_mio": 194.4,
+  "ram_libre_min_systeme_mio": 442,
+  "police": "Comic Sans MS"
+}

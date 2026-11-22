@@ -1,0 +1,1 @@
+﻿VALIDE : {'frames': 540, 'width': 1080, 'height': 1920, 'fps': 30, 'reveal_frame': 270, 'last_frame': 539, 'audio_tracks': 0, 'sha256': '7b2d522bc57c43358b4d7ba19b5ceba1a30555a824c906041811f8d2a426cc3d'}

@@ -1,0 +1,8 @@
+﻿suite=05-correction-VA001 exit=0 lances=2 echoues=0 ignores=0 duree=2.4s RAM_libre_avant=476Mio RAM_libre_apres=477Mio debut=2026-11-20T21:54:49
+test_budget_message_when_budget_blocks (__main__.OrdrePlafondBudget.test_budget_message_when_budget_blocks) ... ok
+test_cap_message_when_cap_blocks (__main__.OrdrePlafondBudget.test_cap_message_when_cap_blocks) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.479s
+
+OK
