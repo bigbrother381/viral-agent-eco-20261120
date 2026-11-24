@@ -1,0 +1,16 @@
+#!/bin/sh
+# Refuse de commiter des secrets ou des données propriétaire (ViralAgent).
+# Activation (une fois par copie du dépôt) : git config core.hooksPath .githooks
+bad=$(git diff --cached --name-only --diff-filter=ACM | grep -iE '(^|/)(config/|owner_pin\.json|.*recovery.*\.json|.*\.(zip|sqlite|sqlite-wal|sqlite-shm|pem|key)$|\.env($|\.))' | grep -v '\.env\.example$')
+if [ -n "$bad" ]; then
+  echo "COMMIT REFUSÉ : fichiers sensibles détectés :" >&2
+  echo "$bad" >&2
+  echo "Retirez-les de l'index (git restore --staged <fichier>) et vérifiez .gitignore." >&2
+  exit 1
+fi
+# Motifs de clés d'API connus dans les lignes ajoutées (valeurs non affichées)
+if git diff --cached -U0 -- . ':!.githooks' | grep -E '^\+' | grep -qE '(AIza[0-9A-Za-z_-]{30,}|ghp_[A-Za-z0-9]{30,}|github_pat_|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|(api[_-]?key|pixabay|youtube)[A-Za-z_]*["'"'"' ]*[:=]["'"'"' ]*[A-Za-z0-9_-]{20,})'; then
+  echo "COMMIT REFUSÉ : une clé d'API ou un secret semble présent dans les lignes ajoutées." >&2
+  exit 1
+fi
+exit 0
