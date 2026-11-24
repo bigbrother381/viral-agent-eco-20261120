@@ -193,3 +193,19 @@ __pycache__/
 *.pyc
 *.log
 /essais/
+# --- Sécurité ViralAgent (assainissement) ---
+# Secrets et données propriétaire : ne JAMAIS commiter
+config/
+*.zip
+*.sqlite
+*.sqlite-*
+owner_pin.json
+*recovery*.json
+*.key
+*.pem
+clefs*/
+cles*/
+# Données d'un autre projet (inventaires MNP)
+*mnp-stat*.json
+# Sorties locales
+output/
