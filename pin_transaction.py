@@ -180,9 +180,12 @@ def reconcile(path, existed, expected_sha, *, previous_sha=None, on_incident=Non
         if current is not None and _sha(current) == expected_sha:
             _unlink_matching(pending, expected_sha)
             return 'discarded'
-        if current is not None and previous_sha is not None and _sha(current) != previous_sha:
-            on_incident('published_over_mismatch', _sha(current))
-            raise PinTransactionError('PIN final file differs from previous SHA')
+        if current is not None:
+            if previous_sha is None:
+                raise PinTransactionError('PIN previous SHA unavailable; manual review required')
+            if _sha(current) != previous_sha:
+                on_incident('published_over_mismatch', _sha(current))
+                raise PinTransactionError('PIN final file differs from previous SHA')
         os.replace(pending, path)
         _sync_parent(path)
         if _sha(_read(path)) != expected_sha:
@@ -196,13 +199,23 @@ def reconcile(path, existed, expected_sha, *, previous_sha=None, on_incident=Non
 
 
 def reconcile_registry(engine, *, required=False, previous_sha=None, on_incident=None):
-    """Read committed registry through the existing gate; caller owns controller lock.
-    required=True: after a PIN-changing transaction, never report success unless
-    the final file exactly matches the committed registry.
-    """
+    """Reconcile against the committed registry and its durable previous SHA."""
     existed, expected = _registry(engine)
+    with engine.gate.connection() as db:
+        columns = {row[1] for row in db.execute('PRAGMA table_info(pin_registry)')}
+        if 'previous_store_sha' not in columns:
+            raise PinTransactionError('PIN previous SHA migration missing')
+        row = db.execute('SELECT previous_store_sha FROM pin_registry WHERE id=1').fetchone()
+    if row is None:
+        raise PinTransactionError('PIN registry absent')
+    persisted = row[0]
+    if persisted is not None and not _valid_sha(persisted):
+        raise PinTransactionError('PIN persisted previous SHA invalid')
+    if previous_sha is not None and persisted != previous_sha:
+        raise PinTransactionError('PIN previous SHA changed during transaction')
+    effective_previous = previous_sha if previous_sha is not None else persisted
     result = reconcile(engine.pin_store, existed, expected,
-                       previous_sha=previous_sha, on_incident=on_incident)
+                       previous_sha=effective_previous, on_incident=on_incident)
     if required:
         data = _read(Path(engine.pin_store))
         if existed != 1 or data is None or _sha(data) != expected:

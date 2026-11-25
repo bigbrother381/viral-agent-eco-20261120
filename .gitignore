@@ -209,3 +209,5 @@ cles*/
 *mnp-stat*.json
 # Sorties locales
 output/
+*.pending
+owner_pin.json*

@@ -26,6 +26,7 @@ import time
 
 from stop_lab import Blocked
 import recovery_code
+import pin_transaction
 
 HERE = Path(__file__).resolve().parent
 REAL_B_AUTHORIZED = True      # A1.2c-2 : décision D1 de Billel (raccordement préparé ; aucune écriture réelle en A1.2c-2)
@@ -406,12 +407,43 @@ def write_journal_state(engine, db, st):
         db.execute("INSERT INTO recovery_registry VALUES(?,?,'ACTIVE',?)",
                    (st["generation"], json.dumps(st["recovery"], sort_keys=True), now))
 
-def apply_change(engine, st, journal_fn, *, label):
-    """Écrit un nouvel état de sécurité. Ordre imposé : B attente, C attente, journal (une transaction),
-    B confirmé, C confirmé. Une coupure à tout moment laisse un état que reconcile() sait classer."""
+def _strict_pin_incident(engine, kind, digest):
+    """Persist a PIN mismatch before reporting it; never print a digest."""
+    with engine.gate.tx() as db:
+        _incident_in_db(engine, db, kind, digest, False)
+    if engine.anchors is not None:
+        try:
+            engine.anchors.c.append(dict(status="incident", kind=kind))
+        except AnchorUnavailable:
+            pass
+
+
+def apply_change(engine, st, journal_fn, *, label, pin_change=False):
+    """Write anchors, commit the journal, then publish a staged PIN if requested."""
+    with engine.gate.serial:
+        return _apply_change_locked(engine, st, journal_fn, label=label, pin_change=pin_change)
+
+
+def _apply_change_locked(engine, st, journal_fn, *, label, pin_change):
     a = engine.anchors
     with engine.gate.connection() as db:
         anomalies = open_anomalies(db)
+        previous_sha = None
+        if pin_change:
+            row = db.execute("SELECT existed,store_sha FROM pin_registry WHERE id=1").fetchone()
+            if row is None:
+                raise Blocked("PIN registry absent")
+            pin_transaction._validate_registry(row["existed"], row["store_sha"])
+            previous_sha = row["store_sha"] if row["existed"] else None
+    staged_sha = None
+
+    def stage_pin(record, *, replace=False):
+        nonlocal staged_sha
+        if staged_sha is not None:
+            raise Blocked("PIN already staged in this change")
+        staged_sha = pin_transaction.stage(engine.pin_store, record, replace=replace)
+        return staged_sha
+
     committed = False
     try:
         if a is not None:
@@ -423,16 +455,30 @@ def apply_change(engine, st, journal_fn, *, label):
             a.c.append(_entry(st, "pending", anomalies))
         checkpoint("d")
         with engine.safety_tx() as db:
-            journal_fn(db)
+            if pin_change:
+                journal_fn(db, stage_pin, previous_sha)
+                if staged_sha is None:
+                    raise Blocked("PIN change did not stage a PIN")
+            else:
+                journal_fn(db)
             write_journal_state(engine, db, st)
             engine.gate.log(db, "anchors", engine.gate.state(db)[1], "SECURITY_STATE",
                             detail=f"{label} generation={st['generation']} sequence={st['sequence']}")
             anomalies = open_anomalies(db)
         committed = True
+        if pin_change:
+            pin_transaction.reconcile_registry(
+                engine, required=True, previous_sha=previous_sha,
+                on_incident=lambda kind, digest: _strict_pin_incident(engine, kind, digest))
         checkpoint("e")
     except Exception:
-        if a is not None and not committed:
-            _cancel_pending(engine, st)       # erreur ordinaire (pas une coupure) : on annule l'attente
+        if not committed:
+            try:
+                if staged_sha is not None:
+                    pin_transaction.abort_pending(engine, staged_sha)
+            finally:
+                if a is not None:
+                    _cancel_pending(engine, st)
         raise
     if a is not None:
         base = _b_base(engine)
@@ -443,6 +489,7 @@ def apply_change(engine, st, journal_fn, *, label):
         except AnchorUnavailable:
             record_incident(engine, "C unavailable", label)
     checkpoint("f")
+
 
 def _cancel_pending(engine, st):
     a = engine.anchors
@@ -504,8 +551,7 @@ def reconcile(engine):
     return None
 
 def startup(engine):
-    """Démarrage du moteur : réconciliation, renouvellement de C (jamais plus bas), incident si état bloquant.
-    Ne lève pas : le contrôleur démarre en STOP et tout le reste est refusé tant que l'état est bloquant."""
+    """Reconcile anchors, then a committed PIN stage, before any authorization."""
     if engine.anchors is None:
         return
     outcome = reconcile(engine)
@@ -523,12 +569,20 @@ def startup(engine):
         anomalies = open_anomalies(db)
     s = info["status"]
     if s is None and info["J"] is not None:
-        try:   # renouvellement contre la rotation normale : même état, jamais une génération inférieure
+        try:
+            pin_transaction.reconcile_registry(
+                engine, on_incident=lambda kind, digest: _strict_pin_incident(engine, kind, digest))
+        except pin_transaction.PinTransactionError as error:
+            with engine.gate.tx() as db:
+                _incident_in_db(engine, db, "PIN_STAGING_BLOCKED", "startup", False)
+            raise Blocked("PIN staging requires manual review") from error
+        try:
             engine.anchors.c.append(_entry(info["J"], "confirmed", anomalies))
         except AnchorUnavailable:
             pass
     elif s in BLOCKING:
         record_incident(engine, s, "startup")
+
 
 def last_reconcile(db):
     row = db.execute("""SELECT detail FROM event WHERE actor='anchors' AND action IN

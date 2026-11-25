@@ -30,8 +30,8 @@ class TestPinTransaction(unittest.TestCase):
         self.dbpath = self.root / 'state.sqlite'
         self.db = sqlite3.connect(self.dbpath)
         self.addCleanup(self.db.close)
-        self.db.execute('CREATE TABLE pin_registry(id INTEGER PRIMARY KEY, existed INTEGER, store_sha TEXT)')
-        self.db.execute('INSERT INTO pin_registry VALUES(1,0,NULL)')
+        self.db.execute('CREATE TABLE pin_registry(id INTEGER PRIMARY KEY, existed INTEGER, store_sha TEXT, previous_store_sha TEXT DEFAULT NULL)')
+        self.db.execute('INSERT INTO pin_registry VALUES(1,0,NULL,NULL)')
         self.db.commit()
     def initial(self):
         self.pin.write_text(json.dumps(OLD), encoding='ascii')
@@ -39,7 +39,8 @@ class TestPinTransaction(unittest.TestCase):
         self.db.commit()
     def stage(self, replace=True):
         sha = p.stage(self.pin, NEW, replace=replace)
-        self.db.execute('UPDATE pin_registry SET existed=1, store_sha=?', (sha,))
+        previous = self.db.execute('SELECT store_sha FROM pin_registry WHERE id=1').fetchone()[0]
+        self.db.execute('UPDATE pin_registry SET existed=1, store_sha=?, previous_store_sha=?', (sha, previous))
         return sha
     def reboot(self):
         # Close and reopen actual on-disk SQLite: an open transaction rolls back.
@@ -47,6 +48,11 @@ class TestPinTransaction(unittest.TestCase):
         self.db = sqlite3.connect(self.dbpath)
         self.addCleanup(self.db.close)
     def reconcile(self, **kwargs):
+        if 'previous_sha' not in kwargs:
+            previous = self.db.execute('SELECT previous_store_sha FROM pin_registry').fetchone()[0]
+            if previous is not None:
+                kwargs['previous_sha'] = previous
+                kwargs.setdefault('on_incident', lambda *_: None)
         return p.reconcile(self.pin, *self.db.execute('SELECT existed,store_sha FROM pin_registry').fetchone(), **kwargs)
     def engine(self):
         @contextmanager
@@ -134,8 +140,9 @@ from pathlib import Path
 import pin_transaction as p
 pin, dbpath, commit = sys.argv[1:]
 db = sqlite3.connect(dbpath)
+old = db.execute('SELECT store_sha FROM pin_registry').fetchone()[0]
 sha = p.stage(Path(pin), {'version': 1, 'fixture': 'new'}, replace=True)
-db.execute('UPDATE pin_registry SET existed=1,store_sha=?', (sha,))
+db.execute('UPDATE pin_registry SET existed=1,store_sha=?,previous_store_sha=?', (sha,old))
 if commit == 'yes': db.commit()
 os._exit(73)
 """
@@ -165,8 +172,8 @@ os._exit(73)
         def connection():
             yield self.db
         engine = SimpleNamespace(pin_store=self.pin,gate=SimpleNamespace(connection=connection))
-        self.assertEqual(p.reconcile_registry(engine,required=True),'published')
-        self.assertEqual(p.reconcile_registry(engine,required=True),'unchanged')
+        self.assertEqual(p.reconcile_registry(engine,required=True,on_incident=lambda *_: None),'published')
+        self.assertEqual(p.reconcile_registry(engine,required=True,on_incident=lambda *_: None),'unchanged')
 
     # G1: explicit disposal is allowed only for a verified rolled-back stage.
     def test_g1_explicit_replace_rollback(self):

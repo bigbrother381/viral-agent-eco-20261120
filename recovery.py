@@ -195,7 +195,7 @@ def _new_secret_material(engine, ui, generation, install):
     anchors.checkpoint("c")
     return record, pin_record
 
-def _journal_effects(engine, db, pin_record, label, request_id=None):
+def _journal_effects(engine, db, pin_record, label, stage_pin, previous_sha, request_id=None):
     if request_id:
         db.execute("UPDATE recovery_request SET state='DONE' WHERE id=?", (request_id,))
     anchors.cancel_request(engine, db, label)
@@ -203,9 +203,9 @@ def _journal_effects(engine, db, pin_record, label, request_id=None):
     real_auth.cancel_all(db, label)                                                       # autorisations annulées
     engine.gate.stop_in_db(db, "owner-recovery")                                          # STOP
     _flags_false(engine)                                                                  # indicateurs à false
-    owner_pin.save(engine.pin_store, pin_record, replace=True)
-    db.execute("UPDATE pin_registry SET existed=1,store_sha=?,configured_at=? WHERE id=1",
-               (real_auth._sha(engine.pin_store.read_bytes()), engine.now(db)))
+    sha = stage_pin(pin_record, replace=True)
+    db.execute("UPDATE pin_registry SET existed=1,store_sha=?,previous_store_sha=?,configured_at=? WHERE id=1",
+               (sha, previous_sha, engine.now(db)))
     db.execute("UPDATE pin_guard SET consecutive=0,locked=0,locked_at=NULL WHERE id=1")   # nouveau PIN
     _log(engine, db, "RECOVERY_DONE", detail=label)
     _log(engine, db, "RECOVERY_CODE_REGENERATED")
@@ -250,8 +250,8 @@ def recover_finish(engine, request_id, code, ui):
     gen = top["generation"] + 1
     record, pin_record = _new_secret_material(engine, ui, gen, top["install"])         # b) c)
     st = dict(install=top["install"], generation=gen, sequence=top["sequence"] + 1, recovery=record)
-    anchors.apply_change(engine, st, lambda db: _journal_effects(engine, db, pin_record, "recover-finish", req["id"]),
-                         label="recover-finish")                                      # d) e) f)
+    anchors.apply_change(engine, st, lambda db, stage_pin, previous_sha: _journal_effects(engine, db, pin_record, "recover-finish", stage_pin, previous_sha, req["id"]),
+                         label="recover-finish", pin_change=True)                                      # d) e) f)
     ui.info(f"REPRISE TERMINÉE : seul le NOUVEAU code (génération {gen}) est valide ; l'ancien est invalide. "
             "Le contrôleur reste en STOP ; real_render_enabled=false.")
     return gen
@@ -354,11 +354,11 @@ def rebuild_finish(engine, request_id, code, ui):
     gen = top["generation"] + 1
     record, pin_record = _new_secret_material(engine, ui, gen, top["install"])         # b) c)
     st = dict(install=top["install"], generation=gen, sequence=top["sequence"] + 1, recovery=record)
-    def journal(db):
-        _journal_effects(engine, db, pin_record, "rebuild-finish")
+    def journal(db, stage_pin, previous_sha):
+        _journal_effects(engine, db, pin_record, "rebuild-finish", stage_pin, previous_sha)
         anchors._incident_in_db(engine, db, "JOURNAL_REBUILT",
                                 f"{info['status']} -> generation {gen} (from {top['generation']})", False)
-    anchors.apply_change(engine, st, journal, label="rebuild-finish")                 # d) e) f)
+    anchors.apply_change(engine, st, journal, label="rebuild-finish", pin_change=True)                 # d) e) f)
     ui.info(f"RECONSTRUCTION TERMINÉE : seul le NOUVEAU code (génération {gen}) est valide. "
             "Incident majeur JOURNAL_REBUILT consigné.")
     return gen

@@ -48,7 +48,7 @@ SCHEMA = [
     "INSERT OR IGNORE INTO pin_guard VALUES(1,0,0,NULL)",
     """CREATE TABLE IF NOT EXISTS pin_registry(id INTEGER PRIMARY KEY CHECK(id=1),
         existed INTEGER NOT NULL CHECK(existed IN (0,1)), store_sha TEXT, configured_at INTEGER)""",
-    "INSERT OR IGNORE INTO pin_registry VALUES(1,0,NULL,NULL)",
+    "INSERT OR IGNORE INTO pin_registry(id,existed,store_sha,configured_at) VALUES(1,0,NULL,NULL)",
     """CREATE TABLE IF NOT EXISTS settings_watch(id INTEGER PRIMARY KEY CHECK(id=1),
         real_render_enabled INTEGER NOT NULL, since INTEGER NOT NULL)""",
     f"""CREATE TABLE IF NOT EXISTS grant_batch(id TEXT PRIMARY KEY,
@@ -71,6 +71,9 @@ SCHEMA = [
 def initialize(db):
     for sql in SCHEMA:
         db.execute(sql)
+    columns = {row[1] for row in db.execute("PRAGMA table_info(pin_registry)")}
+    if "previous_store_sha" not in columns:
+        db.execute("ALTER TABLE pin_registry ADD COLUMN previous_store_sha TEXT DEFAULT NULL")
     anchors.initialize(db)
     studio_install_isolated(db)                     # A3b-2 : déclencheurs contrôlés AVANT recréation ; C2/C3 : isolé
 
@@ -285,19 +288,19 @@ def configure_pin(engine, pin, ui=None, declared=None):
     recovery_code.show_and_confirm(ui, code, generation, install)
     code = None
     st = dict(install=install, generation=generation, sequence=1, recovery=crec)
-    def journal(db):
+    def journal(db, stage_pin, previous_sha):
         anchors.cancel_request(engine, db, "set")
-        owner_pin.save(engine.pin_store, record)                # écriture atomique, sans écrasement
+        sha = stage_pin(record)
         now = engine.now(db)
-        db.execute("UPDATE pin_registry SET existed=1,store_sha=?,configured_at=? WHERE id=1",
-                   (_sha(engine.pin_store.read_bytes()), now))
+        db.execute("UPDATE pin_registry SET existed=1,store_sha=?,previous_store_sha=?,configured_at=? WHERE id=1",
+                   (sha, previous_sha, now))
         engine.gate.log(db, "owner-pin-tool", engine.gate.state(db)[1], "PIN_CONFIGURED")
         engine.gate.log(db, "owner-recovery", engine.gate.state(db)[1], "RECOVERY_CODE_REGENERATED",
                         detail=f"generation={generation}")
         if declared is not None:
             anchors._incident_in_db(engine, db, "DECLARED_REINSTALL",
                                     f"paper install {declared[0][:8]} generation {declared[1]}", False)
-    anchors.apply_change(engine, st, journal, label="declared-reinstall" if declared else "set")
+    anchors.apply_change(engine, st, journal, label="declared-reinstall" if declared else "set", pin_change=True)
 
 def replace_pin(engine, old_pin, new_pin):
     """« replace » : ancres et registre conformes, ANCIEN PIN vérifié (même compteur, même exclusivité)."""
@@ -306,13 +309,13 @@ def replace_pin(engine, old_pin, new_pin):
     record = owner_pin.make_record(new_pin)                     # 10 chiffres minimum
     new_pin = None
     st = _security_state_for_change(engine)
-    def journal(db):
+    def journal(db, stage_pin, previous_sha):
         anchors.cancel_request(engine, db, "replace")
-        owner_pin.save(engine.pin_store, record, replace=True)
-        db.execute("UPDATE pin_registry SET store_sha=?,configured_at=? WHERE id=1",
-                   (_sha(engine.pin_store.read_bytes()), engine.now(db)))
+        sha = stage_pin(record, replace=True)
+        db.execute("UPDATE pin_registry SET store_sha=?,previous_store_sha=?,configured_at=? WHERE id=1",
+                   (sha, previous_sha, engine.now(db)))
         engine.gate.log(db, "owner-pin-tool", engine.gate.state(db)[1], "PIN_REPLACED")
-    anchors.apply_change(engine, st, journal, label="replace")
+    anchors.apply_change(engine, st, journal, label="replace", pin_change=True)
 def reset_lock(engine, pin):
     """Réarmement contrôlé du PIN : outil local, contrôleur fermé, registre conforme, après le délai, avec le PIN.
     Un échec relance le délai. A1.2b : ancres conformes ; un succès fait monter la séquence."""
